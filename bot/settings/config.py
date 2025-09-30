@@ -1,0 +1,47 @@
+# coded with Love by Mohammad Mahdi Arbabpouri
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def get_env_int(key, default=None):
+    """Get environment variable as integer with better error handling"""
+    value = os.getenv(key)
+    if value is None or value == "":
+        if default is not None:
+            return default
+        raise ValueError(f"Required environment variable '{key}' is not set or empty")
+    try:
+        return int(value)
+    except ValueError:
+        raise ValueError(
+            f"Environment variable '{key}' must be a valid integer, got: '{value}'"
+        )
+
+
+def get_env_str(key, default=None):
+    """Get environment variable as string with better error handling"""
+    value = os.getenv(key, default)
+    if value is None or (value == "" and default is None):
+        raise ValueError(f"Required environment variable '{key}' is not set or empty")
+    return value
+
+SESSION_NAME = get_env_str('SESSION_NAME', 'Downloader')
+API_ID = get_env_int('API_ID')
+API_HASH = get_env_str('API_HASH')
+BOT_TOKEN = get_env_str('BOT_TOKEN')
+BOT_USERNAME = get_env_str('BOT_USERNAME')  # Without @, example: BaseDownloader_TelegramBot
+BOT_NAME = get_env_str('BOT_NAME', "Modern Insta 🍬")
+DEFAULT_ADMINS_USER_ID = {
+    int(admin_id)
+    for admin_id in os.getenv("DEFAULT_ADMINS_USER_ID", "").split(",")
+    if admin_id.strip()
+}
+CREATOR_USER_ID = get_env_int('CREATOR_USER_ID', 2056493966)
+SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME', "Jarrare") # without @, example Jarrae
+MEDIAS_FOLDER = r"./medias"
+MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
+
+class ConfigVariableChangable:
+    SUPPORT_CHANNEL_URL = get_env_str('SUPPORT_CHANNEL_URL', "t.me/ModernYar")# url form, not username
+    

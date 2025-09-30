@@ -1,0 +1,52 @@
+from telethon import Button
+from buttons.inline_buttons import InlineButtons
+from settings.config import SUPPORT_USERNAME
+from settings.database import ChannelModel
+
+
+
+class UrlButtonString:
+    CONTACT_US = "✍🏻| پیام به ادمین |✍🏻"
+    SUPPORT_CHANNEL = "💢| کانال پشتیبانی |💢"
+
+
+class UrlButtons:
+    
+    
+    CONTACT_US = (
+        (
+            Button.url(text=UrlButtonString.CONTACT_US, url=f"t.me/{SUPPORT_USERNAME}"),
+        ),
+    )
+
+
+    @staticmethod
+    async def support_channel(support_channel_url: str):
+                
+        return (
+            (
+                Button.url(text=UrlButtonString.SUPPORT_CHANNEL, url=support_channel_url),
+            ),
+        )
+    
+
+    @staticmethod
+    async def channels_locked(channels: list[ChannelModel]):
+                
+        buttons = []
+
+        for channel in channels:
+            
+            buttons.append(
+                (
+                    Button.url(text=channel.channel_name, url=channel.channel_url),
+                )
+            )
+
+        buttons.append(
+            (
+                InlineButtons.CHECK_JOINED_CHANNEL
+            )
+        )
+
+        return buttons
