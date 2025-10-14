@@ -183,3 +183,15 @@ jobs:
           echo "🧹 Cleaning up temporary files..."
           rm -f kubernetes-deployment-final.yaml
           echo "✅ Cleanup completed"
+
+      - name: Deployment finished
+        if: always()
+        uses: appleboy/telegram-action@master
+        with:
+          to: -4882480210
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          format: markdown
+          message: |
+            *🚀 Deployment done*
+
+            *Status:* _${{ job.status }}_
