@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: megadl-bot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: megadl-bot-config
+  namespace: megadl-bot
+data:
+  SESSION_NAME: "DownloaderBot"
+  BOT_USERNAME: "@Gloder_Bot"
+  BOT_NAME: "مگا دانلودر"
+  SUPPORT_USERNAME: "MG_loder"
+  SUPPORT_CHANNEL_URL: "https://t.me/MG_loder"
+  MEDIA_CHANNEL: "-1003174066624"
+  DEFAULT_ADMINS_USER_ID: "6615809536,2056493966"
+  CREATOR_USER_ID: "6615809536"
+  DB_HOST: "postgresql.postgresql.svc.cluster.local"
+  DB_PORT: "5432"
+  REDIS_URL: "redis-master.redis.svc.cluster.local"
+  REDIS_PORT: "6379"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: megadl-bot-secret
+  namespace: megadl-bot
+type: Opaque
+stringData:
+  API_ID: "${API_ID}"
+  API_HASH: "${API_HASH}"
+  BOT_TOKEN: "${BOT_TOKEN}"
+  POSTGRES_USER: "${POSTGRES_USER}"
+  POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+  POSTGRES_DB: "${POSTGRES_DB}"
+  REDIS_PASSWOARD: "${REDIS_PASSWOARD}"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: megadl-bot-session-pvc
+  namespace: megadl-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: megadl-bot-logs-pvc
+  namespace: megadl-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: megadl-bot
+  namespace: megadl-bot
+  labels:
+    app: megadl-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: megadl-bot
+  template:
+    metadata:
+      labels:
+        app: megadl-bot
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: megadl-bot
+          image: ${IMAGE_NAME}:${TAG}
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: megadl-bot-secret
+            - configMapRef:
+                name: megadl-bot-config
+          volumeMounts:
+            - name: bot-session
+              mountPath: /app/DownloaderBot.session
+              subPath: DownloaderBot.session
+            - name: logs
+              mountPath: /app/logs
+      volumes:
+        - name: bot-session
+          persistentVolumeClaim:
+            claimName: megadl-bot-session-pvc
+        - name: logs
+          persistentVolumeClaim:
+            claimName: megadl-bot-logs-pvc
+      restartPolicy: Always

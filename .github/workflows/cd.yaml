@@ -1,0 +1,185 @@
+name: Build, Push and Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            API_ID=${{ secrets.API_ID }}
+            API_HASH=${{ secrets.API_HASH }}
+          cache-from: |
+            type=gha
+            type=registry,ref=ghcr.io/hakanestavi/downloaderbot:buildcache
+          cache-to: |
+            type=gha,mode=max
+            type=registry,ref=ghcr.io/hakanestavi/downloaderbot:buildcache,mode=max
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: "latest"
+
+      - name: Set up Kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Verify cluster connection
+        run: |
+          kubectl cluster-info
+          kubectl get nodes
+
+      - name: Install envsubst
+        run: sudo apt-get update && sudo apt-get install -y gettext-base
+
+      - name: Prepare deployment manifest
+        run: |
+          export TAG="main-$(echo ${{ github.sha }} | cut -c1-7)"
+          export IMAGE_NAME=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
+
+          echo "🔍 Deploying image: ${IMAGE_NAME}:${TAG}"
+
+          # Set all environment variables for envsubst
+          export API_ID="${{ secrets.APP_ID }}"
+          export API_HASH="${{ secrets.API_HASH }}"
+          export BOT_TOKEN="${{ secrets.BOT_TOKEN }}"
+          export POSTGRES_USER="${{ secrets.POSTGRES_USER }}"
+          export POSTGRES_PASSWORD="${{ secrets.POSTGRES_PASSWORD }}"
+          export POSTGRES_DB="${{ secrets.POSTGRES_DB }}"
+          export REDIS_PASSWOARD="${{ secrets.REDIS_PASSWOARD }}"
+
+          # Substitute environment variables in the deployment manifest
+          envsubst < manifest.yaml > kubernetes-deployment-final.yaml
+
+          echo "Generated deployment manifest for image: ${IMAGE_NAME}:${TAG}"
+          echo "--- Deployment YAML Preview ---"
+          head -50 kubernetes-deployment-final.yaml
+
+      - name: Validate deployment manifest
+        run: |
+          echo "Validating Kubernetes manifest..."
+          kubectl apply --dry-run=client -f kubernetes-deployment-final.yaml
+          echo "✅ Manifest validation successful"
+
+      - name: Create image pull secret
+        run: |
+          echo "🔐 Creating/updating image pull secret for GHCR..."
+
+          # Create namespace if it doesn't exist
+          kubectl create namespace megadl-bot --dry-run=client -o yaml | kubectl apply -f -
+
+          # Delete existing secret if it exists (to update it)
+          kubectl delete secret ghcr-secret -n megadl-bot --ignore-not-found=true
+
+          # Create new image pull secret with custom GitHub token
+          kubectl create secret docker-registry ghcr-secret \
+            --docker-server=ghcr.io \
+            --docker-username=hakanestavi \
+            --docker-password=${{ secrets.CUSTOM_GITHUB_TOKEN }} \
+            -n megadl-bot
+
+          echo "✅ Image pull secret created successfully"
+
+      - name: Deploy to Kubernetes
+        run: |
+          echo "� Deploying to Kubernetes cluster..."
+          kubectl apply -f kubernetes-deployment-final.yaml
+
+          echo "⏳ Waiting for deployment to be ready..."
+          kubectl rollout status deployment/megadl-bot -n megadl-bot --timeout=300s
+
+          echo "🔄 Performing rollout restart to ensure new image is pulled..."
+          kubectl rollout restart deployment/megadl-bot -n megadl-bot
+
+          echo "⏳ Waiting for rollout restart to complete..."
+          kubectl rollout status deployment/megadl-bot -n megadl-bot --timeout=300s
+
+          echo "✅ Deployment completed successfully!"
+          kubectl get pods -n megadl-bot -l app=megadl-bot
+
+          echo "📊 Deployment details:"
+          kubectl describe deployment/megadl-bot -n megadl-bot
+
+      - name: Post-deployment verification
+        run: |
+          echo "🔍 Verifying deployment health..."
+
+          # Wait a bit for pods to stabilize
+          sleep 30
+
+          # Check pod status
+          echo "Pod status:"
+          kubectl get pods -n megadl-bot -l app=megadl-bot -o wide
+
+          # Check events for any issues
+          echo "Recent events:"
+          kubectl get events -n megadl-bot --sort-by='.lastTimestamp' | tail -10
+
+          # Check if pods are running
+          RUNNING_PODS=$(kubectl get pods -n megadl-bot -l app=megadl-bot -o jsonpath='{.items[?(@.status.phase=="Running")].metadata.name}' | wc -w)
+          if [ "$RUNNING_PODS" -eq 0 ]; then
+            echo "❌ No pods are running. Deployment may have failed."
+            kubectl logs -n megadl-bot -l app=megadl-bot --tail=50
+            exit 1
+          else
+            echo "✅ $RUNNING_PODS pod(s) are running successfully"
+          fi
+
+          # Verify the correct image is being used
+          CURRENT_IMAGE=$(kubectl get deployment megadl-bot -n megadl-bot -o jsonpath='{.spec.template.spec.containers[0].image}')
+          echo "🏷️  Current deployed image: ${CURRENT_IMAGE}"
+
+      - name: Cleanup
+        if: always()
+        run: |
+          echo "🧹 Cleaning up temporary files..."
+          rm -f kubernetes-deployment-final.yaml
+          echo "✅ Cleanup completed"
