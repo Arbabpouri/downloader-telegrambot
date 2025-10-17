@@ -88,9 +88,9 @@ jobs:
           echo "🔍 Deploying image: ${IMAGE_NAME}:${TAG}"
 
           # Set all environment variables for envsubst
-          export API_ID="${{ secrets.APP_ID }}"
+          export API_ID="${{ secrets.API_ID }}"
           export API_HASH="${{ secrets.API_HASH }}"
-          export BOT_TOKEN="${{ secrets.BOT_TOKEN }}"
+          export BOT_TOKEN="${{ secrets.TELEGRAM_BOT_TOKEN }}"
           export POSTGRES_USER="${{ secrets.POSTGRES_USER }}"
           export POSTGRES_PASSWORD="${{ secrets.POSTGRES_PASSWORD }}"
           export POSTGRES_DB="${{ secrets.POSTGRES_DB }}"
@@ -189,7 +189,7 @@ jobs:
         uses: appleboy/telegram-action@master
         with:
           to: -1004882480210
-          token: ${{ secrets.BOT_TOKEN }}
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           format: markdown
           message: |
             *🚀 Deployment done*
