@@ -1,7 +1,7 @@
 import redis
 from pydantic import BaseModel
 from typing import Any
-from settings.config import SESSION_NAME
+from settings.config import SESSION_NAME, REDIS_HOST, REDIS_DB, REDIS_PASSWORD, REDIS_PORT
 
 class Permission(BaseModel):
     PART: int
@@ -38,7 +38,7 @@ class Parts:
     GET_MESSAGE_FORWARD_TO_USER = 25
     DOWNLOADING = 26
 
-redis_client = redis.Redis(host='127.0.0.1', port=6379, db=0)
+redis_client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=REDIS_DB, password=REDIS_PASSWORD)
 
 class UserStep(BaseModel):
     step: int
