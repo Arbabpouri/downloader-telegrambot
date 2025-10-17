@@ -1,9 +1,12 @@
+import tempfile
 import aiohttp
 import shortuuid
 from urllib.parse import urlparse
 from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
 
+
+tempfile.tempdir = MEDIAS_FOLDER
 
 class InstagramDownloader(BaseDownloaders):
 
@@ -104,9 +107,17 @@ class InstagramDownloader(BaseDownloaders):
                         return None
                     
                     mime_type = "mp4" if media.media_type == "video" else "jpg"
-                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
-                    with open(media_path, "wb") as file:
-                        file.write(await download_media.read())
+
+                    with tempfile.NamedTemporaryFile(
+                        mode='wb',
+                        dir=MEDIAS_FOLDER,
+                        suffix=f'.{mime_type}',
+                        delete=False
+                    ) as temp_file:
+                        
+                        temp_file.write(await download_media.read())
+                        temp_file.seek(0)
+                        media_path = temp_file.name
                     
                     self.medias.MEDIAS[index].media_path = media_path
                     return self.medias.MEDIAS[index]
