@@ -35,7 +35,7 @@ BOT_NAME = get_env_str('BOT_NAME', "Modern Insta 🍬")
 REDIS_HOST = get_env_str('REDIS_HOST', '127.0.0.1')
 REDIS_PORT = get_env_int('REDIS_PORT', 6379)
 REDIS_DB = get_env_int('REDIS_DB', 0)
-REDIS_PASSWORD = get_env_str('REDIS_PASSWORD', None)
+REDIS_PASSWORD = get_env_str('REDIS_PASSWORD')
 DEFAULT_ADMINS_USER_ID = {
     int(admin_id)
     for admin_id in os.getenv("DEFAULT_ADMINS_USER_ID", "").split(",")
