@@ -94,7 +94,7 @@ jobs:
           export POSTGRES_USER="${{ secrets.POSTGRES_USER }}"
           export POSTGRES_PASSWORD="${{ secrets.POSTGRES_PASSWORD }}"
           export POSTGRES_DB="${{ secrets.POSTGRES_DB }}"
-          export REDIS_PASSWOARD="${{ secrets.REDIS_PASSWOARD }}"
+          export REDIS_PASSWORD="${{ secrets.REDIS_PASSWORD }}"
 
           # Substitute environment variables in the deployment manifest
           envsubst < manifest.yaml > kubernetes-deployment-final.yaml
