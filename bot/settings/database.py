@@ -20,7 +20,6 @@ DB_PORT = os.getenv("DB_PORT")
 
 # SQLALCHEMY_DATABASE_URL = "sqlite:///./database.db"
 SQLALCHEMY_DATABASE_URL = f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{DB_HOST}:{DB_PORT}/{POSTGRES_DB}"
-print(SQLALCHEMY_DATABASE_URL)
 
 # engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
 engine = create_engine(SQLALCHEMY_DATABASE_URL, )
