@@ -38,8 +38,7 @@ class Parts:
     GET_MESSAGE_FORWARD_TO_USER = 25
     DOWNLOADING = 26
 
-# redis_client = redis.Redis(host='127.0.0.1', port=6379, db=0)
-redis_client = redis.Redis(unix_socket_path='/home/jarrares/.redis/redis.sock', password='6vmCLLVEkdNtWitMuxNrytWORXrOze4CNv4m6CX664E')
+redis_client = redis.Redis(host='127.0.0.1', port=6379, db=0)
 
 class UserStep(BaseModel):
     step: int
