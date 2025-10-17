@@ -188,7 +188,7 @@ jobs:
         if: always()
         uses: appleboy/telegram-action@master
         with:
-          to: -4882480210
+          to: -1004882480210
           token: ${{ secrets.BOT_TOKEN }}
           format: markdown
           message: |
