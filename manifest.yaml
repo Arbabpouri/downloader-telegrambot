@@ -19,7 +19,7 @@ data:
   CREATOR_USER_ID: "6615809536"
   DB_HOST: "postgresql.postgresql.svc.cluster.local"
   DB_PORT: "5432"
-  REDIS_URL: "redis-master.redis.svc.cluster.local"
+  REDIS_HOST: "redis-master.redis.svc.cluster.local"
   REDIS_PORT: "6379"
 ---
 apiVersion: v1
