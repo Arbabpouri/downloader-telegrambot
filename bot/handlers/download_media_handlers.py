@@ -1,3 +1,4 @@
+import re
 import os
 from telethon.types import PeerChannel
 from telethon.events import NewMessage, StopPropagation
@@ -12,17 +13,26 @@ from settings.client import client
 from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL
 from models.medias_model import MediaModel
-from downloaders.instagram import InstagramDownloader
+from downloaders.instagram import InstagramDownloaderV2, InstagramDownloader
 
 
 # region NewMessage Handlers
 
-@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e), pattern=r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)"))
+@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e), pattern=r"(http(s)?:\/\/)?(www\.)?"))
 async def download_media(event: Message) -> None:
 
     try:
 
         url = event.message.message
+
+        if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
+
+            downloader = InstagramDownloaderV2(url)
+        
+        else:
+
+            return
+
         medias = None
         wait_message = await event.reply(PLEASE_WAIT)
 
@@ -49,8 +59,6 @@ async def download_media(event: Message) -> None:
                 
                 else:
                     return
-
-        downloader = InstagramDownloader(url)
 
         medias = await downloader.get_medias()
 
