@@ -16,6 +16,7 @@ from models.medias_model import MediaModel
 from downloaders.instagram import InstagramDownloader, InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
 from downloaders.tiktok import TikTokDownloader
+from downloaders.pinterest import PinterestDownloader
 
 
 # region NewMessage Handlers
@@ -28,7 +29,6 @@ async def download_media(event: Message) -> None:
         url = event.message.message
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
-
             downloader = InstagramDownloaderV2(url)
 
         elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
@@ -36,9 +36,11 @@ async def download_media(event: Message) -> None:
         
         elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
             downloader = TikTokDownloader(url)
+
+        elif re.match(r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)", url):
+            downloader = PinterestDownloader(url)
         
         else:
-
             return
 
         medias = None
