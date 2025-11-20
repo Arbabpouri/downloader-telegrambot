@@ -30,6 +30,8 @@ async def download_media(event: Message) -> None:
         url = event.message.message
         is_delete = False
         media_sended = None
+        medias = None
+        wait_message = None
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
@@ -50,9 +52,7 @@ async def download_media(event: Message) -> None:
         else:
             return
 
-        medias = None
         wait_message = await event.reply(PLEASE_WAIT)
-
         set_step(event.sender_id, Parts.DOWNLOADING)
 
         with SessionLocal() as session:
