@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List, Optional, Any
 
 # endregion
 
@@ -11,6 +11,7 @@ class Media(BaseModel):
     download_url: Optional[str] = None
     media_path: Optional[str] = None
     media_type: Optional[str] = None
+    media_obj: Optional[Any] = None
     
     
 class Medias(BaseModel):

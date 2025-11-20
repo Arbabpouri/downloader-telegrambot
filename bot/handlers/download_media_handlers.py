@@ -13,8 +13,8 @@ from settings.client import client
 from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL
 from models.medias_model import MediaModel
-from downloaders.instagram import InstagramDownloaderV2, InstagramDownloader
-
+from downloaders.instagram import InstagramDownloader, InstagramDownloaderV2
+from downloaders.soundcloud import SoundCloudDownloader
 
 # region NewMessage Handlers
 
@@ -28,8 +28,12 @@ async def download_media(event: Message) -> None:
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
 
             downloader = InstagramDownloaderV2(url)
+
+        elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
+            downloader = SoundCloudDownloader(url)
         
         else:
+            downloader
 
             return
 
