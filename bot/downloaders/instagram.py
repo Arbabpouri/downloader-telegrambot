@@ -1,4 +1,5 @@
 import aiohttp
+import tempfile
 import re
 import shortuuid
 from urllib.parse import urlparse, unquote
@@ -98,10 +99,17 @@ class InstagramDownloader(BaseDownloaders):
                     
                     filename = download_media.headers.get("Content-Disposition", "").lower()
                     mime_type = filename.split('.')[-1]
-                    
-                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
-                    with open(media_path, "wb") as file:
-                        file.write(await download_media.read())
+
+                    with tempfile.NamedTemporaryFile(
+                        mode='wb',
+                        dir=MEDIAS_FOLDER,
+                        suffix=f'.{mime_type}',
+                        delete=False
+                    ) as temp_file:
+                        
+                        temp_file.write(await download_media.read())
+                        temp_file.seek(0)
+                        media_path = temp_file.name
                     
                     self.medias.MEDIAS[index].media_path = media_path
                     return self.medias.MEDIAS[index]
@@ -214,9 +222,16 @@ class InstagramDownloaderV2(BaseDownloaders):
                     filename = download_media.headers.get("Content-Type", "").lower()
                     mime_type = 'mp4' if filename == 'video/mp4' else 'jpg'
                     
-                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
-                    with open(media_path, "wb") as file:
-                        file.write(await download_media.read())
+                    with tempfile.NamedTemporaryFile(
+                        mode='wb',
+                        dir=MEDIAS_FOLDER,
+                        suffix=f'.{mime_type}',
+                        delete=False
+                    ) as temp_file:
+                        
+                        temp_file.write(await download_media.read())
+                        temp_file.seek(0)
+                        media_path = temp_file.name
                     
                     self.medias.MEDIAS[index].media_path = media_path
                     return self.medias.MEDIAS[index]
