@@ -1,5 +1,6 @@
 import re
 import os
+import asyncio
 from telethon.types import PeerChannel
 from telethon.events import NewMessage, StopPropagation
 from telethon.custom import Message
@@ -8,16 +9,16 @@ from telethon.tl.types import SendMessageUploadDocumentAction
 from telethon.errors import WebpageCurlFailedError, WebpageMediaEmptyError, MediaEmptyError, ExternalUrlInvalidError
 from functions.filters_functions import set_filter
 from functions.step_functions import set_step, delete_step, Parts
-from settings.strings import media_downloaded, MEDIA_NOT_FOUND, ERROR, UPLOADING, PLEASE_WAIT
+from settings.strings import media_downloaded, MEDIA_NOT_FOUND, ERROR, UPLOADING, PLEASE_WAIT, DELETE_MEDIA_WARN
 from settings.client import client
 from settings.database import SessionLocal
-from settings.config import MEDIA_CHANNEL
+from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT
 from models.medias_model import MediaModel
 from downloaders.instagram import InstagramDownloader, InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
 from downloaders.tiktok import TikTokDownloader
 from downloaders.pinterest import PinterestDownloader
-
+from downloaders.twitter import TwitterDownloader
 
 # region NewMessage Handlers
 
@@ -27,6 +28,8 @@ async def download_media(event: Message) -> None:
     try:
 
         url = event.message.message
+        is_delete = False
+        media_sended = None
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
@@ -39,6 +42,10 @@ async def download_media(event: Message) -> None:
 
         elif re.match(r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)", url):
             downloader = PinterestDownloader(url)
+
+        elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
+            downloader = TwitterDownloader(url)
+            is_delete = True
         
         else:
             return
@@ -65,7 +72,7 @@ async def download_media(event: Message) -> None:
                         break
 
                     await client(SetTypingRequest(event.chat, action=SendMessageUploadDocumentAction(1)))
-                    await client.send_message(event.chat_id, message=get_media, reply_to=event.message)
+                    media_sended = await client.send_message(event.chat_id, message=get_media, reply_to=event.message)
                 
                 else:
                     return
@@ -182,6 +189,15 @@ async def download_media(event: Message) -> None:
 
         if wait_message:
             await wait_message.delete()
+        
+        if is_delete and media_sended:
+            
+            try:
+                await client.send_message(event.chat_id, DELETE_MEDIA_WARN, reply_to=media_sended.id)
+                await asyncio.sleep(DELETE_MEDIA_TIME_LIMIT)
+                await media_sended.delete()
+            except:
+                pass
 
         if medias and medias.STATUS is True:
 

@@ -46,7 +46,7 @@ CREATOR_USER_ID = get_env_int('CREATOR_USER_ID', 2056493966)
 SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME', "Jarrare") # without @, example Jarrae
 MEDIAS_FOLDER = r"./medias"
 MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
-
+DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT', 30)  # in seconds, default 30 seconds
 class ConfigVariableChangable:
     SUPPORT_CHANNEL_URL = get_env_str('SUPPORT_CHANNEL_URL', "t.me/ModernYar")# url form, not username
     

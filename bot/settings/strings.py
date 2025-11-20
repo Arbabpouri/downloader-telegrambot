@@ -1,7 +1,7 @@
 from typing import Iterable, Optional
 from models.channel_model import ChannelModel
 from models.user_model import UserModel
-from settings.config import BOT_NAME, BOT_USERNAME
+from settings.config import BOT_NAME, BOT_USERNAME, DELETE_MEDIA_TIME_LIMIT
 
 # region functions
 
@@ -104,6 +104,7 @@ SEND_AMOUNT = "💰 <b>مقدار را ارسال کنید:</b>"
 MEDIA_NOT_FOUND = "✨ <b>رسانه‌ای برای دانلود پیدا نشد</b> 👀"
 UPLOADING = "📤 <b>در حال آپلود...</b>"
 PLEASE_WAIT = "⏳ <b>لطفاً منتظر بمانید...</b>"
+DELETE_MEDIA_WARN = f"🚫 <b>به علت وجود رسانه های غیر اخلاقی, رسانه های ارسالی تا <code>{DELETE_MEDIA_TIME_LIMIT}</code> ثانیه دیگر پاک میشود, لطفا آنها را در جایی ذخیره کنید</b>"
 
 # endregion
 
