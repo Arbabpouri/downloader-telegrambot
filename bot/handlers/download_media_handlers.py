@@ -15,6 +15,8 @@ from settings.config import MEDIA_CHANNEL
 from models.medias_model import MediaModel
 from downloaders.instagram import InstagramDownloader, InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
+from downloaders.tiktok import TikTokDownloader
+
 
 # region NewMessage Handlers
 
@@ -32,8 +34,10 @@ async def download_media(event: Message) -> None:
         elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
             downloader = SoundCloudDownloader(url)
         
+        elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
+            downloader = TikTokDownloader(url)
+        
         else:
-            downloader
 
             return
 
