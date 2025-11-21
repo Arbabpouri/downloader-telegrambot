@@ -23,10 +23,10 @@ def set_filter(
 
     try:
 
-        if (
-            (is_private_chat and not event.is_private) or
-            (is_group_chat and not event.is_group) or
-            (is_channel_chat and not event.is_channel)
+        if not (
+            (is_private_chat and event.is_private) or
+            (is_group_chat and event.is_group) or
+            (is_channel_chat and event.is_channel)
         ):
             return False
         

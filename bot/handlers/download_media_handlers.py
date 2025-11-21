@@ -23,7 +23,7 @@ from downloaders.twitter import TwitterDownloader
 
 # region NewMessage Handlers
 
-@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e, is_group_chat=True), pattern=r"(http(s)?:\/\/)?(www\.)?"))
+@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True), pattern=r"(http(s)?:\/\/)?(www\.)?"))
 async def download_media(event: Message) -> None:
 
     try:
@@ -34,7 +34,7 @@ async def download_media(event: Message) -> None:
                 with SessionLocal() as session:
                     user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
                     if user:
-                        if not check_join(event.sender_id, send_message=True):
+                        if not await check_join(event.sender_id, send_message=True):
                             return
                     else:
                         await event.reply(PLEASE_START_BOT)
