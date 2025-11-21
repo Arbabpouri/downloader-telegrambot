@@ -6,12 +6,13 @@ from telethon.events import NewMessage, StopPropagation
 from telethon.custom import Message
 from telethon.tl.functions.messages import SetTypingRequest
 from telethon.tl.types import SendMessageUploadDocumentAction
-from telethon.errors import WebpageCurlFailedError, WebpageMediaEmptyError, MediaEmptyError, ExternalUrlInvalidError
+from telethon.errors import WebpageCurlFailedError, WebpageMediaEmptyError, MediaEmptyError, ExternalUrlInvalidError, UserBlockedError, UserIsBlockedError
 from functions.filters_functions import set_filter
+from functions.check_user import check_join
 from functions.step_functions import set_step, delete_step, Parts
-from settings.strings import media_downloaded, MEDIA_NOT_FOUND, ERROR, UPLOADING, PLEASE_WAIT, DELETE_MEDIA_WARN
+from settings.strings import media_downloaded, MEDIA_NOT_FOUND, ERROR, UPLOADING, PLEASE_WAIT, DELETE_MEDIA_WARN, PLEASE_START_BOT
 from settings.client import client
-from settings.database import SessionLocal
+from settings.database import SessionLocal, UserModel
 from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT
 from models.medias_model import MediaModel
 from downloaders.instagram import InstagramDownloader, InstagramDownloaderV2
@@ -22,10 +23,29 @@ from downloaders.twitter import TwitterDownloader
 
 # region NewMessage Handlers
 
-@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e), pattern=r"(http(s)?:\/\/)?(www\.)?"))
+@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e, is_group_chat=True), pattern=r"(http(s)?:\/\/)?(www\.)?"))
 async def download_media(event: Message) -> None:
 
     try:
+
+        try:
+
+            if event.is_group:
+                with SessionLocal() as session:
+                    user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+                    if user:
+                        if not check_join(event.sender_id, send_message=True):
+                            return
+                    else:
+                        await event.reply(PLEASE_START_BOT)
+                        return
+
+        except (UserBlockedError, UserIsBlockedError):
+            await event.reply(PLEASE_START_BOT)
+            return
+        except Exception as e:
+            print(e)
+            return
 
         url = event.message.message
         is_delete = False
