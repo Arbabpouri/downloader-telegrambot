@@ -1,5 +1,4 @@
 import aiohttp
-import tempfile
 import re
 import shortuuid
 from urllib.parse import urlparse, unquote
@@ -99,17 +98,10 @@ class InstagramDownloader(BaseDownloaders):
                     
                     filename = download_media.headers.get("Content-Disposition", "").lower()
                     mime_type = filename.split('.')[-1]
-
-                    with tempfile.NamedTemporaryFile(
-                        mode='wb',
-                        dir=MEDIAS_FOLDER,
-                        suffix=f'.{mime_type}',
-                        delete=False
-                    ) as temp_file:
-                        
-                        temp_file.write(await download_media.read())
-                        temp_file.seek(0)
-                        media_path = temp_file.name
+                    
+                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
+                    with open(media_path, "wb") as file:
+                        file.write(await download_media.read())
                     
                     self.medias.MEDIAS[index].media_path = media_path
                     return self.medias.MEDIAS[index]
@@ -127,23 +119,26 @@ class InstagramDownloaderV2(BaseDownloaders):
 
         self.__API_URL = f"https://insta-save.net/content.php?url={self.url}"
         self.__HEADERS = {
-            "accept": "*/*",
-            "accept-language": "en-US,en;q=0.9,fa;q=0.8",
-            "content-type": "application/x-www-form-urlencoded",
-            "priority": "u=1, i",
-            "referer": "https://insta-save.net/",
+            "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9",
+            "priority": "u=0, i",
             "sec-ch-ua": '"Not;A=Brand";v="99", "Google Chrome";v="139", "Chromium";v="139"',
             "sec-ch-ua-mobile": "?0",
-            "sec-ch-ua-platform": "\"Linux\"",
-            "sec-fetch-dest": "empty",
-            "sec-fetch-mode": "cors",
-            "sec-fetch-site": "same-origin",
+            "sec-ch-ua-platform": '"Linux"',
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "none",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
             "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
         }
 
         # self.__COOKIES = {
-        #     "XSRF-TOKEN": "eyJpdiI6IkQ5cWd2Y1Ewd3B5bkZKRGtGSnBQMlE9PSIsInZhbHVlIjoiT0hmYkxrWW1aZUJiRkRmaDdUSUc4UWkvU1NjZTVoWUZ2VTIvNk1LODcyQUhKbjBGYjEvZGIzTE9Hemw2YjEyNm1RbVdCbnZhRlJ4SzIzWnY4UjNhU3VwckVzTnpjcHJBK2pNeDVzM0VnazJqQ3Q5RStVb0t0dm9xNmJPZno2MHkiLCJtYWMiOiJjNjlkMGRhY2ZmY2VmOWU5ZTcwM2NlMDY0ZDhlYTQ3NjZmNjJlNGQyNjM3OGY4MzMzZDdhNGY2ZDJiMzI0NTJkIn0=",
-        #     "vidclear_session": "eyJpdiI6ImpFSmNnQWFkQWlXc2xLTHpsTHVpaEE9PSIsInZhbHVlIjoiM0hNaEFEWDA0bUpjNGlNVkdSWHd0WHV4VG0yMnB1ZS9yM0lzNFZnNlptNGd4TGg5bjVHc3JCek8xQWx4WGdsbmRwYlo1L2N1M1JtcDY1N2VBYWhJTE90Zk9ESkV0RzNEdkRid0Q2a1h6eGlHUjJ3STBRZjRpc1BkSVk4aUFOUEwiLCJtYWMiOiJlYzllMzY4YmRmYjE0OGJmOWMxMWU5ZTkzOWUyNjY2NzQzZWMzZWZjZDk3OWE5OTcwZDkwYmYyNjM1M2FhOTQzIn0="
+        #     "_ym_uid": "1763820516125791956",
+        #     "_ym_d": "1763820516",
+        #     "_ym_isad": "2",
+        #     "XSRF-TOKEN": "eyJpdiI6IkFVQWx5bndFeER5T2RhUGVFQUUyZnc9PSIsInZhbHVlIjoiY1lkdzllOHlJN3JZY0Ztamp5L1RNK0tVbVZRV0Q4TVBudlhkSTFGbGdXMVg5VmNMeEduWUk5dFU3SjlRc3VvNjNtRVZ3TXlSdEpNMmV3WnMxejVaZ1lVKytOYk8wMWttSUhmbzVZMWR3YUVZZlFSZU93Yi80L2hsd2JvZXhWL0QiLCJtYWMiOiI0MTM0OWIxZGVhMGI2YmNmNjgxZDMxNmEwMzA1MjFmNDgzYWZiMTYxZmVjZTA0YzVjZGQ5YWQ2MmZkY2FhNzBlIn0=",
+        #     "vidclear_session": "eyJpdiI6ImdqRXVsVzdMSGxEaGF0UFZBOHNVQkE9PSIsInZhbHVlIjoibzVpTVFGWkQzRjdTaHBmY3k1UU44MGc4VVM4VTBrRjlNWXQ2aXd2ZGlKTWhrc00zWmhyOTZmN3dnZzFONU1pSU5uRWVzdFFjUCsvMzhvTHd6RHhEY3VUdEJuRVlIZUE4bWJSQ3N6M083N0xKdzFHMm81Tjd0KzN0amxsZEI4NFciLCJtYWMiOiIxNGVhNGZkMmNmMzYyOWM3OWI0Y2I5NTk3YmZlZWVhNmM2MjliZGIyZmUzMzFhMjlmMmFkN2E3YTEyNGVjYWIyIn0="
         # }
         
         self.__DOWNLOAD_HEADERS = {
@@ -158,7 +153,7 @@ class InstagramDownloaderV2(BaseDownloaders):
         
         try:
 
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(20)) as session:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
                 
                 async with session.post(url=self.__API_URL, headers=self.__HEADERS) as get_medias:
                     
@@ -188,7 +183,7 @@ class InstagramDownloaderV2(BaseDownloaders):
                         return self.medias
 
                     self.medias.STATUS = True
-                    self.medias.MEDIAS = [Media(download_url=unquote(link.replace('https://insta-save.net/media.php?media=', ''))) for link in links]
+                    self.medias.MEDIAS = [Media(download_url=unquote(link.replace('https://pic8.anon-viewer.com/media.php?media=', ''))) for link in links]
                     return self.medias
 
         except Exception as e:
@@ -222,16 +217,9 @@ class InstagramDownloaderV2(BaseDownloaders):
                     filename = download_media.headers.get("Content-Type", "").lower()
                     mime_type = 'mp4' if filename == 'video/mp4' else 'jpg'
                     
-                    with tempfile.NamedTemporaryFile(
-                        mode='wb',
-                        dir=MEDIAS_FOLDER,
-                        suffix=f'.{mime_type}',
-                        delete=False
-                    ) as temp_file:
-                        
-                        temp_file.write(await download_media.read())
-                        temp_file.seek(0)
-                        media_path = temp_file.name
+                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
+                    with open(media_path, "wb") as file:
+                        file.write(await download_media.read())
                     
                     self.medias.MEDIAS[index].media_path = media_path
                     return self.medias.MEDIAS[index]
