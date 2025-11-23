@@ -1,3 +1,4 @@
+import tempfile
 import aiohttp
 import re
 import shortuuid
@@ -155,8 +156,8 @@ class InstagramDownloaderV2(BaseDownloaders):
 
             async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
                 
-                async with session.post(url=self.__API_URL, headers=self.__HEADERS) as get_medias:
-                    
+                async with session.post(url=self.__API_URL, headers=self.__HEADERS, timeout=120) as get_medias:
+
                     if get_medias.status != 200:
                         self.medias.STATUS = None
                         return self.medias
@@ -176,14 +177,25 @@ class InstagramDownloaderV2(BaseDownloaders):
                     pattern = r'<a[^>]+href="([^"]*media\.php\?media[^"]+)"[^>]*>(?:.|\n)*?(?:Download|Download HD)(?:.|\n)*?<\/a>'
 
                     links = re.findall(pattern, html_content, flags=re.IGNORECASE)
-                    links = list(set(links))
-
+                    
                     if not links:
                         self.medias.STATUS = None
                         return self.medias
+                    
+                    links = list(set(links))
 
                     self.medias.STATUS = True
-                    self.medias.MEDIAS = [Media(download_url=unquote(link.replace('https://pic8.anon-viewer.com/media.php?media=', ''))) for link in links]
+
+                    for link in links:
+                        link = unquote(link)
+                        match = re.search(r"media=(https://scontent.+?)&name=", link)
+                        if match:
+                            real_url = match.group(1)
+                            self.medias.MEDIAS.append(
+                                Media(
+                                    download_url=real_url,
+                                )
+                            )
                     return self.medias
 
         except Exception as e:
@@ -208,8 +220,8 @@ class InstagramDownloaderV2(BaseDownloaders):
             host = parsed.netloc
             self.__DOWNLOAD_HEADERS["Host"] = host
 
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(30)) as session:
-                async with session.get(url=media.download_url, headers=self.__DOWNLOAD_HEADERS) as download_media:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
+                async with session.get(url=media.download_url, headers=self.__HEADERS, timeout=120) as download_media:
 
                     if download_media.status != 200:
                         return None
@@ -217,9 +229,18 @@ class InstagramDownloaderV2(BaseDownloaders):
                     filename = download_media.headers.get("Content-Type", "").lower()
                     mime_type = 'mp4' if filename == 'video/mp4' else 'jpg'
                     
-                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
-                    with open(media_path, "wb") as file:
-                        file.write(await download_media.read())
+                    with tempfile.NamedTemporaryFile(
+                            mode='wb',
+                            dir=MEDIAS_FOLDER,
+                            suffix=f'.{mime_type}',
+                            delete=False
+                        ) as temp_file:
+                            
+                            temp_file.write(await download_media.read())
+                            temp_file.seek(0)
+                            media_path = temp_file.name
+
+                            self.medias.MEDIAS[index].media_path = media_path
                     
                     self.medias.MEDIAS[index].media_path = media_path
                     return self.medias.MEDIAS[index]
