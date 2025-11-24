@@ -105,3 +105,34 @@ spec:
           persistentVolumeClaim:
             claimName: megadl-bot-logs-pvc
       restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: megadl-worker
+  namespace: megadl-bot
+  labels:
+    app: megadl-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: megadl-worker
+  template:
+    metadata:
+      labels:
+        app: megadl-worker
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: megadl-worker
+          image: ${IMAGE_NAME}:${TAG}
+          command: "/app/rq.sh"
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: megadl-bot-secret
+            - configMapRef:
+                name: megadl-bot-config
+      restartPolicy: Always

@@ -32,11 +32,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Create a startup script
 RUN echo '#!/bin/bash\n\
-echo "Starting Doostino Bot..."\n\
+echo "Starting Downloader..."\n\
 echo "Running database migrations..."\n\
 cd /app/bot && alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\
 python /app/bot/main.py' > /app/start.sh && chmod +x /app/start.sh
+
+RUN echo '#!/bin/bash\n\
+echo "Starting Worker..."\n\
+python /app/bot/rq_worker.py' > /app/rq.sh && chmod +x /app/rq.sh
 
 # Command to run the application
 CMD ["/app/start.sh"]
