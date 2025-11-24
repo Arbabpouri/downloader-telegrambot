@@ -2,6 +2,7 @@ import tempfile
 import aiohttp
 import re
 import shortuuid
+from bs4 import BeautifulSoup
 from urllib.parse import urlparse, unquote
 from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
@@ -183,7 +184,13 @@ class InstagramDownloaderV2(BaseDownloaders):
                         return self.medias
                     
                     links = list(set(links))
+                    soup = BeautifulSoup(html_content, 'html.parser')
+                    p = soup.find('p', attrs={'class': 'text-sm', 'style': 'word-break: break-word; max-width: 100%;'})
 
+                    if p:
+                        text = p.get_text(separator="\n").strip()
+                        self.medias.DESCRIPTION = text
+                        
                     self.medias.STATUS = True
 
                     for link in links:
