@@ -17,7 +17,8 @@ from settings.strings import (
 )
 from functions.filters_functions import set_filter
 from settings.client import client
-from settings.database import SessionLocal, ChannelModel
+from settings.database import SessionLocal
+from models.channel_model import ChannelModel
 
 # endregion
 

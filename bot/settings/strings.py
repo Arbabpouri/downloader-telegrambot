@@ -1,6 +1,4 @@
-from typing import Iterable, Optional
-from models.channel_model import ChannelModel
-from models.user_model import UserModel
+from typing import Optional
 from settings.config import BOT_NAME, BOT_USERNAME, DELETE_MEDIA_TIME_LIMIT
 
 # region functions
@@ -17,7 +15,7 @@ def bot_stats(users: int, channels: int, users_today: int, users_7day: int, user
     )
 
 
-def show_admins(admins: Iterable[UserModel]) -> str:
+def show_admins(admins) -> str:
     message = "👥 <b>لیست مدیران ربات:</b>\n\n"
     for index, admin in enumerate(admins, start=1):
         message += f"{index}. 👤 <b>ادمین:</b> <code>{admin.user_id}</code>\n"
@@ -28,7 +26,7 @@ def message_sended(success_num: int) -> str:
     return f"✅ <b>پیام شما با موفقیت به</b> <code>{success_num:,}</code> <b>کاربر ارسال شد</b>."
 
 
-def channel_deleted(channel: ChannelModel) -> str:
+def channel_deleted(channel) -> str:
     return (
         "🗑 <b>کانال زیر به دلیل حذف ربات از مدیران، از سیستم پاک شد:</b>\n\n"
         f"🆔 <b>ID:</b> <code>{channel.channel_id}</code>\n"
@@ -37,7 +35,7 @@ def channel_deleted(channel: ChannelModel) -> str:
     )
 
 
-def user_info(user: UserModel) -> str:
+def user_info(user) -> str:
     return (
         "ℹ <b>اطلاعات کاربر:</b>\n\n"
         f"🆔 <b>آیدی عددی:</b> <code>{user.user_id}</code>\n"

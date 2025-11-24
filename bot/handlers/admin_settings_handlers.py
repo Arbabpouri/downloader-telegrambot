@@ -2,7 +2,8 @@
 
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message
-from settings.database import SessionLocal, UserModel
+from models.user_model import UserModel
+from settings.database import SessionLocal
 from functions.step_functions import Parts, set_step, delete_step
 from functions.filters_functions import set_filter
 from buttons.inline_buttons import InlineButtons, InlineButtonsData, BackToEnum

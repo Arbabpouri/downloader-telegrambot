@@ -14,7 +14,8 @@ from settings.strings import (
     StringsVariableChangable
 )
 from settings.client import client
-from settings.database import SessionLocal, ConfigsModel
+from settings.database import SessionLocal
+from models.config_model import ConfigsModel
 from settings.config import ConfigVariableChangable
 # endregion
 

@@ -7,7 +7,8 @@ from buttons.inline_buttons import InlineButtonsData, InlineButtons
 from settings.strings import bot_stats
 from functions.filters_functions import set_filter
 from settings.client import client
-from settings.database import SessionLocal, UserModel, ChannelModel, MediaModel
+from settings.database import SessionLocal
+from models import UserModel, ChannelModel, MediaModel
 
 # endregion
 

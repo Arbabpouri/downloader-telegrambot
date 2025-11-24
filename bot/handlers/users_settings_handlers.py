@@ -20,7 +20,8 @@ from settings.strings import (
     user_info as user_info_str, 
 )
 from settings.client import client
-from settings.database import SessionLocal, UserModel
+from settings.database import SessionLocal
+from models.user_model import UserModel
 
 # endregion
 

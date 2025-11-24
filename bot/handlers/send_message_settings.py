@@ -10,7 +10,8 @@ from functions.filters_functions import set_filter
 from buttons.inline_buttons import InlineButtons, InlineButtonsData
 from settings.strings import ENTER_USER_ID, SELECT, ENTER_MESSAGE, SENDING, message_sended, USER_NOT_EXIST, NOT_SEND
 from settings.client import client
-from settings.database import SessionLocal, UserModel
+from settings.database import SessionLocal
+from models.user_model import UserModel
 
 # endregion
 
