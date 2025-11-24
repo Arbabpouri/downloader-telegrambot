@@ -24,15 +24,17 @@ async def _download_task(
     reply_to_message_id: int,
 ) -> None:
     try:
+
+        is_delete = False
+        media_sended = None
+        medias = None
+        wait_message = None
         
         session_name = f"downloads_sessions/download_t_{shortuuid.uuid()[:8]}"
         client = TelegramClient(session=session_name, api_id=API_ID, api_hash=API_HASH)
         client.parse_mode = 'html'
         await client.start(bot_token=BOT_TOKEN)
-        is_delete = False
-        media_sended = None
-        medias = None
-        wait_message = None
+        
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
