@@ -128,7 +128,7 @@ spec:
       containers:
         - name: megadl-worker
           image: ${IMAGE_NAME}:${TAG}
-          command: "/app/rq.sh"
+          command: ["/app/rq.sh"]
           imagePullPolicy: Always
           envFrom:
             - secretRef:
