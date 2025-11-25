@@ -8,9 +8,6 @@ def main():
 
     if not os.path.exists(MEDIAS_FOLDER):
         os.mkdir(MEDIAS_FOLDER)
-    
-    if not os.path.exists("downloads_sessions"):
-        os.mkdir("downloads_sessions")
 
     logging.basicConfig(filename="log.log", filemode="a",format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
     logger = logging.getLogger(__name__)

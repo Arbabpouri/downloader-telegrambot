@@ -3,10 +3,13 @@ from redis import Redis
 from telethon.events import NewMessage, StopPropagation
 from telethon.custom import Message
 from telethon.errors import UserBlockedError, UserIsBlockedError
+from telethon.tl.functions.messages import SendReactionRequest
+from telethon.tl.types import ReactionEmoji, PeerChannel
 from functions.filters_functions import set_filter
 from functions.check_user import check_join
 from functions.download_task import download_task
-from settings.strings import PLEASE_START_BOT
+from models.medias_model import MediaModel
+from settings.strings import PLEASE_START_BOT, PLEASE_WAIT
 from settings.client import client
 from settings.database import SessionLocal, UserModel
 from settings.config import REDIS_DB, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
@@ -32,6 +35,9 @@ async def download_media(event: Message) -> None:
 
     try:
 
+        job = None
+        wait_message = None
+
         if event.is_group:
             with SessionLocal() as session:
                 user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
@@ -41,24 +47,57 @@ async def download_media(event: Message) -> None:
                 else:
                     await event.reply(PLEASE_START_BOT)
                     return
+
+        await client(SendReactionRequest(
+            peer=event.chat_id, 
+            msg_id=event.id, 
+            big=True,
+            reaction=[ReactionEmoji('🫡')]
+        ))
+
+        url = event.message.message
+
+        with SessionLocal() as session:
+
+            medias_saved = session.query(MediaModel).filter_by(url=url).all()
+
+            if medias_saved:
+
+                for media in medias_saved:
+
+                    get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
+
+                    if not get_media:
+                        for media in medias_saved:
+                            session.delete(media)
+                        session.commit()
+                        break
+
+                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id)
                 
-        download_tasks_queue.enqueue(
+                else:
+                    return
+        wait_message = await event.reply(PLEASE_WAIT)
+        job = download_tasks_queue.enqueue(
             download_task,
             sender_id=event.sender_id,
             chat_id=event.chat_id,
-            url=event.message.message,
+            url=url,
             reply_to_message_id=event.id,
+            wait_message_id=wait_message.id
         )
+        
 
     except (UserBlockedError, UserIsBlockedError):
         await event.reply(PLEASE_START_BOT)
         return
     
     except Exception as e:
-        print(e)
+        print('Download Media Handler Error:', e)
         return
 
     finally:
+
         raise StopPropagation
         
 # endregion

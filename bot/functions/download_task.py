@@ -22,15 +22,15 @@ async def _download_task(
     chat_id: int,
     url: str,
     reply_to_message_id: int,
+    wait_message_id: int
 ) -> None:
     try:
 
         is_delete = False
         media_sended = None
         medias = None
-        wait_message = None
         
-        session_name = f"downloads_sessions/download_t_{shortuuid.uuid()[:8]}"
+        session_name = fr"/tmp/download_t_{shortuuid.uuid()[:8]}"
         client = TelegramClient(session=session_name, api_id=API_ID, api_hash=API_HASH)
         client.parse_mode = 'html'
         await client.start(bot_token=BOT_TOKEN)
@@ -55,30 +55,7 @@ async def _download_task(
         else:
             return
 
-        wait_message = await client.send_message(chat_id, PLEASE_WAIT, reply_to=reply_to_message_id)
         set_step(sender_id, Parts.DOWNLOADING)
-
-        with SessionLocal() as session:
-
-            medias_saved = session.query(MediaModel).filter_by(url=url).all()
-
-            if medias_saved:
-
-                for media in medias_saved:
-
-                    get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
-
-                    if not get_media:
-                        for media in medias_saved:
-                            session.delete(media)
-                        session.commit()
-                        break
-
-                    # await client(SetTypingRequest(event.chat, action=SendMessageUploadDocumentAction(1)))
-                    media_sended = await client.send_message(chat_id, message=get_media, reply_to=reply_to_message_id)
-                
-                else:
-                    return
 
         medias = await downloader.get_medias()
 
@@ -190,8 +167,8 @@ async def _download_task(
 
         delete_step(sender_id)
 
-        if wait_message:
-            await wait_message.delete()
+        if wait_message_id:
+            await client.delete_messages(chat_id, wait_message_id)
         
         if is_delete and media_sended:
             
@@ -226,6 +203,7 @@ def download_task(
     chat_id: int,
     url: str,
     reply_to_message_id: int,
+    wait_message_id: int
 ) -> None:
     loop = asyncio.get_event_loop()
     loop.run_until_complete(
@@ -234,5 +212,6 @@ def download_task(
             chat_id=chat_id,
             url=url,
             reply_to_message_id=reply_to_message_id,
+            wait_message_id=wait_message_id
         )
     )
