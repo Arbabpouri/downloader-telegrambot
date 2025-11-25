@@ -194,8 +194,8 @@ async def _download_task(
             await client.disconnect()
         except:
             pass
-        if os.path.exists(f"{session_name}.session"):
-            os.remove(f"{session_name}.session")
+        if os.path.exists(fr"{session_name}.session"):
+            os.remove(fr"{session_name}.session")
 
 
 def download_task(

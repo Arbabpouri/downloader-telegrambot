@@ -30,7 +30,7 @@ download_tasks_queue = Queue(
 
 # region NewMessage Handlers
 
-@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True), pattern=r"(http(s)?:\/\/)?(www\.)?"))
+@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True), pattern=r"^((http(s)?:\/\/)|(www\.)).*"))
 async def download_media(event: Message) -> None:
 
     try:
