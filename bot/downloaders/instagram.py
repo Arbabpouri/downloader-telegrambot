@@ -178,32 +178,52 @@ class InstagramDownloaderV2(BaseDownloaders):
                     pattern = r'<a[^>]+href="([^"]*media\.php\?media[^"]+)"[^>]*>(?:.|\n)*?(?:Download|Download HD)(?:.|\n)*?<\/a>'
 
                     links = re.findall(pattern, html_content, flags=re.IGNORECASE)
+                    soup = BeautifulSoup(html_content, 'html.parser')
+
+                    if links:
+                        links = list(set(links))
+                        
+                        p = soup.find('p', attrs={'class': 'text-sm', 'style': 'word-break: break-word; max-width: 100%;'})
+
+                        if p:
+                            text = p.get_text(separator="\n").strip()
+                            self.medias.DESCRIPTION = text
+
+                        self.medias.STATUS = True
+
+                        for link in links:
+                            link = unquote(link)
+                            match = re.search(r"media=(https://scontent.+?)&name=", link)
+                            if match:
+                                real_url = match.group(1)
+                                self.medias.MEDIAS.append(
+                                    Media(
+                                        download_url=real_url,
+                                    )
+                                )
+                        return self.medias
+
+                    account_profile = soup.find(
+                        'img', 
+                        attrs={
+                            'alt': 'Instagram Logo', 
+                            'class': 'rounded-circle', 
+                            'style': 'width: 100px; height: 100px;',
+                        }
+                    )
                     
-                    if not links:
-                        self.medias.STATUS = None
+                    if account_profile and account_profile.get('src', None):
+                        self.medias.STATUS = True
+                        self.medias.MEDIAS.append(
+                            Media(
+                                download_url=account_profile.get('src', None)
+                            )
+                        )
                         return self.medias
                     
-                    links = list(set(links))
-                    soup = BeautifulSoup(html_content, 'html.parser')
-                    p = soup.find('p', attrs={'class': 'text-sm', 'style': 'word-break: break-word; max-width: 100%;'})
-
-                    if p:
-                        text = p.get_text(separator="\n").strip()
-                        self.medias.DESCRIPTION = text
-                        
-                    self.medias.STATUS = True
-
-                    for link in links:
-                        link = unquote(link)
-                        match = re.search(r"media=(https://scontent.+?)&name=", link)
-                        if match:
-                            real_url = match.group(1)
-                            self.medias.MEDIAS.append(
-                                Media(
-                                    download_url=real_url,
-                                )
-                            )
+                    self.medias.STATUS = None
                     return self.medias
+                    
 
         except Exception as e:
             print('error in InstagramDownloader.get_medias :', e.__repr__())
