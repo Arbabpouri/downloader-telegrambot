@@ -12,3 +12,4 @@ class ConfigsModel(Base):
     message_to_support_text: Mapped[str] = mapped_column(Text, default=StringsVariableChangable.MESSAGE_TO_SUPPORT_TEXT)
     help_text: Mapped[str] = mapped_column(Text, default=StringsVariableChangable.HELP)
     rules_text: Mapped[str] = mapped_column(Text, default=StringsVariableChangable.RULES)
+    youtube_cookie: Mapped[str] = mapped_column(Text, nullable=True, default=None)

@@ -2,7 +2,7 @@ import re
 import os
 import asyncio
 import shortuuid
-from telethon.types import PeerChannel
+from telethon.types import PeerChannel, DocumentAttributeVideo
 from telethon.errors import WebpageCurlFailedError, WebpageMediaEmptyError, MediaEmptyError, ExternalUrlInvalidError
 from functions.step_functions import set_step, delete_step, Parts
 from settings.strings import media_downloaded, MEDIA_NOT_FOUND, ERROR, UPLOADING, PLEASE_WAIT, DELETE_MEDIA_WARN
@@ -14,6 +14,7 @@ from downloaders.soundcloud import SoundCloudDownloader
 from downloaders.tiktok import TikTokDownloader
 from downloaders.pinterest import PinterestDownloader
 from downloaders.twitter import TwitterDownloader
+from downloaders.youtube import YouTubeDownloader
 from telethon import TelegramClient
 
 
@@ -51,7 +52,10 @@ async def _download_task(
         elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
             downloader = TwitterDownloader(url)
             is_delete = True
-        
+
+        elif re.match(r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))", url):
+            downloader = YouTubeDownloader(url)
+
         else:
             return
 
@@ -74,10 +78,21 @@ async def _download_task(
                 
                 try:
 
+                    if media.duration and media.width and media.height:
+                        document_attrs = [
+                            DocumentAttributeVideo(
+                                duration=float(media.duration),
+                                w=media.width,
+                                h=media.height,
+                                supports_streaming=True
+                            )
+                        ]
+                    else:
+                        document_attrs = None
+
                     media_sended = None
                     uploading_message = await client.send_message(chat_id, UPLOADING)
                     caption = media_downloaded(medias.TITLE, medias.DESCRIPTION)
-                    # await client(SetTypingRequest(event.chat, action=SendMessageUploadDocumentAction(10)))
 
                     if media.download_url:
 
@@ -87,6 +102,7 @@ async def _download_task(
                             caption=caption, 
                             reply_to=reply_to_message_id,
                             supports_streaming=True,
+                            attributes=document_attrs
                         )
                     
                     else:
@@ -125,7 +141,8 @@ async def _download_task(
                         chat_id, 
                         file=media_path, 
                         caption=caption, 
-                        reply_to=reply_to_message_id
+                        reply_to=reply_to_message_id,
+                        attributes=document_attrs
                     )
 
                 except Exception as e:
@@ -178,6 +195,9 @@ async def _download_task(
                 await media_sended.delete()
             except:
                 pass
+        
+        if isinstance(downloader, YouTubeDownloader):
+            downloader.remove_cookie()
 
         if medias and medias.STATUS is True:
 
