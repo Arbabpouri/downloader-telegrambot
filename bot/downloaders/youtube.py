@@ -57,30 +57,36 @@ class YouTubeDownloader(BaseDownloaders):
         if self.__tmp_cookie and os.path.exists(self.__tmp_cookie):
             os.remove(self.__tmp_cookie)
 
-    async def get_medias(self) -> Medias:
+    def __get_cookies(self) -> str | None:
+        
         try:
             
             with SessionLocal() as session:
 
                 cookie = session.query(ConfigsModel.youtube_cookie).first()
-
                 if not cookie:
-                    self.medias.STATUS = False
-                    return self.medias
+                    return None
                 
-                with tempfile.NamedTemporaryFile(
-                    mode='w+',
-                    dir='/tmp/',
-                    suffix=f'.txt',
-                    delete=False,
-                    
-                ) as temp_file:
-                        
-                        temp_file.write(cookie[0])
-                        temp_file.seek(0)
-                        self.__tmp_cookie = temp_file.name
-                    
-                self.__ydl_opts['cookiefile'] = self.__tmp_cookie
+                with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".txt") as tmp:
+                    tmp.write(cookie[0])
+                    self.__tmp_cookie = tmp.name
+
+                return self.__tmp_cookie
+
+        except Exception as e:
+            print(f"error in YouTubeDownloader.__get_cookies :", e.__repr__())
+            return None
+
+    async def get_medias(self) -> Medias:
+        
+        try:
+            
+            cookie_path = self.__get_cookies()
+            if not cookie_path:
+                self.medias.STATUS = None
+                return self.medias
+            
+            self.__ydl_opts['cookiefile'] = cookie_path
         
             with yt_dlp.YoutubeDL(self.__ydl_opts) as ydl:
                 info = ydl.extract_info(self.url, download=False)
@@ -99,7 +105,6 @@ class YouTubeDownloader(BaseDownloaders):
                     Media(
                         download_url=media_url,
                         media_type='mp4',
-                        media_obj=ydl,
                         duration=info.get('duration', None),
                         width=info.get('width', None),
                         height=info.get('height', None),
@@ -124,26 +129,29 @@ class YouTubeDownloader(BaseDownloaders):
 
             filesize = media.info.get('filesize', None)
 
-            if filesize and filesize > (1 * 1024 * 1024 * 1024):
+            if filesize and filesize > 1 * 1024 * 1024 * 1024:
                 return None
             
-            media.media_obj.download([self.url])
+            with yt_dlp.YoutubeDL(self.__ydl_opts) as ydl:
             
-            name = media.info.get('id', None)
-            ext = media.info.get('ext', None)
-
-            if not name or not ext:
-                self.medias.STATUS = None
-                return self.medias
-
-            media_path = media.media_obj.prepare_filename(media.info)
-
-            if not os.path.exists(media_path):
-                return None
+                ydl.download([self.url])
             
-            self.medias.MEDIAS[index].media_path = media_path
-            return self.medias.MEDIAS[index]
+                name = media.info.get('id', None)
+                ext = media.info.get('ext', None)
+
+                if not name or not ext:
+                    self.medias.STATUS = None
+                    return self.medias
+
+                media_path = ydl.prepare_filename(media.info)
+
+                if not os.path.exists(media_path):
+                    return None
+                
+                self.medias.MEDIAS[index].media_path = media_path
+                return self.medias.MEDIAS[index]
 
         except Exception as e:
             print(f"error in YouTubeDownloader.download_media :", e)
             return None
+        

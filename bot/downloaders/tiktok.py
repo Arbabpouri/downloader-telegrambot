@@ -35,9 +35,9 @@ class TikTokDownloader(BaseDownloaders):
         try:
             
 
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(20)) as session:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
 
-                async with session.post(self.__api_url, headers=self.__header_ssstik, data=self.__download_post_data) as response:
+                async with session.post(self.__api_url, headers=self.__header_ssstik, data=self.__download_post_data, timeout=120) as response:
                         
                     if response.status != 200:
                         self.medias.STATUS = None
@@ -80,9 +80,9 @@ class TikTokDownloader(BaseDownloaders):
 
             media = self.medias.MEDIAS[index]
 
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(50)) as session:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
 
-                async with session.post(media.download_url, headers=self.__header_tiktokcdn) as response:
+                async with session.post(media.download_url, headers=self.__header_tiktokcdn, timeout=120) as response:
                         
                     if response.status == 200:
 

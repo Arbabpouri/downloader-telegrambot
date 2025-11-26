@@ -11,7 +11,6 @@ class Media(BaseModel):
     download_url: Optional[str] = None
     media_path: Optional[str] = None
     media_type: Optional[str] = None
-    media_obj: Optional[Any] = None
     duration: Optional[int] = None
     width: Optional[int] = None
     height: Optional[int] = None
