@@ -3,6 +3,7 @@
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message
 from models.user_model import UserModel
+from models.config_model import ConfigsModel
 from settings.database import SessionLocal
 from functions.step_functions import Parts, set_step, delete_step
 from functions.filters_functions import set_filter
@@ -135,6 +136,30 @@ async def delete_admin(event: Message) -> None:
             
             await event.reply(USER_NOT_EXIST, buttons=InlineButtons.CANCEL_ADMIN)        
        
+    
+    finally:
+        raise StopPropagation
+
+
+@client.on(event=NewMessage(incoming=True, pattern=fr"^{Commands.ADD_COOKIE} .+", func=lambda e: set_filter(e, is_admin=True)))
+async def add_cookie_command(event: Message) -> None:
+    try:
+
+        cookie = event.message.message.replace(f"{Commands.ADD_COOKIE} ", "", 1)
+        
+        with SessionLocal() as session:
+            config = session.query(ConfigsModel).first()
+            if not config:
+                config = ConfigsModel(cookie=cookie)
+                session.add(config)
+
+            config.youtube_cookie = cookie
+            session.commit()
+
+        await event.reply(ADDED, buttons=InlineButtons.ADMIN_PANEL)
+    
+    except Exception as e:
+        print("Error in add_cookie_command:", e)
     
     finally:
         raise StopPropagation

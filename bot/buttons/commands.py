@@ -4,3 +4,4 @@ class Commands:
     HELP = "/help"
     RULES = "/rules"
     CONTACT_US = "/support"
+    ADD_COOKIE = "/addcookie"
