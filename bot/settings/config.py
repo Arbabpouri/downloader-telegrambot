@@ -44,7 +44,7 @@ DEFAULT_ADMINS_USER_ID = {
 }
 CREATOR_USER_ID = get_env_int('CREATOR_USER_ID', 2056493966)
 SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME', "Jarrare") # without @, example Jarrae
-MEDIAS_FOLDER = r"./medias"
+MEDIAS_FOLDER = r"/tmp/"
 MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
 DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT', 30)  # in seconds, default 30 seconds
 class ConfigVariableChangable:
