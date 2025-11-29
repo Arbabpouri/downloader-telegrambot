@@ -151,14 +151,8 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
                 try:
 
                     media_sended = None
-<<<<<<< HEAD
-                    uploading_message = await client.send_message(
-                        chat_id,
-                        lang_func(UPLOADING),
-                        parse_mode=ParseMode.HTML)
-=======
+
                     uploading_message = await client.send_message(chat_id, lang_func("UPLOADING"), parse_mode=ParseMode.HTML)
->>>>>>> 047c3f7 (fix import)
 
                     caption = lang_func("MEDIA_DOWNLOADED").format(
                         title=medias.TITLE, description=medias.DESCRIPTION)
