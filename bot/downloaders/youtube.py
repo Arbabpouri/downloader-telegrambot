@@ -5,7 +5,7 @@ import random
 from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
 from settings.database import SessionLocal
-from models.config_model import ConfigsModel
+from models.youtube_cookie_model import YouTubeCookie
                     
 
 class YouTubeDownloader(BaseDownloaders):
@@ -63,12 +63,12 @@ class YouTubeDownloader(BaseDownloaders):
             
             with SessionLocal() as session:
 
-                cookie = session.query(ConfigsModel.youtube_cookie).first()
+                cookie = session.query(YouTubeCookie).first()
                 if not cookie:
                     return None
                 
                 with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".txt") as tmp:
-                    tmp.write(cookie[0])
+                    tmp.write(cookie.youtube_cookie)
                     self.__tmp_cookie = tmp.name
 
                 return self.__tmp_cookie

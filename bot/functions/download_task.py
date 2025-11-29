@@ -5,7 +5,6 @@ from aiogram import Bot
 from aiogram.types import URLInputFile, FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
-from settings.strings import media_downloaded, MEDIA_NOT_FOUND, ERROR, UPLOADING, DELETE_MEDIA_WARN
 from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN
 from models.medias_model import MediaModel
@@ -152,10 +151,14 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
                 try:
 
                     media_sended = None
+<<<<<<< HEAD
                     uploading_message = await client.send_message(
                         chat_id,
                         lang_func(UPLOADING),
                         parse_mode=ParseMode.HTML)
+=======
+                    uploading_message = await client.send_message(chat_id, lang_func("UPLOADING"), parse_mode=ParseMode.HTML)
+>>>>>>> 047c3f7 (fix import)
 
                     caption = lang_func("MEDIA_DOWNLOADED").format(
                         title=medias.TITLE, description=medias.DESCRIPTION)

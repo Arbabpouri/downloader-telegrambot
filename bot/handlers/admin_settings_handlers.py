@@ -2,7 +2,7 @@
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message
 from models.user_model import UserModel
-from models.config_model import ConfigsModel
+from models.youtube_cookie_model import YouTubeCookie
 from settings.database import SessionLocal
 from functions.step_functions import Parts, set_step, delete_step
 from functions.filters_functions import set_filter
@@ -114,13 +114,14 @@ async def add_cookie_command(event: Message) -> None:
         
         cookie = event.message.message.replace(f"{Commands.ADD_COOKIE} ", "", 1)
         with SessionLocal() as session:
-            config = session.query(ConfigsModel).first()
+            config = session.query(YouTubeCookie).first()
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
             lang_func = get_translation(lang=user.language_code).gettext
             if not config:
-                config = ConfigsModel(cookie=cookie)
+                config = YouTubeCookie(youtube_cookie=cookie)
                 session.add(config)
-            config.youtube_cookie = cookie
+            else:
+                config.youtube_cookie = cookie
             session.commit()
         await event.reply(lang_func("ADDED"), buttons=InlineButtons.admin_panel(lang_func))
     finally:

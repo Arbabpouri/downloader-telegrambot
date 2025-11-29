@@ -1,5 +1,6 @@
 from functions.translator import _
 
+<<<<<<< HEAD
 # region functions
 
 # def bot_stats(users: int, channels: int, users_today: int, users_7day: int, users_30day: int, downloads_today: int) -> str:
@@ -44,6 +45,8 @@ from functions.translator import _
 
 # endregion
 
+=======
+>>>>>>> 047c3f7 (fix import)
 # region variable
 
 BOT_STATS = _("BOT_STATS")

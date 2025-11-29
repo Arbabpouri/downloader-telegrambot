@@ -5,20 +5,10 @@ from functions.translator import _
 
 
 class UrlButtonString:
-    SUPPORT_CHANNEL_URL_BUTTON = _("SUPPORT_CHANNEL_URL_BUTTON")
+    pass
 
 
 class UrlButtons:
-    
-
-    @staticmethod
-    async def support_channel(support_channel_url: str, lang_func):
-                
-        return (
-            (
-                Button.url(text=lang_func("SUPPORT_CHANNEL_URL_BUTTON"), url=support_channel_url),
-            ),
-        )
     
 
     @staticmethod

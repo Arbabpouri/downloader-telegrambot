@@ -7,9 +7,8 @@ class Base(DeclarativeBase):
     id: Mapped[int] = mapped_column(primary_key=True)
 
 
-from settings.config import DEFAULT_ADMINS_USER_ID, ConfigVariableChangable
+from settings.config import DEFAULT_ADMINS_USER_ID
 from models import *
-from settings.strings import StringsVariableChangable
 
 
 POSTGRES_USER = os.getenv("POSTGRES_USER")
@@ -37,16 +36,6 @@ def default_data() -> None:
             if not user:
                 session.add(UserModel(user_id=admin, is_admin=True))
             
-        configs = session.query(ConfigsModel).first()
-        if not configs:
-            configs = ConfigsModel()
-            session.add(configs)
         
         session.commit()
-            
-        StringsVariableChangable.START_MENU = configs.start_menu_text
-        StringsVariableChangable.HELP = configs.help_text
-        StringsVariableChangable.RULES = configs.rules_text
-        StringsVariableChangable.MESSAGE_TO_SUPPORT_TEXT = configs.message_to_support_text
-        ConfigVariableChangable.SUPPORT_CHANNEL_URL = configs.support_channel_url
             

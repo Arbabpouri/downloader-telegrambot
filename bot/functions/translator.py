@@ -1,4 +1,3 @@
-from babel.support import Translations
 from models.user_model import UserModel
 from settings import database
 import gettext

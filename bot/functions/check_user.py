@@ -7,8 +7,7 @@ from settings.database import SessionLocal
 from typing import Optional
 from models import ChannelModel, UserModel
 from settings.client import client
-from settings.config import CREATOR_USER_ID, ConfigVariableChangable
-from settings.strings import channel_deleted, JOIN_TO_CHANNELS
+from settings.config import CREATOR_USER_ID
 from buttons.url_buttons import UrlButtons
 from functions.translator import get_translation
 

@@ -1,5 +1,5 @@
 from telethon import TelegramClient
-from settings.config import API_HASH, API_ID, SESSION_NAME, BOT_TOKEN
+from settings.config import API_HASH, API_ID, SESSION_NAME
 
 
 client = TelegramClient(

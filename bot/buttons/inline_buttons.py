@@ -228,54 +228,6 @@ class InlineButtons:
         )
 
     @staticmethod
-    def configs_panel(lang_func):
-
-        return (
-            (
-                Button.inline(text=lang_func("CHANGE_TEXTS_SETTINGS_BUTTON"), data=InlineButtonsData.CHANGE_TEXTS_SETTINGS),
-            ),
-            (
-                Button.inline(text=lang_func("CHANGE_BOT_INFO_SETTINGS_BUTTON"), data=InlineButtonsData.CHANGE_BOT_INFO_SETTINGS),
-            ),
-            (
-                InlineButtons.back_to(back_to=BackToEnum.ADMIN_PANEL, lang_func=lang_func),
-            ),
-        )
-
-    @staticmethod
-    def change_bot_info_settings(lang_func):
-
-        return (
-            (
-                Button.inline(text=lang_func("CHANGE_SUPPORT_CHANNEL_BUTTON"), data=InlineButtonsData.CHANGE_SUPPORT_CHANNEL),
-            ),
-            (
-                InlineButtons.back_to(back_to=BackToEnum.BOT_SETTINGS_PANEL, lang_func=lang_func),
-            )
-        )
-    
-    @staticmethod
-    def change_texts_settings(lang_func):
-
-        return (
-            (
-                Button.inline(text=lang_func("CHANGE_START_MENU_TEXT_BUTTON"), data=InlineButtonsData.CHANGE_START_MENU_TEXT),
-            ),
-            (
-                Button.inline(text=lang_func("CHANGE_RULES_TEXT_BUTTON"), data=InlineButtonsData.CHANGE_RULES_TEXT),
-            ),
-            (
-                Button.inline(text=lang_func("CHANGE_HELP_TEXT_BUTTON"), data=InlineButtonsData.CHANGE_HELP_TEXT),
-            ),
-            (
-                Button.inline(text=lang_func("CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"), data=InlineButtonsData.CHANGE_MESSAGE_TO_SUPPORT_TEXT),
-            ),
-            (
-                InlineButtons.back_to(back_to=BackToEnum.BOT_SETTINGS_PANEL, lang_func=lang_func),
-            ),
-        )
-
-    @staticmethod
     def cancel_admin(lang_func):
 
         return (
