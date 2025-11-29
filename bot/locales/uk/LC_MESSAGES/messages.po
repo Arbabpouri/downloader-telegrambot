@@ -154,420 +154,202 @@ msgstr ""
 #: settings/strings.py:56
 msgid "BOT_STATS"
 msgstr ""
+"📊 <b>Загальна статистика бота</b>\n"
+"\n"
+"🫂 <b>Всього користувачів:</b> <code>{all_users:,}</code>\n"
+"🔐 <b>Заблокованих каналів:</b> <code>{channels:,}</code>\n"
+"📥 <b>Сьогодні завантажень:</b> <code>{downloads_today:,}</code>\n"
+"👤 <b>Сьогодні користувачів:</b> <code>{users_today:,}</code>\n"
+"📅 <b>Користувачів за 7 днів:</b> <code>{users_7day:,}</code>\n"
+"📆 <b>Користувачів за 30 днів:</b> <code>{users_30day:,}</code>\n"
 
 #: settings/strings.py:57
 msgid "SHOW_ADMINS"
 msgstr ""
+"👥 <b>Список адміністраторів бота:</b>\n"
+"\n"
 
 #: settings/strings.py:58
 msgid "MESSAGE_SENDED"
 msgstr ""
+"✅ <b>Ваше повідомлення успішно відправлено</b> <code>{success_num:,}</code> <b>користувачам</b>."
 
 #: settings/strings.py:59
 msgid "CHANNEL_DELETED"
 msgstr ""
+"🗑 <b>Наступний канал було видалено з системи, оскільки бота було видалено з адміністраторів:</b>\n"
+"\n"
+"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
+"📛 <b>Назва:</b> <code>{channel_name}</code>\n"
+"🔗 <b>Посилання:</b> <a href='{channel_url}'>Увійти до каналу</a>\n"
 
 #: settings/strings.py:60
 msgid "USER_INFO"
 msgstr ""
+"ℹ <b>Інформація про користувача:</b>\n"
+"\n"
+"🆔 <b>Числовий ID:</b> <code>{user_id}</code>\n"
+"💰 <b>Баланс:</b> <code>{balance:,} Томан</code>\n"
+"⛓ <b>Кількість рефералів:</b> <code>{referrals_count}</code>\n"
 
 #: settings/strings.py:61
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
+"{title}"
+"{description}"
+"🚀 <i>Завантажено через</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
 #: settings/strings.py:62
 msgid "ADMIN_PANEL"
-msgstr ""
+msgstr "💢 <b>Ласкаво просимо до панелі адміністратора</b>"
 
 #: settings/strings.py:63
 msgid "CONTACT_US"
-msgstr ""
+msgstr "💬 <b>Зв'яжіться з нами через кнопку нижче.</b> 👇"
 
 #: settings/strings.py:64
 msgid "SELECT"
-msgstr ""
+msgstr "⭕️ <b>Виберіть опцію:</b> 👇"
 
 #: settings/strings.py:65
 msgid "BACKED"
-msgstr ""
+msgstr "🔙 <b>Повернення виконано</b>"
 
 #: settings/strings.py:66
 msgid "NEW_UPDATE"
-msgstr ""
+msgstr "💭 <i>Цей розділ буде додано в майбутніх оновленнях</i>"
 
 #: settings/strings.py:67
 msgid "DELETED"
-msgstr ""
+msgstr "❌ <b>Успішно видалено</b>"
 
 #: settings/strings.py:68
 msgid "CANCELED"
-msgstr ""
+msgstr "❤️ <b>Операцію успішно скасовано</b>"
 
 #: settings/strings.py:69
 msgid "ADDED"
-msgstr ""
+msgstr "✅ <b>Успішно додано</b>"
 
 #: settings/strings.py:70
 msgid "NO_YOU"
-msgstr ""
+msgstr "⛔ <b>Ви не можете виконувати операції над собою</b>"
 
 #: settings/strings.py:71
 msgid "IS_CREATOR"
-msgstr ""
+msgstr "⛔ <b>Цей користувач є творцем бота</b>"
 
 #: settings/strings.py:72
 msgid "USER_EXIST"
-msgstr ""
+msgstr "👤 <b>Ця особа є в списку</b>"
 
 #: settings/strings.py:73
 msgid "USER_NOT_EXIST"
-msgstr ""
+msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
 
 #: settings/strings.py:74
 msgid "ENTER_USER_ID"
-msgstr ""
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
 
 #: settings/strings.py:75
 msgid "ENTER_TEXT"
-msgstr ""
+msgstr "📜 <b>Будь ласка, надішліть ваш текст:</b>"
 
 #: settings/strings.py:76
 msgid "ENTER_VALUE"
-msgstr ""
+msgstr "📊 <b>Будь ласка, введіть значення:</b>"
 
 #: settings/strings.py:77
 msgid "ADD_CHANNEL"
 msgstr ""
+"📌 <b>Спочатку зробіть бота адміністратором каналу, потім перешліть повідомлення з каналу</b>"
 
 #: settings/strings.py:78
 msgid "ENTER_URL"
-msgstr ""
+msgstr "🔑 <b>Будь ласка, надішліть посилання:</b>"
 
 #: settings/strings.py:79
 msgid "PLEASE_START_BOT"
-msgstr ""
+msgstr "⚠ <b>Користувач повинен спочатку запустити бота</b>"
 
 #: settings/strings.py:80
 msgid "ENTER_NUMBER"
-msgstr ""
+msgstr "⛔ <b>Вводьте лише числові значення</b>"
 
 #: settings/strings.py:81
 msgid "BOT_NOT_ADMIN"
-msgstr ""
+msgstr "🤖 <b>Бот не є адміністратором каналу</b>"
 
 #: settings/strings.py:82
 msgid "ERROR"
-msgstr ""
+msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
 
 #: settings/strings.py:83
 msgid "UPDATED"
-msgstr ""
+msgstr "💥 <b>Оновлення виконано</b>"
 
 #: settings/strings.py:84
 msgid "TEXT_IS_LONG"
-msgstr ""
+msgstr "❌ <b>Занадто багато символів, будь ласка, скоротьте</b>"
 
 #: settings/strings.py:85
 msgid "ENTER_MESSAGE"
-msgstr ""
+msgstr "💎 <b>Будь ласка, надішліть ваше повідомлення</b>"
 
 #: settings/strings.py:86
 msgid "SENDING"
-msgstr ""
+msgstr "📌 <b>Відправка...</b>"
 
 #: settings/strings.py:87
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr ""
+msgstr "⚠ <b>Цей канал вже зареєстровано</b>"
 
 #: settings/strings.py:88
 msgid "JOIN_TO_CHANNELS"
-msgstr ""
+msgstr "⚠ <b>Для використання бота ви повинні приєднатися до наступних каналів:</b>"
 
 #: settings/strings.py:89
 msgid "NOT_SEND"
-msgstr ""
+msgstr "🧶 <b>Повідомлення не відправлено, ймовірно, користувач заблокував бота</b>"
 
 #: settings/strings.py:90
 msgid "SEND_AMOUNT"
-msgstr ""
+msgstr "💰 <b>Надішліть суму:</b>"
 
 #: settings/strings.py:91
 msgid "SENDED"
-msgstr ""
+msgstr "✨ <b>Повідомлення успішно відправлено</b>"
 
 #: settings/strings.py:92
 msgid "MEDIA_NOT_FOUND"
-msgstr ""
+msgstr "✨ <b>Медіа для завантаження не знайдено</b> 👀"
 
 #: settings/strings.py:93
 msgid "UPLOADING"
-msgstr ""
+msgstr "📤 <b>Завантаження...</b>"
 
 #: settings/strings.py:94
 msgid "PLEASE_WAIT"
-msgstr ""
+msgstr "⏳ <b>Будь ласка, зачекайте...</b>"
 
 #: settings/strings.py:95
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
+"🚫 <b>Через наявність неприйнятного контенту відправлені медіа будуть видалені через <code>{DELETE_MEDIA_TIME_LIMIT}</code> секунд, будь ласка, збережіть їх де-небудь</b>"
 
 #: settings/strings.py:96
 msgid "START_MENU"
 msgstr ""
+"<b>Привіт, просто скопіюйте посилання того, що хочете завантажити, і надішліть сюди ❤️</b>"
 
 #: settings/strings.py:97
 msgid "RULES"
-msgstr ""
+msgstr "Текст правил за замовчуванням"
 
 #: settings/strings.py:98
 msgid "HELP"
-msgstr ""
+msgstr "Текст довідки за замовчуванням"
 
 #: settings/strings.py:99
 msgid "MESSAGE_TO_SUPPORT_TEXT"
-msgstr ""
-
-#~ msgid "👥|امار ربات|👥"
-#~ msgstr ""
-
-#~ msgid "👨🏻‍💻|مدیریت ادمین|🧑🏻‍💻"
-#~ msgstr ""
-
-#~ msgid "👀|مدیریت کاربران|👀"
-#~ msgstr ""
-
-#~ msgid "🔐|مدیریت کانال ها|🔐"
-#~ msgstr ""
-
-#~ msgid "📨|بخش ارسال|📨"
-#~ msgstr ""
-
-#~ msgid "⚙️|تنظیمات|⚙️"
-#~ msgstr ""
-
-#~ msgid "➕| افزودن ادمین"
-#~ msgstr ""
-
-#~ msgid "➖| حذف ادمین"
-#~ msgstr ""
-
-#~ msgid "👁| مشاهده ادمین ها"
-#~ msgstr ""
-
-#~ msgid "➕| افزودن کانال"
-#~ msgstr ""
-
-#~ msgid "➖| حذف کانال"
-#~ msgstr ""
-
-#~ msgid "📩|پیام به کاربر|👤"
-#~ msgstr ""
-
-#~ msgid "📩|پیام به کاربران|👥"
-#~ msgstr ""
-
-#~ msgid "⏩|فوروارد به کاربر|👤"
-#~ msgstr ""
-
-#~ msgid "⏩|فوروارد به کاربران|👥"
-#~ msgstr ""
-
-#~ msgid "❌| بن کردن کاربر"
-#~ msgstr ""
-
-#~ msgid "✅|  انبن کردن کاربر"
-#~ msgstr ""
-
-#~ msgid "👀| مشخصات کاربر"
-#~ msgstr ""
-
-#~ msgid "🔋 | افزایش موجودی کاربر"
-#~ msgstr ""
-
-#~ msgid "🪫 | کاهش موجودی کاربر"
-#~ msgstr ""
-
-#~ msgid "📌 | تنظیمات اطلاعات ربات"
-#~ msgstr ""
-
-#~ msgid "📌 | تنظیمات متن ها"
-#~ msgstr ""
-
-#~ msgid "⚙️| تغییر متن قوانین"
-#~ msgstr ""
-
-#~ msgid "⚙️| تغییر متن راهنما"
-#~ msgstr ""
-
-#~ msgid "⚙️| تغییر کانال اعتماد"
-#~ msgstr ""
-
-#~ msgid "⚙️| تغییر متن شروع"
-#~ msgstr ""
-
-#~ msgid "⚙️| تغییر متن پشتیبانی"
-#~ msgstr ""
-
-#~ msgid "تایید عضویت ✅"
-#~ msgstr ""
-
-#~ msgid "⁉ متوجه شدم"
-#~ msgstr ""
-
-#~ msgid "📍 | بازگشت"
-#~ msgstr ""
-
-#~ msgid "✔ تایید"
-#~ msgstr ""
-
-#~ msgid "❌ رد"
-#~ msgstr ""
-
-#~ msgid "✍🏻| پیام به ادمین |✍🏻"
-#~ msgstr ""
-
-#~ msgid "💢| کانال پشتیبانی |💢"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "📊 <b>آمار کلی ربات</b>\n"
-#~ "\n"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "👥 <b>لیست مدیران ربات:</b>\n"
-#~ "\n"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "🗑 <b>کانال زیر به دلیل حذف ربات از مدیران، از سیستم پاک شد:</b>\n"
-#~ "\n"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "ℹ <b>اطلاعات کاربر:</b>\n"
-#~ "\n"
-#~ msgstr ""
-
-#~ msgid ""
-#~ " ...\n"
-#~ "\n"
-#~ msgstr ""
-
-#~ msgid "💢 <b>به پنل مدیریت خوش آمدید</b>"
-#~ msgstr ""
-
-#~ msgid "💬 <b>ارتباط با ما از طریق دکمه زیر.</b> 👇"
-#~ msgstr ""
-
-#~ msgid "⭕️ <b>یک گزینه را انتخاب کنید:</b> 👇"
-#~ msgstr ""
-
-#~ msgid "🔙 <b>بازگشت انجام شد</b>"
-#~ msgstr ""
-
-#~ msgid "💭 <i>این بخش در بروزرسانی‌های بعدی اضافه می‌شود</i>"
-#~ msgstr ""
-
-#~ msgid "❤️ <b>عملیات با موفقیت لغو شد</b>"
-#~ msgstr ""
-
-#~ msgid "❌ <b>با موفقیت حذف شد</b>"
-#~ msgstr ""
-
-#~ msgid "✅ <b>با موفقیت اضافه شد</b>"
-#~ msgstr ""
-
-#~ msgid "⛔ <b>نمی‌توانید روی خودتان عملیاتی انجام دهید</b>"
-#~ msgstr ""
-
-#~ msgid "⛔ <b>این کاربر سازنده ربات است</b>"
-#~ msgstr ""
-
-#~ msgid "👤 <b>این شخص در لیست وجود دارد</b>"
-#~ msgstr ""
-
-#~ msgid "👤 <b>این شخص در لیست وجود ندارد، لطفاً بررسی کنید</b>"
-#~ msgstr ""
-
-#~ msgid "🔢 <b>لطفاً آیدی عددی را ارسال کنید:</b>"
-#~ msgstr ""
-
-#~ msgid "📜 <b>لطفاً متن خود را ارسال کنید:</b>"
-#~ msgstr ""
-
-#~ msgid "📊 <b>لطفاً مقدار را وارد کنید:</b>"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "📌 <b>ابتدا ربات را مدیر کانال "
-#~ "کنید، سپس یک پیام از کانال فوروارد"
-#~ " کنید</b>"
-#~ msgstr ""
-
-#~ msgid "🔑 <b>لطفاً لینک را ارسال کنید:</b>"
-#~ msgstr ""
-
-#~ msgid "⚠ <b>کاربر باید ابتدا ربات را استارت کند</b>"
-#~ msgstr ""
-
-#~ msgid "⛔ <b>فقط مقدار عددی وارد کنید</b>"
-#~ msgstr ""
-
-#~ msgid "🤖 <b>ربات در کانال مدیر نیست</b>"
-#~ msgstr ""
-
-#~ msgid "📍 <b>خطایی رخ داد، لطفاً بعداً دوباره تلاش کنید</b>"
-#~ msgstr ""
-
-#~ msgid "💥 <b>بروزرسانی انجام شد</b>"
-#~ msgstr ""
-
-#~ msgid "❌ <b>تعداد کاراکترها زیاد است، لطفاً کوتاه‌تر کنید</b>"
-#~ msgstr ""
-
-#~ msgid "💎 <b>لطفاً پیام خود را ارسال کنید</b>"
-#~ msgstr ""
-
-#~ msgid "📌 <b>در حال ارسال...</b>"
-#~ msgstr ""
-
-#~ msgid "⚠ <b>این کانال قبلاً ثبت شده است</b>"
-#~ msgstr ""
-
-#~ msgid "⚠ <b>برای استفاده از ربات باید در کانال‌های زیر عضو شوید:</b>"
-#~ msgstr ""
-
-#~ msgid "🧶 <b>پیام ارسال نشد، احتمالاً کاربر ربات را بلاک کرده است</b>"
-#~ msgstr ""
-
-#~ msgid "✨ <b>پیام با موفقیت ارسال شد</b>"
-#~ msgstr ""
-
-#~ msgid "💰 <b>مقدار را ارسال کنید:</b>"
-#~ msgstr ""
-
-#~ msgid "✨ <b>رسانه‌ای برای دانلود پیدا نشد</b> 👀"
-#~ msgstr ""
-
-#~ msgid "📤 <b>در حال آپلود...</b>"
-#~ msgstr ""
-
-#~ msgid "⏳ <b>لطفاً منتظر بمانید...</b>"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "<b>سلام، فقط کافیه لینک چیزی که "
-#~ "میخوای دانلود کنی رو کپی کنی و "
-#~ "اینجا بفرستی ❤️</b>"
-#~ msgstr ""
-
-#~ msgid "متن پیش فرض قوانین"
-#~ msgstr ""
-
-#~ msgid "متن پیش فرض راهنما"
-#~ msgstr ""
-
-#~ msgid "متن پیشفرض توجیح کاربر برای پیام به پشتیبانی"
-#~ msgstr ""
-
+msgstr "Текст обґрунтування користувача для повідомлення в підтримку за замовчуванням"

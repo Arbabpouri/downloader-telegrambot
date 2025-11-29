@@ -153,178 +153,205 @@ msgstr ""
 #: settings/strings.py:56
 msgid "BOT_STATS"
 msgstr ""
+"📊 <b>Bot Overall Statistics</b>\n"
+"\n"
+"🫂 <b>Total Users:</b> <code>{all_users:,}</code>\n"
+"🔐 <b>Locked Channels:</b> <code>{channels:,}</code>\n"
+"📥 <b>Downloads Today:</b> <code>{downloads_today:,}</code>\n"
+"👤 <b>Users Today:</b> <code>{users_today:,}</code>\n"
+"📅 <b>Users Last 7 Days:</b> <code>{users_7day:,}</code>\n"
+"📆 <b>Users Last 30 Days:</b> <code>{users_30day:,}</code>\n"
 
 #: settings/strings.py:57
 msgid "SHOW_ADMINS"
 msgstr ""
+"👥 <b>Bot Administrators List:</b>\n"
+"\n"
 
 #: settings/strings.py:58
 msgid "MESSAGE_SENDED"
 msgstr ""
+"✅ <b>Your message was successfully sent to</b> <code>{success_num:,}</code> <b>users</b>."
 
 #: settings/strings.py:59
 msgid "CHANNEL_DELETED"
 msgstr ""
+"🗑 <b>The following channel was removed from the system because the bot was removed from administrators:</b>\n"
+"\n"
+"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
+"📛 <b>Title:</b> <code>{channel_name}</code>\n"
+"🔗 <b>Link:</b> <a href='{channel_url}'>Enter Channel</a>\n"
 
 #: settings/strings.py:60
 msgid "USER_INFO"
 msgstr ""
+"ℹ <b>User Information:</b>\n"
+"\n"
+"🆔 <b>Numeric ID:</b> <code>{user_id}</code>\n"
+"💰 <b>Balance:</b> <code>{balance:,} Toman</code>\n"
+"⛓ <b>Number of Referrals:</b> <code>{referrals_count}</code>\n"
 
 #: settings/strings.py:61
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
+"{title}"
+"{description}"
+"🚀 <i>Downloaded By</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
 #: settings/strings.py:62
 msgid "ADMIN_PANEL"
-msgstr ""
+msgstr "💢 <b>Welcome to Admin Panel</b>"
 
 #: settings/strings.py:63
 msgid "CONTACT_US"
-msgstr ""
+msgstr "💬 <b>Contact us through the button below.</b> 👇"
 
 #: settings/strings.py:64
 msgid "SELECT"
-msgstr ""
+msgstr "⭕️ <b>Select an option:</b> 👇"
 
 #: settings/strings.py:65
 msgid "BACKED"
-msgstr ""
+msgstr "🔙 <b>Return completed</b>"
 
 #: settings/strings.py:66
 msgid "NEW_UPDATE"
-msgstr ""
+msgstr "💭 <i>This section will be added in future updates</i>"
 
 #: settings/strings.py:67
 msgid "DELETED"
-msgstr ""
+msgstr "❌ <b>Successfully deleted</b>"
 
 #: settings/strings.py:68
 msgid "CANCELED"
-msgstr ""
+msgstr "❤️ <b>Operation cancelled successfully</b>"
 
 #: settings/strings.py:69
 msgid "ADDED"
-msgstr ""
+msgstr "✅ <b>Successfully added</b>"
 
 #: settings/strings.py:70
 msgid "NO_YOU"
-msgstr ""
+msgstr "⛔ <b>You cannot perform operations on yourself</b>"
 
 #: settings/strings.py:71
 msgid "IS_CREATOR"
-msgstr ""
+msgstr "⛔ <b>This user is the bot creator</b>"
 
 #: settings/strings.py:72
 msgid "USER_EXIST"
-msgstr ""
+msgstr "👤 <b>This person exists in the list</b>"
 
 #: settings/strings.py:73
 msgid "USER_NOT_EXIST"
-msgstr ""
+msgstr "👤 <b>This person does not exist in the list, please check</b>"
 
 #: settings/strings.py:74
 msgid "ENTER_USER_ID"
-msgstr ""
+msgstr "🔢 <b>Please send the numeric ID:</b>"
 
 #: settings/strings.py:75
 msgid "ENTER_TEXT"
-msgstr ""
+msgstr "📜 <b>Please send your text:</b>"
 
 #: settings/strings.py:76
 msgid "ENTER_VALUE"
-msgstr ""
+msgstr "📊 <b>Please enter the value:</b>"
 
 #: settings/strings.py:77
 msgid "ADD_CHANNEL"
 msgstr ""
+"📌 <b>First make the bot a channel admin, then forward a message from the channel</b>"
 
 #: settings/strings.py:78
 msgid "ENTER_URL"
-msgstr ""
+msgstr "🔑 <b>Please send the link:</b>"
 
 #: settings/strings.py:79
 msgid "PLEASE_START_BOT"
-msgstr ""
+msgstr "⚠ <b>User must start the bot first</b>"
 
 #: settings/strings.py:80
 msgid "ENTER_NUMBER"
-msgstr ""
+msgstr "⛔ <b>Only enter numeric values</b>"
 
 #: settings/strings.py:81
 msgid "BOT_NOT_ADMIN"
-msgstr ""
+msgstr "🤖 <b>Bot is not admin in the channel</b>"
 
 #: settings/strings.py:82
 msgid "ERROR"
-msgstr ""
+msgstr "📍 <b>An error occurred, please try again later</b>"
 
 #: settings/strings.py:83
 msgid "UPDATED"
-msgstr ""
+msgstr "💥 <b>Update completed</b>"
 
 #: settings/strings.py:84
 msgid "TEXT_IS_LONG"
-msgstr ""
+msgstr "❌ <b>Too many characters, please shorten it</b>"
 
 #: settings/strings.py:85
 msgid "ENTER_MESSAGE"
-msgstr ""
+msgstr "💎 <b>Please send your message</b>"
 
 #: settings/strings.py:86
 msgid "SENDING"
-msgstr ""
+msgstr "📌 <b>Sending...</b>"
 
 #: settings/strings.py:87
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr ""
+msgstr "⚠ <b>This channel is already registered</b>"
 
 #: settings/strings.py:88
 msgid "JOIN_TO_CHANNELS"
-msgstr ""
+msgstr "⚠ <b>To use the bot, you must join the following channels:</b>"
 
 #: settings/strings.py:89
 msgid "NOT_SEND"
-msgstr ""
+msgstr "🧶 <b>Message not sent, probably user has blocked the bot</b>"
 
 #: settings/strings.py:90
 msgid "SEND_AMOUNT"
-msgstr ""
+msgstr "💰 <b>Send the amount:</b>"
 
 #: settings/strings.py:91
 msgid "SENDED"
-msgstr ""
+msgstr "✨ <b>Message sent successfully</b>"
 
 #: settings/strings.py:92
 msgid "MEDIA_NOT_FOUND"
-msgstr ""
+msgstr "✨ <b>No media found for download</b> 👀"
 
 #: settings/strings.py:93
 msgid "UPLOADING"
-msgstr ""
+msgstr "📤 <b>Uploading...</b>"
 
 #: settings/strings.py:94
 msgid "PLEASE_WAIT"
-msgstr ""
+msgstr "⏳ <b>Please wait...</b>"
 
 #: settings/strings.py:95
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
+"🚫 <b>Due to the presence of inappropriate media, the sent media will be deleted in <code>{DELETE_MEDIA_TIME_LIMIT}</code> seconds, please save them somewhere</b>"
 
 #: settings/strings.py:96
 msgid "START_MENU"
 msgstr ""
+"<b>Hello, just copy the link of what you want to download and send it here ❤️</b>"
 
 #: settings/strings.py:97
 msgid "RULES"
-msgstr ""
+msgstr "Default Rules Text"
 
 #: settings/strings.py:98
 msgid "HELP"
-msgstr ""
+msgstr "Default Help Text"
 
 #: settings/strings.py:99
 msgid "MESSAGE_TO_SUPPORT_TEXT"
-msgstr ""
+msgstr "Default User Justification Text for Support Message"
 
 #~ msgid "👥|امار ربات|👥"
 #~ msgstr "👥|Bot Statistics|👥"

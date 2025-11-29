@@ -30,9 +30,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
+# Compile Babel translations
+RUN cd /app/bot && python -m babel compile -d locales -D messages
+
 # Create a startup script
 RUN echo '#!/bin/bash\n\
 echo "Starting Downloader..."\n\
+echo "Compiling translations..."\n\
+cd /app/bot && python -m babel compile -d locales -D messages\n\
 echo "Running database migrations..."\n\
 cd /app/bot && alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\

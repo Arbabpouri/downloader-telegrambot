@@ -101,7 +101,10 @@ async def new_channel(event: Message) -> None:
             else:
                 await event.reply(lang_func("CHANNEL_ALREADY_EXIST"))
     except Exception as e:
-        await event.reply(f"{lang_func("ADD_CHANNEL")}\n\n{lang_func("ERROR")} : \n{e}", buttons=InlineButtons.cancel_admin(lang_func))
+        add_channel_text = lang_func("ADD_CHANNEL")
+        error_text = lang_func("ERROR")
+        error_msg = f"{add_channel_text}\n\n{error_text}: \n{e}"
+        await event.reply(error_msg, buttons=InlineButtons.cancel_admin(lang_func))
     finally:
         raise StopPropagation
 

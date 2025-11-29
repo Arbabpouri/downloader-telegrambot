@@ -7,42 +7,35 @@ from functions.translator import _
 #         "BOT_STATS"
 #     )
 
-
 # def show_admins(admins) -> str:
 #     return _(
 #         "SHOW_ADMINS"
 #     )
-
 
 # def message_sended(success_num: int) -> str:
 #     return _(
 #         "MESSAGE_SENDED"
 #     )
 
-
 # def channel_deleted(channel) -> str:
 #     return _(
 #         "CHANNEL_DELETED"
 #     )
-
 
 # def user_info(user) -> str:
 #     return _(
 #         "USER_INFO"
 #     )
 
-
 # def increase_user_balance(value: float | int) -> str:
 #     return _(
 #         "INCREASE_USER_BALANCE"
 #     )
 
-
 # def reduce_user_balance(value: float | int) -> str:
 #     return _(
 #         "REDUCE_USER_BALANCE"
 #     )
-
 
 # def media_downloaded(title: Optional[str] = None, description: Optional[str] = None) -> str:
 #     return _(
@@ -97,5 +90,17 @@ START_MENU = _("START_MENU")
 RULES = _("RULES")
 HELP = _("HELP")
 MESSAGE_TO_SUPPORT_TEXT = _("MESSAGE_TO_SUPPORT_TEXT")
+
+# endregion
+
+# region variable for change
+
+
+class StringsVariableChangable:
+    START_MENU = "<b>سلام، فقط کافیه لینک چیزی که میخوای دانلود کنی رو کپی کنی و اینجا بفرستی ❤️</b>"
+    RULES = "متن پیش فرض قوانین"
+    HELP = "متن پیش فرض راهنما"
+    MESSAGE_TO_SUPPORT_TEXT = "متن پیشفرض توجیح کاربر برای پیام به پشتیبانی"
+
 
 # endregion
