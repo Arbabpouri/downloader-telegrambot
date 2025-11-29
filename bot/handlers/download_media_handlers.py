@@ -9,11 +9,10 @@ from functions.filters_functions import set_filter
 from functions.check_user import check_join
 from functions.download_task import download_task
 from models.medias_model import MediaModel
-from settings.strings import PLEASE_START_BOT, PLEASE_WAIT
 from settings.client import client
 from settings.database import SessionLocal, UserModel
 from settings.config import REDIS_DB, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
-
+from functions.translator import get_translation
 
 # ---------------- Redis Config ------------------
 redis = Redis(
@@ -27,26 +26,28 @@ download_tasks_queue = Queue(
     connection=redis
 )
 
-
 # region NewMessage Handlers
 
 @client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True), pattern=r"^((http(s)?:\/\/)|(www\.)).*"))
 async def download_media(event: Message) -> None:
-
     try:
-
+        
         job = None
         wait_message = None
+            
+        with SessionLocal() as session:
+            
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            language_code = user.language_code
+            lang_func = get_translation(lang=language_code).gettext
 
-        if event.is_group:
-            with SessionLocal() as session:
-                user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            if event.is_group:
                 if user:
-                    if not await check_join(event.sender_id, send_message=True):
+                    if not await check_join(event.sender_id, send_message=True, lang_func=lang_func):
                         return
                 else:
-                    await event.reply(PLEASE_START_BOT)
-                    return
+                    await event.reply(lang_func("PLEASE_START_BOT"))
+                        
 
         await client(SendReactionRequest(
             peer=event.chat_id, 
@@ -58,46 +59,37 @@ async def download_media(event: Message) -> None:
         url = event.message.message
 
         with SessionLocal() as session:
-
             medias_saved = session.query(MediaModel).filter_by(url=url).all()
-
             if medias_saved:
-
                 for media in medias_saved:
-
                     get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
-
                     if not get_media:
                         for media in medias_saved:
                             session.delete(media)
                         session.commit()
                         break
-
                     await client.send_message(event.chat_id, message=get_media, reply_to=event.id)
-                
                 else:
                     return
-        wait_message = await event.reply(PLEASE_WAIT)
+
+        wait_message = await event.reply(lang_func("PLEASE_WAIT"))
         job = download_tasks_queue.enqueue(
             download_task,
             sender_id=event.sender_id,
             chat_id=event.chat_id,
             url=url,
             reply_to_message_id=event.id,
-            wait_message_id=wait_message.id
+            wait_message_id=wait_message.id,
+            language_code=language_code
         )
-        
 
     except (UserBlockedError, UserIsBlockedError):
-        await event.reply(PLEASE_START_BOT)
+        await event.reply(lang_func("PLEASE_START_BOT"))
         return
-    
     except Exception as e:
         print('Download Media Handler Error:', e)
         return
-
     finally:
-
         raise StopPropagation
-        
+
 # endregion

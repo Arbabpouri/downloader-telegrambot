@@ -1,46 +1,33 @@
 # region imports
-
 from telethon.events import CallbackQuery, StopPropagation
 from functions.step_functions import delete_step
 from buttons.inline_buttons import InlineButtons, InlineButtonsData
-from buttons.text_buttons import TextButtons
-from settings.strings import CANCELED, ERROR
+from functions.translator import get_translation
 from settings.client import client
-
 # endregion
-
 
 # region CallBackQuery Handlers
 
-# CallbackQuery handler, cancel and delete step
 @client.on(event=CallbackQuery(data=InlineButtonsData.CANCEL_USER))
 async def cancel_user_inline(event: CallbackQuery.Event) -> None:
-    
     try:
-
-        await event.reply(CANCELED, buttons=TextButtons.START_MENU)
-    
+        lang_func = get_translation(user_id=event.sender_id).gettext
+        await event.reply(lang_func("CANCELED"))
     except:
-        await event.reply(ERROR, buttons=TextButtons.START_MENU)
-    
+        await event.reply(lang_func("ERROR"))
     finally:
         delete_step(event.sender_id)
         raise StopPropagation
-    
-    
-# CallbackQuery handler, cancel and delete step
+
 @client.on(event=CallbackQuery(data=InlineButtonsData.CANCEL_ADMIN))
 async def cancel_admin_inline(event: CallbackQuery.Event) -> None:
-    
     try:
-        await event.edit(CANCELED, buttons=InlineButtons.ADMIN_PANEL)
-    
+        lang_func = get_translation(user_id=event.sender_id).gettext
+        await event.edit(lang_func("CANCELED"), buttons=InlineButtons.admin_panel(lang_func))
     except:
-        await event.edit(ERROR, buttons=InlineButtons.ADMIN_PANEL)
-    
+        await event.edit(lang_func("ERROR"), buttons=InlineButtons.admin_panel(lang_func))
     finally:
         delete_step(event.sender_id)
         raise StopPropagation
-
 
 # endregion

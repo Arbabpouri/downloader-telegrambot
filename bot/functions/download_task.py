@@ -16,7 +16,7 @@ from downloaders.pinterest import PinterestDownloader
 from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
-
+from functions.translator import get_translation
 
 
 async def auto_upload_media(
@@ -91,6 +91,7 @@ async def auto_upload_media(
 async def _download_task(
     sender_id: int,
     chat_id: int,
+    language_code: str,
     url: str,
     reply_to_message_id: int,
     wait_message_id: int
@@ -100,6 +101,7 @@ async def _download_task(
         is_delete = False
         media_sended = None
         medias = None
+        lang_func = get_translation(lang=language_code).gettext
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
@@ -125,15 +127,16 @@ async def _download_task(
 
         medias = await downloader.get_medias()
         client = Bot(token=BOT_TOKEN)
+        
 
         if not medias:
-            await client.send_message(chat_id, MEDIA_NOT_FOUND, reply_to_message_id=reply_to_message_id)
+            await client.send_message(chat_id, lang_func("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
 
         elif medias.STATUS is None:
-            await client.send_message(chat_id, MEDIA_NOT_FOUND, reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
+            await client.send_message(chat_id, lang_func("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
         
         elif medias.STATUS is False:
-            await client.send_message(chat_id, ERROR, reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
+            await client.send_message(chat_id, lang_func("ERROR"), reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
 
         else:
 
@@ -142,8 +145,9 @@ async def _download_task(
                 try:
 
                     media_sended = None
-                    uploading_message = await client.send_message(chat_id, UPLOADING, parse_mode=ParseMode.HTML)
-                    caption = media_downloaded(medias.TITLE, medias.DESCRIPTION)
+                    uploading_message = await client.send_message(chat_id, lang_func(UPLOADING), parse_mode=ParseMode.HTML)
+
+                    caption = lang_func("MEDIA_DOWNLOADED").format(title=medias.TITLE, description=medias.DESCRIPTION)
 
                     media_sended = await auto_upload_media(
                         client=client,
@@ -214,7 +218,7 @@ async def _download_task(
 
     except Exception as e:
         print(e)
-        await client.send_message(chat_id, ERROR, reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
+        await client.send_message(chat_id, lang_func("ERROR"), reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
 
     finally:
 
@@ -223,10 +227,10 @@ async def _download_task(
         if wait_message_id:
             await client.delete_messages(chat_id, [wait_message_id])
         
-        if is_delete and media_sended:
+        if is_delete and media_sended and lang_func:
             
             try:
-                await client.send_message(chat_id, DELETE_MEDIA_WARN, reply_to_message_id=media_sended.message_id, parse_mode=ParseMode.HTML)
+                await client.send_message(chat_id, lang_func("DELETE_MEDIA_WARN"), reply_to_message_id=media_sended.message_id, parse_mode=ParseMode.HTML)
                 await asyncio.sleep(DELETE_MEDIA_TIME_LIMIT)
                 await media_sended.delete()
             except:
@@ -256,6 +260,7 @@ async def _download_task(
 def download_task(
     sender_id: int,
     chat_id: int,
+    language_code: str,
     url: str,
     reply_to_message_id: int,
     wait_message_id: int
@@ -265,6 +270,7 @@ def download_task(
         _download_task(
             sender_id=sender_id,
             chat_id=chat_id,
+            language_code=language_code,
             url=url,
             reply_to_message_id=reply_to_message_id,
             wait_message_id=wait_message_id

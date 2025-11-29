@@ -10,3 +10,5 @@ class UserModel(Base):
     is_admin: Mapped[bool] = mapped_column(default=False, index=True)
     is_ban: Mapped[bool] = mapped_column(default=False, index=True)
     joined_datetime: Mapped[datetime] = mapped_column(default=datetime.now, index=True)
+
+    language_code: Mapped[str] = mapped_column(server_default='en', nullable=False)

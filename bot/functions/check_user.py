@@ -11,9 +11,10 @@ from settings.client import client
 from settings.config import CREATOR_USER_ID, ConfigVariableChangable
 from settings.strings import channel_deleted, JOIN_TO_CHANNELS
 from buttons.url_buttons import UrlButtons
+from functions.translator import get_translation
 # endregion
 
-async def check_join(user_id: int, send_message: Optional[bool] = False) -> bool:
+async def check_join(user_id: int, lang_func, send_message: Optional[bool] = False) -> bool:
 
     with SessionLocal() as session:
         channels = session.query(ChannelModel).all()
@@ -34,7 +35,8 @@ async def check_join(user_id: int, send_message: Optional[bool] = False) -> bool
             
             except (ChatAdminRequiredError, ChannelPrivateError):
                 try:
-                    await client.send_message((CREATOR_USER_ID), message=channel_deleted(channel))
+                    text = lang_func("CHANNEL_DELETED").format(channel_id=channel.channel_id, channel_name=channel.channel_name, channel_url=channel.channel_url)
+                    await client.send_message(CREATOR_USER_ID, message=text)
                 except Exception as e:
                     print(e)
                     
@@ -51,17 +53,19 @@ async def check_join(user_id: int, send_message: Optional[bool] = False) -> bool
 
         try:
             if send_message and not_joined:
-                await client.send_message(PeerUser(user_id), JOIN_TO_CHANNELS, buttons=await UrlButtons.channels_locked(not_joined))
+                await client.send_message(PeerUser(user_id), lang_func("JOIN_TO_CHANNELS"), buttons=await UrlButtons.channels_locked(not_joined, lang_func))
         except Exception as e:
             print("error in send message for join channel : ", e)
         finally:
             return False
 
 async def check_user(user_id: int) -> bool:
-    is_joined = await check_join(user_id=user_id, send_message=True)
+    
     with SessionLocal() as session:
 
         user = session.query(UserModel).filter_by(user_id=int(user_id)).first()
+        lang_func = get_translation(user.language_code).gettext
+        is_joined = await check_join(user_id=user_id, send_message=True, lang_func=lang_func)
         
         if not user:
             user = UserModel(user_id=int(user_id))

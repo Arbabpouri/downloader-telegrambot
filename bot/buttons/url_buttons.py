@@ -1,37 +1,28 @@
 from telethon import Button
 from buttons.inline_buttons import InlineButtons
-from settings.config import SUPPORT_USERNAME
 from models.channel_model import ChannelModel
-
+from functions.translator import _
 
 
 class UrlButtonString:
-    CONTACT_US = "✍🏻| پیام به ادمین |✍🏻"
-    SUPPORT_CHANNEL = "💢| کانال پشتیبانی |💢"
+    SUPPORT_CHANNEL_URL_BUTTON = _("SUPPORT_CHANNEL_URL_BUTTON")
 
 
 class UrlButtons:
     
-    
-    CONTACT_US = (
-        (
-            Button.url(text=UrlButtonString.CONTACT_US, url=f"t.me/{SUPPORT_USERNAME}"),
-        ),
-    )
-
 
     @staticmethod
-    async def support_channel(support_channel_url: str):
+    async def support_channel(support_channel_url: str, lang_func):
                 
         return (
             (
-                Button.url(text=UrlButtonString.SUPPORT_CHANNEL, url=support_channel_url),
+                Button.url(text=lang_func("SUPPORT_CHANNEL_URL_BUTTON"), url=support_channel_url),
             ),
         )
     
 
     @staticmethod
-    async def channels_locked(channels: list[ChannelModel]):
+    async def channels_locked(channels: list[ChannelModel], lang_func):
                 
         buttons = []
 
@@ -45,7 +36,7 @@ class UrlButtons:
 
         buttons.append(
             (
-                InlineButtons.CHECK_JOINED_CHANNEL
+                InlineButtons.check_joined_channel(lang_func)
             )
         )
 
