@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-11-29 17:54+0330\n"
+"POT-Creation-Date: 2025-11-30 00:04+0330\n"
 "PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,330 +18,573 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-
 #: buttons/inline_buttons.py:48
-msgid "👥|امار ربات|👥"
-msgstr "👥|Bot Statistics|👥"
+msgid "BOT_STATS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:49
-msgid "👨🏻‍💻|مدیریت ادمین|🧑🏻‍💻"
-msgstr "👨🏻‍💻|Admin Management|🧑🏻‍💻"
+msgid "ADMIN_SETTING_PANEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:50
-msgid "👀|مدیریت کاربران|👀"
-msgstr "👀|User Management|👀"
+msgid "USER_SETTING_PANEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:51
-msgid "🔐|مدیریت کانال ها|🔐"
-msgstr "🔐|Channel Management|🔐"
+msgid "CHANNEL_PANEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:52
-msgid "📨|بخش ارسال|📨"
-msgstr "📨|Broadcast Section|📨"
+msgid "SEND_PANEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:53
-msgid "⚙️|تنظیمات|⚙️"
-msgstr "⚙️|Settings|⚙️"
+msgid "CHANGE_CONFIGS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:55
-msgid "➕| افزودن ادمین"
-msgstr "➕| Add Admin"
+msgid "ADD_ADMIN_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:56
-msgid "➖| حذف ادمین"
-msgstr "➖| Remove Admin"
+msgid "DELETE_ADMIN_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:57
-msgid "👁| مشاهده ادمین ها"
-msgstr "👁| View Admins"
+msgid "SHOW_ADMINS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:59
-msgid "➕| افزودن کانال"
-msgstr "➕| Add Channel"
+msgid "ADD_CHANNEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:60
-msgid "➖| حذف کانال"
-msgstr "➖| Remove Channel"
+msgid "DELETE_CHANNEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:62
-msgid "📩|پیام به کاربر|👤"
-msgstr "📩|Message to User|👤"
+msgid "SEND_TO_USER_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:63
-msgid "📩|پیام به کاربران|👥"
-msgstr "📩|Message to Users|👥"
+msgid "SEND_TO_USERS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:64
-msgid "⏩|فوروارد به کاربر|👤"
-msgstr "⏩|Forward to User|👤"
+msgid "FORWARD_TO_USER_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:65
-msgid "⏩|فوروارد به کاربران|👥"
-msgstr "⏩|Forward to Users|👥"
+msgid "FORWARD_TO_USERS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:67
-msgid "❌| بن کردن کاربر"
-msgstr "❌| Ban User"
+msgid "BAN_USER_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:68
-msgid "✅|  انبن کردن کاربر"
-msgstr "✅| Unban User"
+msgid "UNBAN_USER_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:69
-msgid "👀| مشخصات کاربر"
-msgstr "👀| User Details"
+msgid "SHOW_USER_INFO_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:71
-msgid "🔋 | افزایش موجودی کاربر"
-msgstr "🔋 | Increase User Balance"
+msgid "INCREASE_USER_BALANCE_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:72
-msgid "🪫 | کاهش موجودی کاربر"
-msgstr "🪫 | Decrease User Balance"
+msgid "REDUCE_USER_BALANCE_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:74
-msgid "📌 | تنظیمات اطلاعات ربات"
-msgstr "📌 | Bot Information Settings"
+msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:75
-msgid "📌 | تنظیمات متن ها"
-msgstr "📌 | Text Settings"
+msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:77
-msgid "⚙️| تغییر متن قوانین"
-msgstr "⚙️| Change Rules Text"
+msgid "CHANGE_RULES_TEXT_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:78
-msgid "⚙️| تغییر متن راهنما"
-msgstr "⚙️| Change Help Text"
+msgid "CHANGE_HELP_TEXT_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:79
-msgid "⚙️| تغییر کانال اعتماد"
-msgstr "⚙️| Change Trust Channel"
+msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:80
-msgid "⚙️| تغییر متن شروع"
-msgstr "⚙️| Change Start Text"
+msgid "CHANGE_START_MENU_TEXT_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:81
-msgid "⚙️| تغییر متن پشتیبانی"
-msgstr "⚙️| Change Support Text"
+msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:83
-msgid "تایید عضویت ✅"
-msgstr "Verify Membership ✅"
+msgid "JOINED_IN_CHANNEL_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:84
-msgid "⁉ متوجه شدم"
-msgstr "⁉ I Understand"
+msgid "I_UNDERSTAND_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:85
-msgid "📍 | بازگشت"
-msgstr "📍 | Back"
+msgid "BACK_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:86
-msgid "✔ تایید"
-msgstr "✔ Confirm"
+msgid "ACC_BUTTON"
+msgstr ""
 
 #: buttons/inline_buttons.py:87
-msgid "❌ رد"
-msgstr "❌ Reject"
-
-#: buttons/url_buttons.py:9
-msgid "✍🏻| پیام به ادمین |✍🏻"
-msgstr "✍🏻| Message to Admin |✍🏻"
-
-#: buttons/url_buttons.py:10
-msgid "💢| کانال پشتیبانی |💢"
-msgstr "💢| Support Channel |💢"
-
-#: settings/strings.py:9
-msgid ""
-"📊 <b>آمار کلی ربات</b>\n"
-"\n"
+msgid "REJECT_BUTTON"
 msgstr ""
-"📊 <b>Bot Overall Statistics</b>\n"
-"\n"
 
-#: settings/strings.py:20
-msgid ""
-"👥 <b>لیست مدیران ربات:</b>\n"
-"\n"
+#: buttons/url_buttons.py:8
+msgid "SUPPORT_CHANNEL_URL_BUTTON"
 msgstr ""
-"👥 <b>Bot Administrators List:</b>\n"
-"\n"
 
-#: settings/strings.py:34
-msgid ""
-"🗑 <b>کانال زیر به دلیل حذف ربات از مدیران، از سیستم پاک شد:</b>\n"
-"\n"
+#: settings/strings.py:56
+msgid "BOT_STATS"
 msgstr ""
-"🗑 <b>The following channel was removed from the system because the bot was removed from administrators:</b>\n"
-"\n"
 
-#: settings/strings.py:43
-msgid ""
-"ℹ <b>اطلاعات کاربر:</b>\n"
-"\n"
+#: settings/strings.py:57
+msgid "SHOW_ADMINS"
 msgstr ""
-"ℹ <b>User Information:</b>\n"
-"\n"
+
+#: settings/strings.py:58
+msgid "MESSAGE_SENDED"
+msgstr ""
+
+#: settings/strings.py:59
+msgid "CHANNEL_DELETED"
+msgstr ""
+
+#: settings/strings.py:60
+msgid "USER_INFO"
+msgstr ""
+
+#: settings/strings.py:61
+msgid "MEDIA_DOWNLOADED"
+msgstr ""
+
+#: settings/strings.py:62
+msgid "ADMIN_PANEL"
+msgstr ""
+
+#: settings/strings.py:63
+msgid "CONTACT_US"
+msgstr ""
+
+#: settings/strings.py:64
+msgid "SELECT"
+msgstr ""
+
+#: settings/strings.py:65
+msgid "BACKED"
+msgstr ""
+
+#: settings/strings.py:66
+msgid "NEW_UPDATE"
+msgstr ""
+
+#: settings/strings.py:67
+msgid "DELETED"
+msgstr ""
+
+#: settings/strings.py:68
+msgid "CANCELED"
+msgstr ""
+
+#: settings/strings.py:69
+msgid "ADDED"
+msgstr ""
 
 #: settings/strings.py:70
-msgid ""
-" ...\n"
-"\n"
+msgid "NO_YOU"
 msgstr ""
-" ...\n"
-"\n"
+
+#: settings/strings.py:71
+msgid "IS_CREATOR"
+msgstr ""
+
+#: settings/strings.py:72
+msgid "USER_EXIST"
+msgstr ""
+
+#: settings/strings.py:73
+msgid "USER_NOT_EXIST"
+msgstr ""
+
+#: settings/strings.py:74
+msgid "ENTER_USER_ID"
+msgstr ""
+
+#: settings/strings.py:75
+msgid "ENTER_TEXT"
+msgstr ""
+
+#: settings/strings.py:76
+msgid "ENTER_VALUE"
+msgstr ""
+
+#: settings/strings.py:77
+msgid "ADD_CHANNEL"
+msgstr ""
+
+#: settings/strings.py:78
+msgid "ENTER_URL"
+msgstr ""
 
 #: settings/strings.py:79
-msgid "💢 <b>به پنل مدیریت خوش آمدید</b>"
-msgstr "💢 <b>Welcome to Admin Panel</b>"
+msgid "PLEASE_START_BOT"
+msgstr ""
 
 #: settings/strings.py:80
-msgid "💬 <b>ارتباط با ما از طریق دکمه زیر.</b> 👇"
-msgstr "💬 <b>Contact us through the button below.</b> 👇"
+msgid "ENTER_NUMBER"
+msgstr ""
 
 #: settings/strings.py:81
-msgid "⭕️ <b>یک گزینه را انتخاب کنید:</b> 👇"
-msgstr "⭕️ <b>Select an option:</b> 👇"
+msgid "BOT_NOT_ADMIN"
+msgstr ""
 
 #: settings/strings.py:82
-msgid "🔙 <b>بازگشت انجام شد</b>"
-msgstr "🔙 <b>Return completed</b>"
+msgid "ERROR"
+msgstr ""
 
 #: settings/strings.py:83
-msgid "💭 <i>این بخش در بروزرسانی‌های بعدی اضافه می‌شود</i>"
-msgstr "💭 <i>This section will be added in future updates</i>"
+msgid "UPDATED"
+msgstr ""
 
 #: settings/strings.py:84
-msgid "❤️ <b>عملیات با موفقیت لغو شد</b>"
-msgstr "❤️ <b>Operation cancelled successfully</b>"
+msgid "TEXT_IS_LONG"
+msgstr ""
 
 #: settings/strings.py:85
-msgid "❌ <b>با موفقیت حذف شد</b>"
-msgstr "❌ <b>Successfully removed</b>"
+msgid "ENTER_MESSAGE"
+msgstr ""
 
 #: settings/strings.py:86
-msgid "✅ <b>با موفقیت اضافه شد</b>"
-msgstr "✅ <b>Successfully added</b>"
+msgid "SENDING"
+msgstr ""
 
 #: settings/strings.py:87
-msgid "⛔ <b>نمی‌توانید روی خودتان عملیاتی انجام دهید</b>"
-msgstr "⛔ <b>You cannot perform operations on yourself</b>"
+msgid "CHANNEL_ALREADY_EXIST"
+msgstr ""
 
 #: settings/strings.py:88
-msgid "⛔ <b>این کاربر سازنده ربات است</b>"
-msgstr "⛔ <b>This user is the bot creator</b>"
+msgid "JOIN_TO_CHANNELS"
+msgstr ""
 
 #: settings/strings.py:89
-msgid "👤 <b>این شخص در لیست وجود دارد</b>"
-msgstr "👤 <b>This person exists in the list</b>"
+msgid "NOT_SEND"
+msgstr ""
 
 #: settings/strings.py:90
-msgid "👤 <b>این شخص در لیست وجود ندارد، لطفاً بررسی کنید</b>"
-msgstr "👤 <b>This person does not exist in the list, please check</b>"
+msgid "SEND_AMOUNT"
+msgstr ""
 
 #: settings/strings.py:91
-msgid "🔢 <b>لطفاً آیدی عددی را ارسال کنید:</b>"
-msgstr "🔢 <b>Please send the numeric ID:</b>"
+msgid "SENDED"
+msgstr ""
 
 #: settings/strings.py:92
-msgid "📜 <b>لطفاً متن خود را ارسال کنید:</b>"
-msgstr "📜 <b>Please send your text:</b>"
+msgid "MEDIA_NOT_FOUND"
+msgstr ""
 
 #: settings/strings.py:93
-msgid "📊 <b>لطفاً مقدار را وارد کنید:</b>"
-msgstr "📊 <b>Please enter the value:</b>"
+msgid "UPLOADING"
+msgstr ""
 
 #: settings/strings.py:94
-msgid "📌 <b>ابتدا ربات را مدیر کانال کنید، سپس یک پیام از کانال فوروارد کنید</b>"
-msgstr "📌 <b>First make the bot a channel admin, then forward a message from the channel</b>"
+msgid "PLEASE_WAIT"
+msgstr ""
 
 #: settings/strings.py:95
-msgid "🔑 <b>لطفاً لینک را ارسال کنید:</b>"
-msgstr "🔑 <b>Please send the link:</b>"
+msgid "DELETE_MEDIA_WARN"
+msgstr ""
 
 #: settings/strings.py:96
-msgid "⚠ <b>کاربر باید ابتدا ربات را استارت کند</b>"
-msgstr "⚠ <b>User must start the bot first</b>"
+msgid "START_MENU"
+msgstr ""
 
 #: settings/strings.py:97
-msgid "⛔ <b>فقط مقدار عددی وارد کنید</b>"
-msgstr "⛔ <b>Only enter numeric values</b>"
+msgid "RULES"
+msgstr ""
 
 #: settings/strings.py:98
-msgid "🤖 <b>ربات در کانال مدیر نیست</b>"
-msgstr "🤖 <b>Bot is not admin in the channel</b>"
+msgid "HELP"
+msgstr ""
 
 #: settings/strings.py:99
-msgid "📍 <b>خطایی رخ داد، لطفاً بعداً دوباره تلاش کنید</b>"
-msgstr "📍 <b>An error occurred, please try again later</b>"
-
-#: settings/strings.py:100
-msgid "💥 <b>بروزرسانی انجام شد</b>"
-msgstr "💥 <b>Update completed</b>"
-
-#: settings/strings.py:101
-msgid "❌ <b>تعداد کاراکترها زیاد است، لطفاً کوتاه‌تر کنید</b>"
-msgstr "❌ <b>Too many characters, please shorten it</b>"
-
-#: settings/strings.py:102
-msgid "💎 <b>لطفاً پیام خود را ارسال کنید</b>"
-msgstr "💎 <b>Please send your message</b>"
-
-#: settings/strings.py:103
-msgid "📌 <b>در حال ارسال...</b>"
-msgstr "📌 <b>Sending...</b>"
-
-#: settings/strings.py:104
-msgid "⚠ <b>این کانال قبلاً ثبت شده است</b>"
-msgstr "⚠ <b>This channel is already registered</b>"
-
-#: settings/strings.py:105
-msgid "⚠ <b>برای استفاده از ربات باید در کانال‌های زیر عضو شوید:</b>"
-msgstr "⚠ <b>To use the bot, you must join the following channels:</b>"
-
-#: settings/strings.py:106
-msgid "🧶 <b>پیام ارسال نشد، احتمالاً کاربر ربات را بلاک کرده است</b>"
-msgstr "🧶 <b>Message not sent, probably user has blocked the bot</b>"
-
-#: settings/strings.py:107
-msgid "✨ <b>پیام با موفقیت ارسال شد</b>"
-msgstr "✨ <b>Message sent successfully</b>"
-
-#: settings/strings.py:108
-msgid "💰 <b>مقدار را ارسال کنید:</b>"
-msgstr "💰 <b>Send the amount:</b>"
-
-#: settings/strings.py:109
-msgid "✨ <b>رسانه‌ای برای دانلود پیدا نشد</b> 👀"
-msgstr "✨ <b>No media found for download</b> 👀"
-
-#: settings/strings.py:110
-msgid "📤 <b>در حال آپلود...</b>"
-msgstr "📤 <b>Uploading...</b>"
-
-#: settings/strings.py:111
-msgid "⏳ <b>لطفاً منتظر بمانید...</b>"
-msgstr "⏳ <b>Please wait...</b>"
-
-#: settings/strings.py:121
-msgid ""
-"<b>سلام، فقط کافیه لینک چیزی که میخوای دانلود کنی رو کپی کنی و اینجا "
-"بفرستی ❤️</b>"
+msgid "MESSAGE_TO_SUPPORT_TEXT"
 msgstr ""
-"<b>Hello, just copy the link of what you want to download and send it here ❤️</b>"
 
-#: settings/strings.py:122
-msgid "متن پیش فرض قوانین"
-msgstr "Default Rules Text"
+#~ msgid "👥|امار ربات|👥"
+#~ msgstr "👥|Bot Statistics|👥"
 
-#: settings/strings.py:123
-msgid "متن پیش فرض راهنما"
-msgstr "Default Help Text"
+#~ msgid "👨🏻‍💻|مدیریت ادمین|🧑🏻‍💻"
+#~ msgstr "👨🏻‍💻|Admin Management|🧑🏻‍💻"
 
-#: settings/strings.py:124
-msgid "متن پیشفرض توجیح کاربر برای پیام به پشتیبانی"
-msgstr "Default User Justification Text for Support Message"
+#~ msgid "👀|مدیریت کاربران|👀"
+#~ msgstr "👀|User Management|👀"
+
+#~ msgid "🔐|مدیریت کانال ها|🔐"
+#~ msgstr "🔐|Channel Management|🔐"
+
+#~ msgid "📨|بخش ارسال|📨"
+#~ msgstr "📨|Broadcast Section|📨"
+
+#~ msgid "⚙️|تنظیمات|⚙️"
+#~ msgstr "⚙️|Settings|⚙️"
+
+#~ msgid "➕| افزودن ادمین"
+#~ msgstr "➕| Add Admin"
+
+#~ msgid "➖| حذف ادمین"
+#~ msgstr "➖| Remove Admin"
+
+#~ msgid "👁| مشاهده ادمین ها"
+#~ msgstr "👁| View Admins"
+
+#~ msgid "➕| افزودن کانال"
+#~ msgstr "➕| Add Channel"
+
+#~ msgid "➖| حذف کانال"
+#~ msgstr "➖| Remove Channel"
+
+#~ msgid "📩|پیام به کاربر|👤"
+#~ msgstr "📩|Message to User|👤"
+
+#~ msgid "📩|پیام به کاربران|👥"
+#~ msgstr "📩|Message to Users|👥"
+
+#~ msgid "⏩|فوروارد به کاربر|👤"
+#~ msgstr "⏩|Forward to User|👤"
+
+#~ msgid "⏩|فوروارد به کاربران|👥"
+#~ msgstr "⏩|Forward to Users|👥"
+
+#~ msgid "❌| بن کردن کاربر"
+#~ msgstr "❌| Ban User"
+
+#~ msgid "✅|  انبن کردن کاربر"
+#~ msgstr "✅| Unban User"
+
+#~ msgid "👀| مشخصات کاربر"
+#~ msgstr "👀| User Details"
+
+#~ msgid "🔋 | افزایش موجودی کاربر"
+#~ msgstr "🔋 | Increase User Balance"
+
+#~ msgid "🪫 | کاهش موجودی کاربر"
+#~ msgstr "🪫 | Decrease User Balance"
+
+#~ msgid "📌 | تنظیمات اطلاعات ربات"
+#~ msgstr "📌 | Bot Information Settings"
+
+#~ msgid "📌 | تنظیمات متن ها"
+#~ msgstr "📌 | Text Settings"
+
+#~ msgid "⚙️| تغییر متن قوانین"
+#~ msgstr "⚙️| Change Rules Text"
+
+#~ msgid "⚙️| تغییر متن راهنما"
+#~ msgstr "⚙️| Change Help Text"
+
+#~ msgid "⚙️| تغییر کانال اعتماد"
+#~ msgstr "⚙️| Change Trust Channel"
+
+#~ msgid "⚙️| تغییر متن شروع"
+#~ msgstr "⚙️| Change Start Text"
+
+#~ msgid "⚙️| تغییر متن پشتیبانی"
+#~ msgstr "⚙️| Change Support Text"
+
+#~ msgid "تایید عضویت ✅"
+#~ msgstr "Verify Membership ✅"
+
+#~ msgid "⁉ متوجه شدم"
+#~ msgstr "⁉ I Understand"
+
+#~ msgid "📍 | بازگشت"
+#~ msgstr "📍 | Back"
+
+#~ msgid "✔ تایید"
+#~ msgstr "✔ Confirm"
+
+#~ msgid "❌ رد"
+#~ msgstr "❌ Reject"
+
+#~ msgid "✍🏻| پیام به ادمین |✍🏻"
+#~ msgstr "✍🏻| Message to Admin |✍🏻"
+
+#~ msgid "💢| کانال پشتیبانی |💢"
+#~ msgstr "💢| Support Channel |💢"
+
+#~ msgid ""
+#~ "📊 <b>آمار کلی ربات</b>\n"
+#~ "\n"
+#~ msgstr ""
+#~ "📊 <b>Bot Overall Statistics</b>\n"
+#~ "\n"
+
+#~ msgid ""
+#~ "👥 <b>لیست مدیران ربات:</b>\n"
+#~ "\n"
+#~ msgstr ""
+#~ "👥 <b>Bot Administrators List:</b>\n"
+#~ "\n"
+
+#~ msgid ""
+#~ "🗑 <b>کانال زیر به دلیل حذف ربات از مدیران، از سیستم پاک شد:</b>\n"
+#~ "\n"
+#~ msgstr ""
+#~ "🗑 <b>The following channel was removed"
+#~ " from the system because the bot "
+#~ "was removed from administrators:</b>\n"
+#~ "\n"
+
+#~ msgid ""
+#~ "ℹ <b>اطلاعات کاربر:</b>\n"
+#~ "\n"
+#~ msgstr ""
+#~ "ℹ <b>User Information:</b>\n"
+#~ "\n"
+
+#~ msgid ""
+#~ " ...\n"
+#~ "\n"
+#~ msgstr ""
+#~ " ...\n"
+#~ "\n"
+
+#~ msgid "💢 <b>به پنل مدیریت خوش آمدید</b>"
+#~ msgstr "💢 <b>Welcome to Admin Panel</b>"
+
+#~ msgid "💬 <b>ارتباط با ما از طریق دکمه زیر.</b> 👇"
+#~ msgstr "💬 <b>Contact us through the button below.</b> 👇"
+
+#~ msgid "⭕️ <b>یک گزینه را انتخاب کنید:</b> 👇"
+#~ msgstr "⭕️ <b>Select an option:</b> 👇"
+
+#~ msgid "🔙 <b>بازگشت انجام شد</b>"
+#~ msgstr "🔙 <b>Return completed</b>"
+
+#~ msgid "💭 <i>این بخش در بروزرسانی‌های بعدی اضافه می‌شود</i>"
+#~ msgstr "💭 <i>This section will be added in future updates</i>"
+
+#~ msgid "❤️ <b>عملیات با موفقیت لغو شد</b>"
+#~ msgstr "❤️ <b>Operation cancelled successfully</b>"
+
+#~ msgid "❌ <b>با موفقیت حذف شد</b>"
+#~ msgstr "❌ <b>Successfully removed</b>"
+
+#~ msgid "✅ <b>با موفقیت اضافه شد</b>"
+#~ msgstr "✅ <b>Successfully added</b>"
+
+#~ msgid "⛔ <b>نمی‌توانید روی خودتان عملیاتی انجام دهید</b>"
+#~ msgstr "⛔ <b>You cannot perform operations on yourself</b>"
+
+#~ msgid "⛔ <b>این کاربر سازنده ربات است</b>"
+#~ msgstr "⛔ <b>This user is the bot creator</b>"
+
+#~ msgid "👤 <b>این شخص در لیست وجود دارد</b>"
+#~ msgstr "👤 <b>This person exists in the list</b>"
+
+#~ msgid "👤 <b>این شخص در لیست وجود ندارد، لطفاً بررسی کنید</b>"
+#~ msgstr "👤 <b>This person does not exist in the list, please check</b>"
+
+#~ msgid "🔢 <b>لطفاً آیدی عددی را ارسال کنید:</b>"
+#~ msgstr "🔢 <b>Please send the numeric ID:</b>"
+
+#~ msgid "📜 <b>لطفاً متن خود را ارسال کنید:</b>"
+#~ msgstr "📜 <b>Please send your text:</b>"
+
+#~ msgid "📊 <b>لطفاً مقدار را وارد کنید:</b>"
+#~ msgstr "📊 <b>Please enter the value:</b>"
+
+#~ msgid ""
+#~ "📌 <b>ابتدا ربات را مدیر کانال "
+#~ "کنید، سپس یک پیام از کانال فوروارد"
+#~ " کنید</b>"
+#~ msgstr ""
+#~ "📌 <b>First make the bot a channel"
+#~ " admin, then forward a message from"
+#~ " the channel</b>"
+
+#~ msgid "🔑 <b>لطفاً لینک را ارسال کنید:</b>"
+#~ msgstr "🔑 <b>Please send the link:</b>"
+
+#~ msgid "⚠ <b>کاربر باید ابتدا ربات را استارت کند</b>"
+#~ msgstr "⚠ <b>User must start the bot first</b>"
+
+#~ msgid "⛔ <b>فقط مقدار عددی وارد کنید</b>"
+#~ msgstr "⛔ <b>Only enter numeric values</b>"
+
+#~ msgid "🤖 <b>ربات در کانال مدیر نیست</b>"
+#~ msgstr "🤖 <b>Bot is not admin in the channel</b>"
+
+#~ msgid "📍 <b>خطایی رخ داد، لطفاً بعداً دوباره تلاش کنید</b>"
+#~ msgstr "📍 <b>An error occurred, please try again later</b>"
+
+#~ msgid "💥 <b>بروزرسانی انجام شد</b>"
+#~ msgstr "💥 <b>Update completed</b>"
+
+#~ msgid "❌ <b>تعداد کاراکترها زیاد است، لطفاً کوتاه‌تر کنید</b>"
+#~ msgstr "❌ <b>Too many characters, please shorten it</b>"
+
+#~ msgid "💎 <b>لطفاً پیام خود را ارسال کنید</b>"
+#~ msgstr "💎 <b>Please send your message</b>"
+
+#~ msgid "📌 <b>در حال ارسال...</b>"
+#~ msgstr "📌 <b>Sending...</b>"
+
+#~ msgid "⚠ <b>این کانال قبلاً ثبت شده است</b>"
+#~ msgstr "⚠ <b>This channel is already registered</b>"
+
+#~ msgid "⚠ <b>برای استفاده از ربات باید در کانال‌های زیر عضو شوید:</b>"
+#~ msgstr "⚠ <b>To use the bot, you must join the following channels:</b>"
+
+#~ msgid "🧶 <b>پیام ارسال نشد، احتمالاً کاربر ربات را بلاک کرده است</b>"
+#~ msgstr "🧶 <b>Message not sent, probably user has blocked the bot</b>"
+
+#~ msgid "✨ <b>پیام با موفقیت ارسال شد</b>"
+#~ msgstr "✨ <b>Message sent successfully</b>"
+
+#~ msgid "💰 <b>مقدار را ارسال کنید:</b>"
+#~ msgstr "💰 <b>Send the amount:</b>"
+
+#~ msgid "✨ <b>رسانه‌ای برای دانلود پیدا نشد</b> 👀"
+#~ msgstr "✨ <b>No media found for download</b> 👀"
+
+#~ msgid "📤 <b>در حال آپلود...</b>"
+#~ msgstr "📤 <b>Uploading...</b>"
+
+#~ msgid "⏳ <b>لطفاً منتظر بمانید...</b>"
+#~ msgstr "⏳ <b>Please wait...</b>"
+
+#~ msgid ""
+#~ "<b>سلام، فقط کافیه لینک چیزی که "
+#~ "میخوای دانلود کنی رو کپی کنی و "
+#~ "اینجا بفرستی ❤️</b>"
+#~ msgstr ""
+#~ "<b>Hello, just copy the link of "
+#~ "what you want to download and send"
+#~ " it here ❤️</b>"
+
+#~ msgid "متن پیش فرض قوانین"
+#~ msgstr "Default Rules Text"
+
+#~ msgid "متن پیش فرض راهنما"
+#~ msgstr "Default Help Text"
+
+#~ msgid "متن پیشفرض توجیح کاربر برای پیام به پشتیبانی"
+#~ msgstr "Default User Justification Text for Support Message"
+
