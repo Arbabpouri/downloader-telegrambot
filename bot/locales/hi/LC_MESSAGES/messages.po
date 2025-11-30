@@ -295,7 +295,16 @@ msgstr "⚙️ <b>सेटिंग्स</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>कृपया प्लेटफ़ॉर्म URL भेजें</b>"
+msgstr ""
+"🔗 <b>कृपया प्लेटफ़ॉर्म URL भेजें</b>\n"
+"\n"
+"<b>समर्थित प्लेटफ़ॉर्म:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107

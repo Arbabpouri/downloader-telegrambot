@@ -295,7 +295,16 @@ msgstr "⚙️ <b>Pengaturan</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>Silakan kirim URL platform</b>"
+msgstr ""
+"🔗 <b>Silakan kirim URL platform</b>\n"
+"\n"
+"<b>Platform yang didukung:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107

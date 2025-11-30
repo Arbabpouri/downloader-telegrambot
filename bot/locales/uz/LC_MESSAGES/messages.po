@@ -295,7 +295,16 @@ msgstr "⚙️ <b>Sozlamalar</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>Iltimos platforma URL manzilini yuboring</b>"
+msgstr ""
+"🔗 <b>Iltimos platforma URL manzilini yuboring</b>\n"
+"\n"
+"<b>Qo'llab-quvvatlanadigan platformalar:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107

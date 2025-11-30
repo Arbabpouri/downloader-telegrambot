@@ -296,7 +296,16 @@ msgstr "⚙️ <b>Настройки</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>Пожалуйста, отправьте URL платформы</b>"
+msgstr ""
+"🔗 <b>Пожалуйста, отправьте URL платформы</b>\n"
+"\n"
+"<b>Поддерживаемые платформы:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107

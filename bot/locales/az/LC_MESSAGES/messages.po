@@ -293,7 +293,16 @@ msgstr "⚙️ <b>Parametrlər</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>Zəhmət olmasa platforma URL-ni göndərin</b>"
+msgstr ""
+"🔗 <b>Zəhmət olmasa platforma URL-ni göndərin</b>\n"
+"\n"
+"<b>Dəstəklənən platformalar:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107

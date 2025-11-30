@@ -292,7 +292,16 @@ msgstr "⚙️ <b>Баптаулар</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>Өтінемін платформа URL мекенжайын жіберіңіз</b>"
+msgstr ""
+"🔗 <b>Өтінемін платформа URL мекенжайын жіберіңіз</b>\n"
+"\n"
+"<b>Қолдау көрсетілетін платформалар:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107

@@ -290,7 +290,16 @@ msgstr "⚙️ <b>تنظیمات</b>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
-msgstr "🔗 <b>لطفاً آدرس پلتفرم را ارسال کنید</b>"
+msgstr ""
+"🔗 <b>لطفاً آدرس پلتفرم را ارسال کنید</b>\n"
+"\n"
+"<b>پلتفرم‌های پشتیبانی شده:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:61
 #: handlers/download_media_handlers.py:107
