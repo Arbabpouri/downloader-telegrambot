@@ -10,26 +10,35 @@ from functions.translator import _, with_user_language
 # endregion
 
 
-@client.on(NewMessage(incoming=True, pattern=f'{_("CHANGE_COUNTRY_SETTING")}|{Commands.CHANGE_COUNTRY_SETTING}', func=lambda e: set_filter(e)))
+@client.on(NewMessage(incoming=True, func=lambda e: set_filter(e)))
 async def show_setting(event: Message) -> None:
-
     try:
         with with_user_language(event.sender_id):
-            await client.send_message(event.chat_id, _("SHOW_REGION"), buttons=InlineButtons.select_county())
-
+            text = str(event.message.message)
+            if text == Commands.CHANGE_COUNTRY_SETTING or text == _(
+                    "CHANGE_COUNTRY_SETTING"):
+                await client.send_message(
+                    event.chat_id,
+                    _("SHOW_REGION"),
+                    buttons=InlineButtons.select_county())
+                raise StopPropagation
+    except StopPropagation:
+        raise
     except Exception as e:
         print(e)
-    finally:
-        raise StopPropagation
-    
-@client.on(NewMessage(incoming=True, pattern=_("ADD_BOT_TO_GROUP"), func=lambda e: set_filter(e)))
+
+
+@client.on(NewMessage(incoming=True, func=lambda e: set_filter(e)))
 async def add_to_group(event: Message) -> None:
-
     try:
         with with_user_language(event.sender_id):
-            await client.send_message(event.chat_id, _("ADD_TO_GROUP_HELP"), buttons=UrlButtons.add_to_group())
-
+            text = str(event.message.message)
+            if text == _("ADD_BOT_TO_GROUP"):
+                await client.send_message(event.chat_id,
+                                          _("ADD_TO_GROUP_HELP"),
+                                          buttons=UrlButtons.add_to_group())
+                raise StopPropagation
+    except StopPropagation:
+        raise
     except Exception as e:
         print(e)
-    finally:
-        raise StopPropagation

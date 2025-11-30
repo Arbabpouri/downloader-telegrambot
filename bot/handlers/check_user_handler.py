@@ -31,7 +31,7 @@ async def check_user_inline(event: CallbackQuery.Event) -> None:
                     session.commit()
                     await event.answer(_("LANGUAGE_SELECTED"), alert=True)
                     await event.delete()
-                    await client.send_message(event.chat_id, _("START_MENU"), buttons=TextButtons.START_MENU)
+                    await client.send_message(event.chat_id, _("START_MENU"), buttons=TextButtons.START_MENU())
             return
 
         if not await check_user(event.sender_id):
@@ -64,5 +64,5 @@ async def check_user_text(event: Message) -> None:
 
             delete_step(event.sender_id)
 
-            await event.respond(_("START_MENU"), buttons=TextButtons.START_MENU)
+            await event.respond(_("START_MENU"), buttons=TextButtons.START_MENU())
             raise StopPropagation
