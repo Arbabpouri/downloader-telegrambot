@@ -30,6 +30,7 @@ class Parts:
     GET_NUMBER_FOR_DEPOSIT_CARD = 17
     GET_MESSAGE_FORWARD_TO_USER = 18
     DOWNLOADING = 19
+    SELECT_CHANNEL_REGION = 20
 
 redis_client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=REDIS_DB, password=REDIS_PASSWORD)
 
@@ -37,9 +38,10 @@ class UserStep(BaseModel):
     step: int
     user_geted: int | None = None
     number_geted: int | float | None = None
+    language: str | None = None
 
 
-def set_step(user_id: int, step: int, user_geted: int | None = None, number_geted: int | float | None = None) -> None:
+def set_step(user_id: int, step: int, user_geted: int | None = None, number_geted: int | float | None = None, language: str | None = None) -> None:
     data = {
         'step': step,
     }
@@ -48,6 +50,9 @@ def set_step(user_id: int, step: int, user_geted: int | None = None, number_gete
     
     if number_geted:
         data['number_geted'] = number_geted
+
+    if language:
+        data['language'] = language
 
     redis_client.hset(f'{SESSION_NAME}-{user_id}', mapping=data)
 

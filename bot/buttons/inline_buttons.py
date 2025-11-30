@@ -1,3 +1,4 @@
+from typing import Optional
 from telethon import Button
 from enum import IntEnum
 from models import ChannelModel
@@ -32,7 +33,9 @@ class InlineButtonsData:
     CANCEL_USER = b"CANCEL_USER"
     MESSAGE_TO_SUPPORT_CONFIRM_RULES = b"MESSAGE_TO_SUPPORT_CONFIRM_RULES"
     SELECT_LANGUAGE = b"SELECT_LANGUAGE_"
+    SELECT_CHANNEL_REGION = b"SELECT_CHANNEL_REGION_"
 
+    select_channel_region = lambda lang: f"{InlineButtonsData.SELECT_CHANNEL_REGION.decode()}{lang}".encode()
     select_language = lambda lang: f"{InlineButtonsData.SELECT_LANGUAGE.decode()}{lang}".encode()
     delete_channel = lambda channel_id: f"{InlineButtonsData.DELETE_CHANNEL.decode()}{channel_id}".encode()
     
@@ -63,13 +66,13 @@ class InlineButtons:
 
         buttons.append(
             (
-                Button.inline(text=_("ADD_CHANNEL_BUTTON"), data=InlineButtonsData.ADD_CHANNEL)
+                Button.inline(text=_("ADD_CHANNEL_BUTTON"), data=InlineButtonsData.ADD_CHANNEL),
             )
         )
         
         buttons.append(
             (
-                InlineButtons.back_to(BackToEnum.ADMIN_PANEL)
+                InlineButtons.back_to(BackToEnum.ADMIN_PANEL),
             )
         )
         return buttons    
@@ -180,9 +183,9 @@ class InlineButtons:
     @staticmethod
     def cancel_admin():
 
-        return (
+        return [
             Button.inline(text=_("BACK_BUTTON"), data=InlineButtonsData.CANCEL_ADMIN),
-        )
+        ]
 
     @staticmethod
     def cancel_user():
@@ -212,15 +215,15 @@ class InlineButtons:
         )
 
     @staticmethod
-    def select_county():
+    def select_county(data_func = InlineButtonsData.select_language):
         
         items = [
-            Button.inline(country, data=InlineButtonsData.select_language(lang))
+            Button.inline(country, data=data_func(lang))
             for lang, country in SELECT_LANGUAGE.items() if lang in LANGUAGES
         ]
 
         buttons = [items[i:i+2] for i in range(0, len(items), 2)]
 
-        buttons.append([Button.inline("Others", data=InlineButtonsData.select_language(DEFAULT_LANGUAGE))])
+        buttons.append([Button.inline("Others", data=data_func(DEFAULT_LANGUAGE))])
 
         return buttons

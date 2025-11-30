@@ -15,7 +15,7 @@ async def show_setting(event: Message) -> None:
 
     try:
 
-        await client.send_message(event.chat_id, _("SETTINGS"), buttons=InlineButtons.select_county())
+        await client.send_message(event.chat_id, _("SHOW_REGION"), buttons=InlineButtons.select_county())
 
     except Exception as e:
         print(e)
