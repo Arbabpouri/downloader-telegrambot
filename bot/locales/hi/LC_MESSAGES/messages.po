@@ -272,7 +272,7 @@ msgstr "⚠ <b>आप चैनल छोड़ गए: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:32
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ <b>भाषा चुनी गई</b>"
+msgstr "✅ भाषा चुनी गई"
 
 #: handlers/check_user_handler.py:34 handlers/check_user_handler.py:41
 #: handlers/check_user_handler.py:67

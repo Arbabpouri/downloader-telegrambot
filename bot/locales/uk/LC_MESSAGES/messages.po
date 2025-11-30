@@ -273,7 +273,7 @@ msgstr "⚠ <b>Ви покинули канал: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:32
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ <b>Мову вибрано</b>"
+msgstr "✅ Мову вибрано"
 
 #: handlers/check_user_handler.py:34 handlers/check_user_handler.py:41
 #: handlers/check_user_handler.py:67

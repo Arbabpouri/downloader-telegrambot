@@ -9,7 +9,7 @@ from functions.step_functions import Parts, set_step, delete_step
 from functions.filters_functions import set_filter
 from buttons.inline_buttons import InlineButtons, InlineButtonsData, BackToEnum
 from buttons.commands import Commands
-from functions.translator import _, with_user_language, with_language
+from functions.translator import _, with_user_language
 from settings.client import client
 # endregion
 
@@ -31,12 +31,10 @@ async def admin_settings_panel(event: CallbackQuery.Event) -> None:
                                func=lambda e: set_filter(e, is_admin=True)))
 async def show_admins(event: CallbackQuery.Event) -> None:
     try:
-
-        with SessionLocal() as session:
-            admins = session.query(UserModel).filter_by(is_admin=True).all()
-            user = session.query(UserModel).filter_by(
-                user_id=event.sender_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            with SessionLocal() as session:
+                admins = session.query(UserModel).filter_by(
+                    is_admin=True).all()
                 show_admins_text = _("SHOW_ADMINS")
                 show_admins_text += "\n\n"
                 for admin in admins:
@@ -49,7 +47,8 @@ async def show_admins(event: CallbackQuery.Event) -> None:
         raise StopPropagation
 
 
-@client.on(event=CallbackQuery(data=InlineButtonsData.ADD_ADMIN, func=lambda e: set_filter(e, is_admin=True)))
+@client.on(event=CallbackQuery(data=InlineButtonsData.ADD_ADMIN,
+                               func=lambda e: set_filter(e, is_admin=True)))
 async def add_admin_set_step(event: CallbackQuery.Event) -> None:
     try:
         with with_user_language(event.sender_id):
@@ -95,11 +94,11 @@ async def open_admin_panel(event: Message) -> None:
     func=lambda e: set_filter(e, is_admin=True, user_step=Parts.ADD_ADMIN)))
 async def new_admin(event: Message) -> None:
     try:
-
-        user_id = int(event.message.message)
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=user_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            user_id = int(event.message.message)
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(
+                    user_id=user_id).first()
                 if user:
                     user.is_admin = True
                     delete_step(user_id=event.sender_id)
@@ -113,30 +112,38 @@ async def new_admin(event: Message) -> None:
         raise StopPropagation
 
 
-@client.on(event=NewMessage(incoming=True, pattern=r"^[0-9]*$", func=lambda e: set_filter(e, is_admin=True, user_step=Parts.DELETE_ADMIN)))
+@client.on(event=NewMessage(
+    incoming=True,
+    pattern=r"^[0-9]*$",
+    func=lambda e: set_filter(e, is_admin=True, user_step=Parts.DELETE_ADMIN)))
 async def delete_admin(event: Message) -> None:
     try:
-
-        user_id = int(event.message.message)
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=user_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            user_id = int(event.message.message)
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(
+                    user_id=user_id).first()
                 if user:
                     user.is_admin = False
                     delete_step(user_id=event.sender_id)
-                    await event.reply(_("DELETED"), buttons=InlineButtons.admin_setting())
+                    await event.reply(_("DELETED"),
+                                      buttons=InlineButtons.admin_setting())
                     session.commit()
                     return
-                await event.reply(_("USER_NOT_EXIST"), buttons=InlineButtons.cancel_admin())
+                await event.reply(_("USER_NOT_EXIST"),
+                                  buttons=InlineButtons.cancel_admin())
     finally:
         raise StopPropagation
 
 
-@client.on(event=NewMessage(incoming=True, pattern=fr"^{Commands.ADD_COOKIE}$", func=lambda e: set_filter(e, is_admin=True)))
+@client.on(event=NewMessage(incoming=True,
+                            pattern=fr"^{Commands.ADD_COOKIE}$",
+                            func=lambda e: set_filter(e, is_admin=True)))
 async def add_cookie_command(event: Message) -> None:
     try:
 
-        if not event.message.media or not isinstance(event.message.media, MessageMediaDocument):
+        if not event.message.media or not isinstance(event.message.media,
+                                                     MessageMediaDocument):
             await event.reply(_("NO_FILE_ATTACHED_OR_INVALID"))
             return
 
@@ -144,17 +151,16 @@ async def add_cookie_command(event: Message) -> None:
         if not file:
             await event.reply(_("FAILED_TO_DOWNLOAD_FILE"))
             return
-        
+
         if not event.message.file.name.endswith(".txt"):
             await event.reply(_("INVALID_FILE_TYPE"))
             return
 
         cookie_text = file.decode("utf-8")
 
-        with SessionLocal() as session:
-            config = session.query(YouTubeCookie).first()
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            with SessionLocal() as session:
+                config = session.query(YouTubeCookie).first()
                 if not config:
                     config = YouTubeCookie(youtube_cookie=cookie_text)
                     session.add(config)

@@ -7,7 +7,7 @@ from buttons.inline_buttons import InlineButtons, InlineButtonsData
 from settings.client import client
 from settings.database import SessionLocal
 from models.user_model import UserModel
-from functions.translator import _, with_user_language, with_language
+from functions.translator import _, with_user_language
 # endregion
 
 # region CallbackQuery Handlers
@@ -71,10 +71,10 @@ async def show_user_info_set_step(event: CallbackQuery.Event) -> None:
 async def ban_user_from_bot(event: Message) -> None:
 
     try:
-        user_id = int(event.message.message)
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=user_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            user_id = int(event.message.message)
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(user_id=user_id).first()
                 if user:
                     user.is_ban = True
                     session.commit()
@@ -95,10 +95,10 @@ async def ban_user_from_bot(event: Message) -> None:
 async def unban_user_from_bot(event: Message) -> None:
 
     try:
-        user_id = int(event.message.message)
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=user_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            user_id = int(event.message.message)
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(user_id=user_id).first()
                 if user:
                     user.is_ban = False
                     session.commit()
@@ -120,10 +120,10 @@ async def unban_user_from_bot(event: Message) -> None:
 async def get_user_info(event: Message) -> None:
 
     try:
-        user_id = int(event.message.message)
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=user_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            user_id = int(event.message.message)
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(user_id=user_id).first()
                 if user:
                     text = _("USER_INFO").format(
                         user_id=user_id,

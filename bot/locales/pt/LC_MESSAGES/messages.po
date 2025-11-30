@@ -270,7 +270,7 @@ msgstr "⚠ <b>Você saiu do canal: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:32
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ <b>Idioma selecionado</b>"
+msgstr "✅ Idioma selecionado"
 
 #: handlers/check_user_handler.py:34 handlers/check_user_handler.py:41
 #: handlers/check_user_handler.py:67

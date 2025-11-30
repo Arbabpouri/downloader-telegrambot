@@ -13,7 +13,7 @@ from models.medias_model import MediaModel
 from settings.client import client
 from settings.database import SessionLocal, UserModel
 from settings.config import REDIS_DB, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
-from functions.translator import _, with_language, with_user_language
+from functions.translator import _, with_user_language
 
 # ---------------- Redis Config ------------------
 redis = Redis(host=REDIS_HOST,
@@ -47,12 +47,9 @@ async def download_media(event: Message) -> None:
                     await event.reply(_("SEND_PLATFORM_URL"))
             return
 
-        with SessionLocal() as session:
-
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            language_code = user.language_code if user else None
-
-            with with_language(language_code):
+        with with_user_language(event.sender_id):
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
                 if event.is_group:
                     if user:
                         if not await check_join(event.sender_id, send_message=True):
@@ -83,11 +80,11 @@ async def download_media(event: Message) -> None:
                 else:
                     return
 
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(
-                user_id=event.sender_id).first()
-            language_code = user.language_code if user else None
-            with with_language(language_code):
+        with with_user_language(event.sender_id):
+            with SessionLocal() as session:
+                user = session.query(UserModel).filter_by(
+                    user_id=event.sender_id).first()
+                language_code = user.language_code if user else None
                 wait_message = await event.reply(_("PLEASE_WAIT"))
                 job = download_tasks_queue.enqueue(
                     download_task,
@@ -99,12 +96,8 @@ async def download_media(event: Message) -> None:
                     language_code=language_code)
 
     except (UserBlockedError, UserIsBlockedError):
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(
-                user_id=event.sender_id).first()
-            language_code = user.language_code if user else None
-            with with_language(language_code):
-                await event.reply(_("PLEASE_START_BOT"))
+        with with_user_language(event.sender_id):
+            await event.reply(_("PLEASE_START_BOT"))
         return
     except Exception as e:
         print('Download Media Handler Error:', e)

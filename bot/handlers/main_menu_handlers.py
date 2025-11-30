@@ -6,7 +6,7 @@ from buttons.inline_buttons import InlineButtons
 from buttons.url_buttons import UrlButtons
 from buttons.commands import Commands
 from settings.client import client
-from functions.translator import _
+from functions.translator import _, with_user_language
 # endregion
 
 
@@ -14,8 +14,8 @@ from functions.translator import _
 async def show_setting(event: Message) -> None:
 
     try:
-
-        await client.send_message(event.chat_id, _("SHOW_REGION"), buttons=InlineButtons.select_county())
+        with with_user_language(event.sender_id):
+            await client.send_message(event.chat_id, _("SHOW_REGION"), buttons=InlineButtons.select_county())
 
     except Exception as e:
         print(e)
@@ -26,8 +26,8 @@ async def show_setting(event: Message) -> None:
 async def add_to_group(event: Message) -> None:
 
     try:
-
-        await client.send_message(event.chat_id, _("ADD_TO_GROUP_HELP"), buttons=UrlButtons.add_to_group())
+        with with_user_language(event.sender_id):
+            await client.send_message(event.chat_id, _("ADD_TO_GROUP_HELP"), buttons=UrlButtons.add_to_group())
 
     except Exception as e:
         print(e)

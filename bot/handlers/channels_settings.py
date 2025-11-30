@@ -12,7 +12,7 @@ from settings.client import client
 from settings.database import SessionLocal
 from models.channel_model import ChannelModel
 from models.user_model import UserModel
-from functions.translator import _, with_user_language, with_language
+from functions.translator import _, with_user_language
 
 # endregion
 
@@ -22,10 +22,8 @@ from functions.translator import _, with_user_language, with_language
 @client.on(event=CallbackQuery(data=InlineButtonsData.CHANNEL_PANEL, func=lambda e: set_filter(e, is_admin=True)))
 async def channels_panel(event: CallbackQuery.Event) -> None:
     try:
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(
-                user_id=event.sender_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            with SessionLocal() as session:
                 channels = session.query(ChannelModel).all()
                 await event.edit(_("SELECT"), buttons=await InlineButtons.channels_panel(channels=channels))
     except Exception as e:
@@ -72,11 +70,9 @@ async def select_channel_region(event: CallbackQuery.Event) -> None:
 @client.on(event=CallbackQuery(func=lambda e: set_filter(e, is_admin=True, data_or_text=str(e.data.decode()), startswith=InlineButtonsData.DELETE_CHANNEL.decode())))
 async def delete_channel(event: CallbackQuery.Event) -> None:
     try:
-
-        channel_id = int(str(event.data.decode()).replace(InlineButtonsData.DELETE_CHANNEL.decode(), ''))
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            channel_id = int(str(event.data.decode()).replace(InlineButtonsData.DELETE_CHANNEL.decode(), ''))
+            with SessionLocal() as session:
                 channel = session.query(ChannelModel).filter_by(channel_id=channel_id).first()
                 channels = session.query(ChannelModel).all()
                 if channel:
@@ -100,10 +96,8 @@ async def delete_channel(event: CallbackQuery.Event) -> None:
 @client.on(event=NewMessage( incoming=True, forwards=True, func=lambda e: set_filter(e, is_admin=True, user_step=Parts.ADD_CHANNEL)))
 async def new_channel(event: Message) -> None:
     try:
-
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            with with_language(user.language_code if user else None):
+        with with_user_language(event.sender_id):
+            with SessionLocal() as session:
                 channel = await event.forward.get_chat()
                 if not isinstance(channel, Channel):
                     await event.reply(_("ADD_CHANNEL"))
@@ -129,13 +123,11 @@ async def new_channel(event: Message) -> None:
                 else:
                     await event.reply(_("CHANNEL_ALREADY_EXIST"))
     except Exception as e:
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            with with_language(user.language_code if user else None):
-                add_channel_text = _("ADD_CHANNEL")
-                error_text = _("ERROR")
-                error_msg = f"{add_channel_text}\n\n{error_text}: \n{e}"
-                await event.reply(error_msg, buttons=InlineButtons.cancel_admin())
+        with with_user_language(event.sender_id):
+            add_channel_text = _("ADD_CHANNEL")
+            error_text = _("ERROR")
+            error_msg = f"{add_channel_text}\n\n{error_text}: \n{e}"
+            await event.reply(error_msg, buttons=InlineButtons.cancel_admin())
         print(e)
     finally:
         raise StopPropagation

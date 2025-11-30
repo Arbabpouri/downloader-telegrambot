@@ -270,7 +270,7 @@ msgstr "⚠ <b>Kanalı tərk etdiniz: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:32
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ <b>Dil seçildi</b>"
+msgstr "✅ Dil seçildi"
 
 #: handlers/check_user_handler.py:34 handlers/check_user_handler.py:41
 #: handlers/check_user_handler.py:67
