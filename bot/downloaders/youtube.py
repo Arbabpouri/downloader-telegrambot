@@ -64,7 +64,7 @@ class YouTubeDownloader(BaseDownloaders):
             with SessionLocal() as session:
 
                 cookie = session.query(YouTubeCookie).first()
-                if not cookie:
+                if not cookie or not cookie.youtube_cookie:
                     return None
                 
                 with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".txt") as tmp:
