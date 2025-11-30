@@ -1,7 +1,6 @@
 from telethon import Button
 from buttons.inline_buttons import InlineButtons
 from models.channel_model import ChannelModel
-from functions.translator import _
 
 
 class UrlButtonString:
@@ -12,7 +11,7 @@ class UrlButtons:
     
 
     @staticmethod
-    async def channels_locked(channels: list[ChannelModel], lang_func):
+    async def channels_locked(channels: list[ChannelModel]):
                 
         buttons = []
 
@@ -26,7 +25,7 @@ class UrlButtons:
 
         buttons.append(
             (
-                InlineButtons.check_joined_channel(lang_func)
+                InlineButtons.check_joined_channel()
             )
         )
 

@@ -15,7 +15,7 @@ from downloaders.pinterest import PinterestDownloader
 from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
-from functions.translator import get_translation
+from functions.translator import _, with_language
 
 
 async def auto_upload_media(client: Bot,
@@ -90,7 +90,6 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
         is_delete = False
         media_sended = None
         medias = None
-        lang_func = get_translation(lang=language_code).gettext
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
@@ -127,105 +126,107 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
         medias = await downloader.get_medias()
         client = Bot(token=BOT_TOKEN)
 
-        if not medias:
-            await client.send_message(chat_id,
-                                      lang_func("MEDIA_NOT_FOUND"),
-                                      reply_to_message_id=reply_to_message_id)
+        with with_language(language_code):
+            if not medias:
+                await client.send_message(chat_id,
+                                          _("MEDIA_NOT_FOUND"),
+                                          reply_to_message_id=reply_to_message_id)
 
-        elif medias.STATUS is None:
-            await client.send_message(chat_id,
-                                      lang_func("MEDIA_NOT_FOUND"),
-                                      reply_to_message_id=reply_to_message_id,
-                                      parse_mode=ParseMode.HTML)
+            elif medias.STATUS is None:
+                await client.send_message(chat_id,
+                                          _("MEDIA_NOT_FOUND"),
+                                          reply_to_message_id=reply_to_message_id,
+                                          parse_mode=ParseMode.HTML)
 
-        elif medias.STATUS is False:
-            await client.send_message(chat_id,
-                                      lang_func("ERROR"),
-                                      reply_to_message_id=reply_to_message_id,
-                                      parse_mode=ParseMode.HTML)
+            elif medias.STATUS is False:
+                await client.send_message(chat_id,
+                                          _("ERROR"),
+                                          reply_to_message_id=reply_to_message_id,
+                                          parse_mode=ParseMode.HTML)
 
-        else:
+            else:
 
-            for index, media in enumerate(medias.MEDIAS):
+                for index, media in enumerate(medias.MEDIAS):
 
-                try:
+                    try:
 
-                    media_sended = None
+                        media_sended = None
 
-                    uploading_message = await client.send_message(chat_id, lang_func("UPLOADING"), parse_mode=ParseMode.HTML)
+                        uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
 
-                    caption = lang_func("MEDIA_DOWNLOADED").format(
-                        title=medias.TITLE, description=medias.DESCRIPTION)
-
-                    media_sended = await auto_upload_media(
-                        client=client,
-                        chat_id=chat_id,
-                        media=media,
-                        media_path=media.download_url,
-                        caption=caption,
-                        reply_to_message_id=reply_to_message_id,
-                        send_as_document=False)
-
-                    if not media_sended:
-
-                        if media.media_path:
-                            media_path = media.media_path
-                        else:
-                            media_path = await downloader.download_media(
-                                index=index)
-
-                            if media_path:
-                                media_path = media_path.media_path
-                            else:
-                                continue
+                        caption = _("MEDIA_DOWNLOADED").format(
+                            title=medias.TITLE, description=medias.DESCRIPTION)
 
                         media_sended = await auto_upload_media(
                             client=client,
                             chat_id=chat_id,
                             media=media,
-                            media_path=media.media_path,
+                            media_path=media.download_url,
                             caption=caption,
                             reply_to_message_id=reply_to_message_id,
-                            send_as_document=True)
+                            send_as_document=False)
 
-                finally:
+                        if not media_sended:
 
-                    if uploading_message:
-                        await uploading_message.delete()
+                            if media.media_path:
+                                media_path = media.media_path
+                            else:
+                                media_path = await downloader.download_media(
+                                    index=index)
 
-                    if media_sended:
+                                if media_path:
+                                    media_path = media_path.media_path
+                                else:
+                                    continue
 
-                        try:
-
-                            saved_media = await client.copy_message(
-                                chat_id=int(f"-100{MEDIA_CHANNEL}"),
-                                from_chat_id=chat_id,
-                                message_id=media_sended.message_id,
+                            media_sended = await auto_upload_media(
+                                client=client,
+                                chat_id=chat_id,
+                                media=media,
+                                media_path=media.media_path,
                                 caption=caption,
-                                parse_mode=ParseMode.HTML)
+                                reply_to_message_id=reply_to_message_id,
+                                send_as_document=True)
 
-                            if saved_media:
+                    finally:
 
-                                with SessionLocal() as session:
+                        if uploading_message:
+                            await uploading_message.delete()
 
-                                    media_model = MediaModel(
-                                        url=url,
-                                        channel_id=MEDIA_CHANNEL,
-                                        post_id=saved_media.message_id,
-                                    )
+                        if media_sended:
 
-                                    session.add(media_model)
-                                    session.commit()
+                            try:
 
-                        except Exception as e:
-                            print(e)
+                                saved_media = await client.copy_message(
+                                    chat_id=int(f"-100{MEDIA_CHANNEL}"),
+                                    from_chat_id=chat_id,
+                                    message_id=media_sended.message_id,
+                                    caption=caption,
+                                    parse_mode=ParseMode.HTML)
+
+                                if saved_media:
+
+                                    with SessionLocal() as session:
+
+                                        media_model = MediaModel(
+                                            url=url,
+                                            channel_id=MEDIA_CHANNEL,
+                                            post_id=saved_media.message_id,
+                                        )
+
+                                        session.add(media_model)
+                                        session.commit()
+
+                            except Exception as e:
+                                print(e)
 
     except Exception as e:
         print(e)
-        await client.send_message(chat_id,
-                                  lang_func("ERROR"),
-                                  reply_to_message_id=reply_to_message_id,
-                                  parse_mode=ParseMode.HTML)
+        with with_language(language_code):
+            await client.send_message(chat_id,
+                                      _("ERROR"),
+                                      reply_to_message_id=reply_to_message_id,
+                                      parse_mode=ParseMode.HTML)
 
     finally:
 
@@ -234,14 +235,15 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
         if wait_message_id:
             await client.delete_messages(chat_id, [wait_message_id])
 
-        if is_delete and media_sended and lang_func:
+        if is_delete and media_sended:
 
             try:
-                await client.send_message(
-                    chat_id,
-                    lang_func("DELETE_MEDIA_WARN"),
-                    reply_to_message_id=media_sended.message_id,
-                    parse_mode=ParseMode.HTML)
+                with with_language(language_code):
+                    await client.send_message(
+                        chat_id,
+                        _("DELETE_MEDIA_WARN"),
+                        reply_to_message_id=media_sended.message_id,
+                        parse_mode=ParseMode.HTML)
                 await asyncio.sleep(DELETE_MEDIA_TIME_LIMIT)
                 await media_sended.delete()
             except:
