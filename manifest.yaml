@@ -10,7 +10,7 @@ metadata:
   namespace: megadl-bot
 data:
   SESSION_NAME: "DownloaderBot"
-  BOT_USERNAME: "@Gloder_Bot"
+  BOT_USERNAME: "MGloder_Bot"
   BOT_NAME: "مگا دانلودر"
   SUPPORT_USERNAME: "MG_loder"
   SUPPORT_CHANNEL_URL: "https://t.me/MG_loder"

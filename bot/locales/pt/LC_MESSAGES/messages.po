@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-11-30 00:04+0330\n"
+"POT-Creation-Date: 2025-11-30 23:11+0330\n"
 "PO-Revision-Date: 2025-11-29 12:29+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt\n"
@@ -18,146 +18,218 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: buttons/inline_buttons.py:48
-msgid "BOT_STATS_BUTTON"
-msgstr "👥 Estatísticas do Bot"
-
-#: buttons/inline_buttons.py:49
-msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr "👨🏻‍💻 Gerenciamento de Admin"
-
-#: buttons/inline_buttons.py:50
-msgid "USER_SETTING_PANEL_BUTTON"
-msgstr "👀 Gerenciamento de Usuários"
-
-#: buttons/inline_buttons.py:51
-msgid "CHANNEL_PANEL_BUTTON"
-msgstr "🔐 Gerenciamento de Canais"
-
-#: buttons/inline_buttons.py:52
-msgid "SEND_PANEL_BUTTON"
-msgstr "📨 Seção de Transmissão"
-
-#: buttons/inline_buttons.py:53
-msgid "CHANGE_CONFIGS_BUTTON"
-msgstr "⚙️ Configurações"
-
-#: buttons/inline_buttons.py:55
-msgid "ADD_ADMIN_BUTTON"
-msgstr "➕ Adicionar Admin"
-
-#: buttons/inline_buttons.py:56
-msgid "DELETE_ADMIN_BUTTON"
-msgstr "➖ Remover Admin"
-
-#: buttons/inline_buttons.py:57
-msgid "SHOW_ADMINS_BUTTON"
-msgstr "👁 Ver Admins"
-
-#: buttons/inline_buttons.py:59
-msgid "ADD_CHANNEL_BUTTON"
-msgstr "➕ Adicionar Canal"
-
-#: buttons/inline_buttons.py:60
+#: buttons/inline_buttons.py:62
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "➖ Remover Canal"
 
-#: buttons/inline_buttons.py:62
-msgid "SEND_TO_USER_BUTTON"
-msgstr "📩 Mensagem para Usuário"
-
-#: buttons/inline_buttons.py:63
-msgid "SEND_TO_USERS_BUTTON"
-msgstr "📩 Mensagem para Usuários"
-
-#: buttons/inline_buttons.py:64
-msgid "FORWARD_TO_USER_BUTTON"
-msgstr "⏩ Encaminhar para Usuário"
-
-#: buttons/inline_buttons.py:65
-msgid "FORWARD_TO_USERS_BUTTON"
-msgstr "⏩ Encaminhar para Usuários"
-
-#: buttons/inline_buttons.py:67
-msgid "BAN_USER_BUTTON"
-msgstr "❌ Banir Usuário"
-
-#: buttons/inline_buttons.py:68
-msgid "UNBAN_USER_BUTTON"
-msgstr "✅ Desbanir Usuário"
-
 #: buttons/inline_buttons.py:69
-msgid "SHOW_USER_INFO_BUTTON"
-msgstr "👀 Informações do Usuário"
-
-#: buttons/inline_buttons.py:71
-msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr "🔋 Aumentar Saldo do Usuário"
-
-#: buttons/inline_buttons.py:72
-msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr "🪫 Reduzir Saldo do Usuário"
-
-#: buttons/inline_buttons.py:74
-msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-msgstr "📌 Configurações de Informações do Bot"
-
-#: buttons/inline_buttons.py:75
-msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-msgstr "📌 Configurações de Textos"
-
-#: buttons/inline_buttons.py:77
-#, fuzzy
-msgid "CHANGE_RULES_TEXT_BUTTON"
-msgstr "📌 Configurações de Textos"
-
-#: buttons/inline_buttons.py:78
-#, fuzzy
-msgid "CHANGE_HELP_TEXT_BUTTON"
-msgstr "📌 Configurações de Textos"
-
-#: buttons/inline_buttons.py:79
-#, fuzzy
-msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
+msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ Adicionar Canal"
 
-#: buttons/inline_buttons.py:80
-#, fuzzy
-msgid "CHANGE_START_MENU_TEXT_BUTTON"
-msgstr "📌 Configurações de Informações do Bot"
-
-#: buttons/inline_buttons.py:81
-msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-msgstr ""
-
-#: buttons/inline_buttons.py:83
+#: buttons/inline_buttons.py:107
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "Confirmar Assinatura ✅"
 
-#: buttons/inline_buttons.py:84
-msgid "I_UNDERSTAND_BUTTON"
-msgstr "⁉ Entendi"
+#: buttons/inline_buttons.py:115
+msgid "BOT_STATS_BUTTON"
+msgstr "👥 Estatísticas do Bot"
 
-#: buttons/inline_buttons.py:85
+#: buttons/inline_buttons.py:118
+msgid "ADMIN_SETTING_PANEL_BUTTON"
+msgstr "👨🏻‍💻 Gerenciamento de Admin"
+
+#: buttons/inline_buttons.py:119
+msgid "USER_SETTING_PANEL_BUTTON"
+msgstr "👀 Gerenciamento de Usuários"
+
+#: buttons/inline_buttons.py:122
+msgid "SEND_PANEL_BUTTON"
+msgstr "📨 Seção de Transmissão"
+
+#: buttons/inline_buttons.py:123
+msgid "CHANNEL_PANEL_BUTTON"
+msgstr "🔐 Gerenciamento de Canais"
+
+#: buttons/inline_buttons.py:126
+msgid "CHANGE_CONFIGS_BUTTON"
+msgstr "⚙️ Configurações"
+
+#: buttons/inline_buttons.py:135
+msgid "ADD_ADMIN_BUTTON"
+msgstr "➕ Adicionar Admin"
+
+#: buttons/inline_buttons.py:136
+msgid "DELETE_ADMIN_BUTTON"
+msgstr "➖ Remover Admin"
+
+#: buttons/inline_buttons.py:139
+msgid "SHOW_ADMINS_BUTTON"
+msgstr "👁 Ver Admins"
+
+#: buttons/inline_buttons.py:151
+msgid "BAN_USER_BUTTON"
+msgstr "❌ Banir Usuário"
+
+#: buttons/inline_buttons.py:152
+msgid "UNBAN_USER_BUTTON"
+msgstr "✅ Desbanir Usuário"
+
+#: buttons/inline_buttons.py:155
+msgid "SHOW_USER_INFO_BUTTON"
+msgstr "👀 Informações do Usuário"
+
+#: buttons/inline_buttons.py:158
+msgid "INCREASE_USER_BALANCE_BUTTON"
+msgstr "🔋 Aumentar Saldo do Usuário"
+
+#: buttons/inline_buttons.py:159
+msgid "REDUCE_USER_BALANCE_BUTTON"
+msgstr "🪫 Reduzir Saldo do Usuário"
+
+#: buttons/inline_buttons.py:171
+msgid "SEND_TO_USER_BUTTON"
+msgstr "📩 Mensagem para Usuário"
+
+#: buttons/inline_buttons.py:172
+msgid "SEND_TO_USERS_BUTTON"
+msgstr "📩 Mensagem para Usuários"
+
+#: buttons/inline_buttons.py:175
+msgid "FORWARD_TO_USER_BUTTON"
+msgstr "⏩ Encaminhar para Usuário"
+
+#: buttons/inline_buttons.py:176
+msgid "FORWARD_TO_USERS_BUTTON"
+msgstr "⏩ Encaminhar para Usuários"
+
+#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
 msgid "BACK_BUTTON"
 msgstr "📍 Voltar"
 
-#: buttons/inline_buttons.py:86
-#, fuzzy
-msgid "ACC_BUTTON"
-msgstr "📍 Voltar"
+#: buttons/inline_buttons.py:200
+msgid "I_UNDERSTAND_BUTTON"
+msgstr "⁉ Entendi"
 
-#: buttons/inline_buttons.py:87
-#, fuzzy
-msgid "REJECT_BUTTON"
-msgstr "📍 Voltar"
+#: buttons/inline_buttons.py:207
+msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
+msgstr "📌 Configurações de Informações do Bot"
 
-#: buttons/url_buttons.py:8
-#, fuzzy
-msgid "SUPPORT_CHANNEL_URL_BUTTON"
-msgstr "🔐 Gerenciamento de Canais"
+#: buttons/inline_buttons.py:210
+msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
+msgstr "📌 Configurações de Textos"
 
-#: settings/strings.py:56
+#: buttons/text_buttons.py:8 handlers/main_menu_handlers.py:25
+msgid "ADD_BOT_TO_GROUP"
+msgstr "➕ Adicionar Bot ao Grupo"
+
+#: buttons/text_buttons.py:11
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "⚙️ Alterar Configurações do País"
+
+#: buttons/url_buttons.py:36
+msgid "ADD_TO_GROUP_BUTTON_TEXT"
+msgstr "➕ Adicionar ao Grupo"
+
+#: functions/check_user.py:43
+msgid "CHANNEL_DELETED"
+msgstr ""
+"🗑 <b>O seguinte canal foi removido do sistema porque o bot foi removido "
+"dos administradores:</b>\n"
+"\n"
+"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
+"📛 <b>Título:</b> <code>{channel_name}</code>\n"
+"🔗 <b>Link:</b> <a href='{channel_url}'>Entrar no Canal</a>\n"
+
+#: functions/check_user.py:66
+msgid "JOIN_TO_CHANNELS"
+msgstr "⚠ <b>Para usar o bot, você deve ingressar nos seguintes canais:</b>"
+
+#: functions/download_task.py:135 functions/download_task.py:141
+msgid "MEDIA_NOT_FOUND"
+msgstr "✨ <b>Nenhuma mídia encontrada para download</b> 👀"
+
+#: functions/download_task.py:148 functions/download_task.py:239
+#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
+#: handlers/channels_settings.py:88 handlers/channels_settings.py:136
+msgid "ERROR"
+msgstr "📍 <b>Ocorreu um erro, por favor tente novamente mais tarde</b>"
+
+#: functions/download_task.py:161
+msgid "UPLOADING"
+msgstr "📤 <b>Enviando...</b>"
+
+#: functions/download_task.py:163
+msgid "MEDIA_DOWNLOADED"
+msgstr ""
+"{title}{description}🚀 <i>Baixado Por</i> <a "
+"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:261
+msgid "DELETE_MEDIA_WARN"
+msgstr ""
+"🚫 <b>Devido à presença de mídia inadequada, as mídias enviadas serão "
+"excluídas em <code>{DELETE_MEDIA_TIME_LIMIT}</code> segundos, por favor "
+"salve-as em algum lugar</b>"
+
+#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:30
+#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "⭕️ <b>Selecione uma opção:</b> 👇"
+
+#: handlers/admin_settings_handlers.py:40
+msgid "SHOW_ADMINS"
+msgstr ""
+"👥 <b>Lista de Administradores do Bot:</b>\n"
+"\n"
+
+#: handlers/admin_settings_handlers.py:57
+#: handlers/admin_settings_handlers.py:69 handlers/send_message_settings.py:47
+#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
+#: handlers/users_settings_handlers.py:32
+#: handlers/users_settings_handlers.py:44
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
+
+#: handlers/admin_settings_handlers.py:86
+msgid "ADMIN_PANEL"
+msgstr "💢 <b>Bem-vindo ao Painel de Administração</b>"
+
+#: handlers/admin_settings_handlers.py:106
+#: handlers/admin_settings_handlers.py:164 handlers/channels_settings.py:128
+msgid "ADDED"
+msgstr "✅ <b>Adicionado com sucesso</b>"
+
+#: handlers/admin_settings_handlers.py:110
+#: handlers/admin_settings_handlers.py:130
+#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
+#: handlers/users_settings_handlers.py:109
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Esta pessoa não existe na lista, por favor verifique</b>"
+
+#: handlers/admin_settings_handlers.py:127 handlers/channels_settings.py:86
+msgid "DELETED"
+msgstr "❌ <b>Excluído com sucesso</b>"
+
+#: handlers/admin_settings_handlers.py:140
+msgid "NO_FILE_ATTACHED_OR_INVALID"
+msgstr "📍 <b>Nenhum arquivo anexado ou inválido</b>"
+
+#: handlers/admin_settings_handlers.py:145
+msgid "FAILED_TO_DOWNLOAD_FILE"
+msgstr "📍 <b>Falha ao baixar arquivo</b>"
+
+#: handlers/admin_settings_handlers.py:149
+msgid "INVALID_FILE_TYPE"
+msgstr "📍 <b>Tipo de arquivo inválido</b>"
+
+#: handlers/back_handlers.py:25 handlers/back_handlers.py:41
+#: handlers/back_handlers.py:57
+msgid "BACKED"
+msgstr "🔙 <b>Retorno concluído</b>"
+
+#: handlers/bot_stats_handlers.py:39
 msgid "BOT_STATS"
 msgstr ""
 "📊 <b>Estatísticas Gerais do Bot</b>\n"
@@ -169,29 +241,87 @@ msgstr ""
 "📅 <b>Usuários Últimos 7 Dias:</b> <code>{users_7day:,}</code>\n"
 "📆 <b>Usuários Últimos 30 Dias:</b> <code>{users_30day:,}</code>\n"
 
-#: settings/strings.py:57
-msgid "SHOW_ADMINS"
-msgstr ""
-"👥 <b>Lista de Administradores do Bot:</b>\n"
-"\n"
+#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "❤️ <b>Operação cancelada com sucesso</b>"
 
-#: settings/strings.py:58
+#: handlers/channels_settings.py:44 handlers/main_menu_handlers.py:18
+msgid "SHOW_REGION"
+msgstr "⭕️ <b>Selecione sua região:</b> 👇"
+
+#: handlers/channels_settings.py:65 handlers/channels_settings.py:109
+#: handlers/channels_settings.py:135
+msgid "ADD_CHANNEL"
+msgstr ""
+"📌 <b>Primeiro torne o bot administrador do canal, depois encaminhe uma "
+"mensagem do canal</b>"
+
+#: handlers/channels_settings.py:112
+msgid "BOT_NOT_ADMIN"
+msgstr "🤖 <b>O bot não é administrador no canal</b>"
+
+#: handlers/channels_settings.py:130
+msgid "CHANNEL_ALREADY_EXIST"
+msgstr "⚠ <b>Este canal já está registrado</b>"
+
+#: handlers/channels_settings.py:166
+msgid "YOU_LEFT_FROM_CHANNEL"
+msgstr "⚠ <b>Você saiu do canal: {channel_name}</b>"
+
+#: handlers/check_user_handler.py:32
+msgid "LANGUAGE_SELECTED"
+msgstr "✅ <b>Idioma selecionado</b>"
+
+#: handlers/check_user_handler.py:34 handlers/check_user_handler.py:41
+#: handlers/check_user_handler.py:67
+msgid "START_MENU"
+msgstr "<b>Olá, basta copiar o link do que você deseja baixar e enviar aqui ❤️</b>"
+
+#: handlers/check_user_handler.py:57
+msgid "SETTINGS"
+msgstr "⚙️ <b>Configurações</b>"
+
+#: handlers/download_media_handlers.py:47
+msgid "SEND_PLATFORM_URL"
+msgstr "🔗 <b>Por favor, envie a URL da plataforma</b>"
+
+#: handlers/download_media_handlers.py:61
+#: handlers/download_media_handlers.py:107
+msgid "PLEASE_START_BOT"
+msgstr "⚠ <b>O usuário deve iniciar o bot primeiro</b>"
+
+#: handlers/download_media_handlers.py:91
+msgid "PLEASE_WAIT"
+msgstr "⏳ <b>Por favor, aguarde...</b>"
+
+#: handlers/main_menu_handlers.py:30
+msgid "ADD_TO_GROUP_HELP"
+msgstr "📌 <b>Para adicionar o bot ao grupo, clique no botão abaixo:</b>"
+
+#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💎 <b>Por favor, envie sua mensagem</b>"
+
+#: handlers/send_message_settings.py:96
+msgid "SENDING"
+msgstr "📌 <b>Enviando...</b>"
+
+#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
 msgid "MESSAGE_SENDED"
 msgstr ""
 "✅ <b>Sua mensagem foi enviada com sucesso para</b> "
 "<code>{success_num:,}</code> <b>usuários</b>."
 
-#: settings/strings.py:59
-msgid "CHANNEL_DELETED"
-msgstr ""
-"🗑 <b>O seguinte canal foi removido do sistema porque o bot foi removido "
-"dos administradores:</b>\n"
-"\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
-"📛 <b>Título:</b> <code>{channel_name}</code>\n"
-"🔗 <b>Link:</b> <a href='{channel_url}'>Entrar no Canal</a>\n"
+#: handlers/send_message_settings.py:170
+msgid "NOT_SEND"
+msgstr "🧶 <b>Mensagem não enviada, provavelmente o usuário bloqueou o bot</b>"
 
-#: settings/strings.py:60
+#: handlers/users_settings_handlers.py:81
+#: handlers/users_settings_handlers.py:105
+msgid "UPDATED"
+msgstr "💥 <b>Atualização concluída</b>"
+
+#: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
 msgstr ""
 "ℹ <b>Informações do Usuário:</b>\n"
@@ -200,242 +330,72 @@ msgstr ""
 "💰 <b>Saldo:</b> <code>{balance:,} Toman</code>\n"
 "⛓ <b>Número de Referências:</b> <code>{referrals_count}</code>\n"
 
-#: settings/strings.py:61
-msgid "MEDIA_DOWNLOADED"
-msgstr ""
-"{title}{description}🚀 <i>Baixado Por</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
-
-#: settings/strings.py:62
-msgid "ADMIN_PANEL"
-msgstr "💢 <b>Bem-vindo ao Painel de Administração</b>"
-
-#: settings/strings.py:63
-msgid "CONTACT_US"
-msgstr ""
-
-#: settings/strings.py:64
-msgid "SELECT"
-msgstr "⭕️ <b>Selecione uma opção:</b> 👇"
-
-#: settings/strings.py:65
-msgid "BACKED"
-msgstr "🔙 <b>Retorno concluído</b>"
-
-#: settings/strings.py:66
-#, fuzzy
-msgid "NEW_UPDATE"
-msgstr "💥 <b>Atualização concluída</b>"
-
-#: settings/strings.py:67
-msgid "DELETED"
-msgstr "❌ <b>Excluído com sucesso</b>"
-
-#: settings/strings.py:68
-msgid "CANCELED"
-msgstr "❤️ <b>Operação cancelada com sucesso</b>"
-
-#: settings/strings.py:69
-msgid "ADDED"
-msgstr "✅ <b>Adicionado com sucesso</b>"
-
-#: settings/strings.py:70
-msgid "NO_YOU"
-msgstr ""
-
-#: settings/strings.py:71
-msgid "IS_CREATOR"
-msgstr ""
-
-#: settings/strings.py:72
-#, fuzzy
-msgid "USER_EXIST"
-msgstr "👤 <b>Esta pessoa não existe na lista, por favor verifique</b>"
-
-#: settings/strings.py:73
-msgid "USER_NOT_EXIST"
-msgstr "👤 <b>Esta pessoa não existe na lista, por favor verifique</b>"
-
-#: settings/strings.py:74
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
-
-#: settings/strings.py:75
-#, fuzzy
-msgid "ENTER_TEXT"
-msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
-
-#: settings/strings.py:76
-#, fuzzy
-msgid "ENTER_VALUE"
-msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
-
-#: settings/strings.py:77
-msgid "ADD_CHANNEL"
-msgstr ""
-"📌 <b>Primeiro torne o bot administrador do canal, depois encaminhe uma "
-"mensagem do canal</b>"
-
-#: settings/strings.py:78
-#, fuzzy
-msgid "ENTER_URL"
-msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
-
-#: settings/strings.py:79
-msgid "PLEASE_START_BOT"
-msgstr "⚠ <b>O usuário deve iniciar o bot primeiro</b>"
-
-#: settings/strings.py:80
-#, fuzzy
-msgid "ENTER_NUMBER"
-msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
-
-#: settings/strings.py:81
-msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>O bot não é administrador no canal</b>"
-
-#: settings/strings.py:82
-msgid "ERROR"
-msgstr "📍 <b>Ocorreu um erro, por favor tente novamente mais tarde</b>"
-
-#: settings/strings.py:83
-msgid "UPDATED"
-msgstr "💥 <b>Atualização concluída</b>"
-
-#: settings/strings.py:84
-msgid "TEXT_IS_LONG"
-msgstr ""
-
-#: settings/strings.py:85
-msgid "ENTER_MESSAGE"
-msgstr "💎 <b>Por favor, envie sua mensagem</b>"
-
-#: settings/strings.py:86
-msgid "SENDING"
-msgstr "📌 <b>Enviando...</b>"
-
-#: settings/strings.py:87
-msgid "CHANNEL_ALREADY_EXIST"
-msgstr "⚠ <b>Este canal já está registrado</b>"
-
-#: settings/strings.py:88
-msgid "JOIN_TO_CHANNELS"
-msgstr "⚠ <b>Para usar o bot, você deve ingressar nos seguintes canais:</b>"
-
-#: settings/strings.py:89
-msgid "NOT_SEND"
-msgstr "🧶 <b>Mensagem não enviada, provavelmente o usuário bloqueou o bot</b>"
-
-#: settings/strings.py:90
-msgid "SEND_AMOUNT"
-msgstr ""
-
-#: settings/strings.py:91
-#, fuzzy
-msgid "SENDED"
-msgstr "📌 <b>Enviando...</b>"
-
-#: settings/strings.py:92
-msgid "MEDIA_NOT_FOUND"
-msgstr "✨ <b>Nenhuma mídia encontrada para download</b> 👀"
-
-#: settings/strings.py:93
-msgid "UPLOADING"
-msgstr "📤 <b>Enviando...</b>"
-
-#: settings/strings.py:94
-msgid "PLEASE_WAIT"
-msgstr "⏳ <b>Por favor, aguarde...</b>"
-
-#: settings/strings.py:95
-msgid "DELETE_MEDIA_WARN"
-msgstr ""
-"🚫 <b>Devido à presença de mídia inadequada, as mídias enviadas serão "
-"excluídas em <code>{DELETE_MEDIA_TIME_LIMIT}</code> segundos, por favor "
-"salve-as em algum lugar</b>"
-
-#: settings/strings.py:96
-msgid "START_MENU"
-msgstr "<b>Olá, basta copiar o link do que você deseja baixar e enviar aqui ❤️</b>"
-
-#: settings/strings.py:97
-msgid "RULES"
-msgstr ""
-
-#: settings/strings.py:98
-msgid "HELP"
-msgstr ""
-
-#: settings/strings.py:99
-msgid "MESSAGE_TO_SUPPORT_TEXT"
-msgstr ""
-
 #~ msgid "CHANGE_RULES_TEXT_BUTTON"
-#~ msgstr "⚙️ Alterar Texto de Regras"
+#~ msgstr "📌 Configurações de Textos"
 
 #~ msgid "CHANGE_HELP_TEXT_BUTTON"
-#~ msgstr "⚙️ Alterar Texto de Ajuda"
+#~ msgstr "📌 Configurações de Textos"
 
 #~ msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-#~ msgstr "⚙️ Alterar Canal de Suporte"
+#~ msgstr "➕ Adicionar Canal"
 
 #~ msgid "CHANGE_START_MENU_TEXT_BUTTON"
-#~ msgstr "⚙️ Alterar Texto de Início"
+#~ msgstr "📌 Configurações de Informações do Bot"
 
 #~ msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-#~ msgstr "⚙️ Alterar Texto de Suporte"
+#~ msgstr ""
 
 #~ msgid "ACC_BUTTON"
-#~ msgstr "✔ Confirmar"
+#~ msgstr "📍 Voltar"
 
 #~ msgid "REJECT_BUTTON"
-#~ msgstr "❌ Rejeitar"
+#~ msgstr "📍 Voltar"
 
 #~ msgid "SUPPORT_CHANNEL_URL_BUTTON"
-#~ msgstr "💢 Canal de Suporte"
+#~ msgstr "🔐 Gerenciamento de Canais"
 
 #~ msgid "CONTACT_US"
-#~ msgstr "💬 <b>Entre em contato conosco através do botão abaixo.</b> 👇"
+#~ msgstr ""
 
 #~ msgid "NEW_UPDATE"
-#~ msgstr "💭 <i>Esta seção será adicionada em atualizações futuras</i>"
+#~ msgstr "💥 <b>Atualização concluída</b>"
 
 #~ msgid "NO_YOU"
-#~ msgstr "⛔ <b>Você não pode realizar operações em si mesmo</b>"
+#~ msgstr ""
 
 #~ msgid "IS_CREATOR"
-#~ msgstr "⛔ <b>Este usuário é o criador do bot</b>"
+#~ msgstr ""
 
 #~ msgid "USER_EXIST"
-#~ msgstr "👤 <b>Esta pessoa existe na lista</b>"
+#~ msgstr "👤 <b>Esta pessoa não existe na lista, por favor verifique</b>"
 
 #~ msgid "ENTER_TEXT"
-#~ msgstr "📜 <b>Por favor, envie seu texto:</b>"
+#~ msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
 
 #~ msgid "ENTER_VALUE"
-#~ msgstr "📊 <b>Por favor, insira o valor:</b>"
+#~ msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
 
 #~ msgid "ENTER_URL"
 #~ msgstr "🔑 <b>Por favor, envie o link:</b>"
 
 #~ msgid "ENTER_NUMBER"
-#~ msgstr "⛔ <b>Apenas insira valores numéricos</b>"
+#~ msgstr "🔢 <b>Por favor, envie o ID numérico:</b>"
 
 #~ msgid "TEXT_IS_LONG"
-#~ msgstr "❌ <b>Muitos caracteres, por favor encurte</b>"
+#~ msgstr ""
 
 #~ msgid "SEND_AMOUNT"
-#~ msgstr "💰 <b>Envie o valor:</b>"
+#~ msgstr ""
 
 #~ msgid "SENDED"
-#~ msgstr "✨ <b>Mensagem enviada com sucesso</b>"
+#~ msgstr "📌 <b>Enviando...</b>"
 
 #~ msgid "RULES"
-#~ msgstr "Texto de Regras Padrão"
+#~ msgstr ""
 
 #~ msgid "HELP"
-#~ msgstr "Texto de Ajuda Padrão"
+#~ msgstr ""
 
 #~ msgid "MESSAGE_TO_SUPPORT_TEXT"
-#~ msgstr "Texto de Justificativa do Usuário Padrão para Mensagem de Suporte"
+#~ msgstr ""
 
