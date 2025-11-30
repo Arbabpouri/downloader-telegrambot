@@ -275,7 +275,16 @@ msgstr "✅ Idioma selecionado"
 #: handlers/check_user_handler.py:34 handlers/check_user_handler.py:41
 #: handlers/check_user_handler.py:67
 msgid "START_MENU"
-msgstr "<b>Olá, basta copiar o link do que você deseja baixar e enviar aqui ❤️</b>"
+msgstr ""
+"<b>Olá, basta copiar o link do que você deseja baixar e enviar aqui ❤️</b>\n"
+"\n"
+"<b>Plataformas suportadas:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/check_user_handler.py:57
 msgid "SETTINGS"
