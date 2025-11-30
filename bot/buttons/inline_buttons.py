@@ -1,7 +1,7 @@
 from telethon import Button
 from enum import IntEnum
 from models import ChannelModel
-from functions.translator import _
+from functions.translator import _, LANGUAGES, DEFAULT_LANGUAGE, SELECT_LANGUAGE
 
 # All Inline Button Data
 class InlineButtonsData:
@@ -24,15 +24,6 @@ class InlineButtonsData:
     BAN_USER = b"BAN_USER"
     UNBAN_USER = b"UNBAN_USER"
     SHOW_USER_INFO = b"SHOW_USER_INFO"
-    INCREASE_USER_BALANCE = b"INCREASE_USER_BALANCE"
-    REDUCE_USER_BALANCE = b"REDUCE_USER_BALANCE"
-    CHANGE_BOT_INFO_SETTINGS = b"CHANGE_BOT_INFO_SETTINGS"
-    CHANGE_TEXTS_SETTINGS = b"CHANGE_TEXTS_SETTINGS"
-    CHANGE_RULES_TEXT = b"CHANGE_RULES_TEXT"
-    CHANGE_HELP_TEXT = b"CHANGE_HELP_TEXT"
-    CHANGE_SUPPORT_CHANNEL = b"CHANGE_SUPPORT_CHANNEL"
-    CHANGE_START_MENU_TEXT = b"CHANGE_START_MENU_TEXT"
-    CHANGE_MESSAGE_TO_SUPPORT_TEXT = b"CHANGE_MESSAGE_TO_SUPPORT_TEXT"
     JOINED_IN_CHANNEL = b"JOINED_IN_CHANNEL_"
     BACK_TO_ADMIN = b"BACK_TO_ADMIN"
     BACK_TO_ADMIN_SETTING = b"BACK_TO_ADMIN_SETTING"
@@ -40,7 +31,9 @@ class InlineButtonsData:
     CANCEL_ADMIN = b"CANCEL_ADMIN"
     CANCEL_USER = b"CANCEL_USER"
     MESSAGE_TO_SUPPORT_CONFIRM_RULES = b"MESSAGE_TO_SUPPORT_CONFIRM_RULES"
+    SELECT_LANGUAGE = b"SELECT_LANGUAGE_"
 
+    select_language = lambda lang: f"{InlineButtonsData.SELECT_LANGUAGE.decode()}{lang}".encode()
     delete_channel = lambda channel_id: f"{InlineButtonsData.DELETE_CHANNEL.decode()}{channel_id}".encode()
     
 
@@ -217,3 +210,17 @@ class InlineButtons:
                 InlineButtons.back_to(back_to=BackToEnum.ADMIN_PANEL),
             )
         )
+
+    @staticmethod
+    def select_county():
+        
+        items = [
+            Button.inline(country, data=InlineButtonsData.select_language(lang))
+            for lang, country in SELECT_LANGUAGE.items() if lang in LANGUAGES
+        ]
+
+        buttons = [items[i:i+2] for i in range(0, len(items), 2)]
+
+        buttons.append([Button.inline("Others", data=InlineButtonsData.select_language(DEFAULT_LANGUAGE))])
+
+        return buttons

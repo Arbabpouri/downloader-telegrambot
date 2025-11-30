@@ -5,3 +5,4 @@ class Commands:
     RULES = "/rules"
     CONTACT_US = "/support"
     ADD_COOKIE = "/addcookie"
+    CHANGE_COUNTRY_SETTING = "/setting"

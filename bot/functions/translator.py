@@ -8,6 +8,20 @@ import os
 LANGUAGES = ['en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz']
 DEFAULT_LANGUAGE = 'en'
 
+SELECT_LANGUAGE = {
+  "fa": "ایران 🇮🇷",
+  "ru": "Россия 🇷🇺",
+  "hi": "भारत 🇮🇳",
+  "uz": "O‘zbekiston 🇺🇿",
+  "pt": "Brasil 🇧🇷",
+  "uk": "Україна 🇺🇦",
+  "kk": "Қазақстан 🇰🇿",
+  "be": "Беларусь 🇧🇾",
+  "az": "Azərbaycan 🇦🇿",
+  "id": "Indonesia 🇮🇩"
+}
+
+
 _translator_dir = os.path.dirname(os.path.abspath(__file__))
 _locales_dir = os.path.normpath(os.path.join(_translator_dir, '..', 'locales'))
 

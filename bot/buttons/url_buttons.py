@@ -1,10 +1,8 @@
 from telethon import Button
 from buttons.inline_buttons import InlineButtons
 from models.channel_model import ChannelModel
-
-
-class UrlButtonString:
-    pass
+from settings.config import BOT_USERNAME
+from functions.translator import _
 
 
 class UrlButtons:
@@ -30,3 +28,11 @@ class UrlButtons:
         )
 
         return buttons
+
+    @staticmethod
+    def add_to_group():
+        return (
+            (
+                Button.url(_("ADD_TO_GROUP_BUTTON_TEXT"), url=f"https://t.me/{BOT_USERNAME}?startgroup=add")
+            )
+        )

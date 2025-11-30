@@ -72,20 +72,24 @@ async def check_join(user_id: int,
             return False
 
 
-async def check_user(user_id: int) -> bool:
+async def check_user(user_id: int, send_message: Optional[bool] = True, checking_join: Optional[bool] = True) -> bool:
 
     with SessionLocal() as session:
 
         user = session.query(UserModel).filter_by(user_id=int(user_id)).first()
-        is_joined = await check_join(user_id=user_id,
-                                     send_message=True)
+        if checking_join:
+            is_joined = await check_join(user_id=user_id, send_message=send_message)
 
         if not user:
             user = UserModel(user_id=int(user_id))
             session.add(user)
             session.commit()
+            if not checking_join:
+                return False
+            
+            
 
-        if not is_joined:
+        if checking_join and not is_joined:
             return False
 
         return True
