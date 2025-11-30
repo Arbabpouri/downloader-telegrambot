@@ -66,6 +66,25 @@ compile() {
     
     if [ $? -eq 0 ]; then
         echo "✓ Successfully compiled locale files"
+        
+        echo "Verifying compiled .mo files..."
+        missing_mo=0
+        for lang_dir in "$LOCALES_DIR"/*/; do
+            if [ -d "$lang_dir/LC_MESSAGES" ]; then
+                lang=$(basename "$lang_dir")
+                mo_file="$lang_dir/LC_MESSAGES/${DOMAIN}.mo"
+                if [ ! -f "$mo_file" ]; then
+                    echo "⚠ Warning: Missing .mo file for language '$lang' at $mo_file"
+                    missing_mo=1
+                fi
+            fi
+        done
+        
+        if [ $missing_mo -eq 0 ]; then
+            echo "✓ All .mo files are present"
+        else
+            echo "⚠ Some .mo files are missing. Translations may not work correctly."
+        fi
     else
         echo "✗ Failed to compile locale files"
         exit 1

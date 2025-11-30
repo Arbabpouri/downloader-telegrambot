@@ -30,14 +30,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Compile Babel translations
-RUN cd /app/bot && pybabel compile -d locales -D messages
+# Compile Babel translations at build time
+RUN cd /app/bot && pybabel compile -d locales -D messages && \
+    echo "Verifying compiled translation files..." && \
+    for lang_dir in /app/bot/locales/*/; do \
+        if [ -d "$lang_dir/LC_MESSAGES" ]; then \
+            lang=$(basename "$lang_dir"); \
+            if [ ! -f "$lang_dir/LC_MESSAGES/messages.mo" ]; then \
+                echo "Warning: Missing .mo file for language '$lang'"; \
+            fi; \
+        fi; \
+    done
 
 # Create a startup script
 RUN echo '#!/bin/bash\n\
+set -e\n\
 echo "Starting Downloader..."\n\
 echo "Compiling translations..."\n\
-cd /app/bot && pybabel compile -d locales -D messages\n\
+cd /app/bot && pybabel compile -d locales -D messages || echo "Warning: Translation compilation failed, continuing anyway..."\n\
 echo "Running database migrations..."\n\
 cd /app/bot && alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\

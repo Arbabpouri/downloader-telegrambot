@@ -3,17 +3,29 @@ from settings import database
 import gettext
 from contextvars import ContextVar
 from contextlib import contextmanager
+import os
 
 LANGUAGES = ['en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz']
 DEFAULT_LANGUAGE = 'en'
 
+_translator_dir = os.path.dirname(os.path.abspath(__file__))
+_locales_dir = os.path.normpath(os.path.join(_translator_dir, '..', 'locales'))
+
+if not os.path.exists(_locales_dir):
+    raise RuntimeError(f"Locales directory not found: {_locales_dir}")
+
 translations = {}
 
 for LANG in LANGUAGES:
-    translations[LANG] = gettext.translation(domain="messages",
-                                             localedir="locales",
-                                             languages=[LANG],
-                                             fallback=True)
+    try:
+        translations[LANG] = gettext.translation(domain="messages",
+                                                 localedir=_locales_dir,
+                                                 languages=[LANG],
+                                                 fallback=True)
+    except Exception as e:
+        print(
+            f"Warning: Failed to load translations for language '{LANG}': {e}")
+        translations[LANG] = gettext.NullTranslations()
 
 _language_context: ContextVar[str | None] = ContextVar('language',
                                                        default=None)
