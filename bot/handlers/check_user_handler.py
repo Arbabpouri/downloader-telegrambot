@@ -20,18 +20,25 @@ async def check_user_inline(event: CallbackQuery.Event) -> None:
 
         if data == InlineButtonsData.JOINED_IN_CHANNEL.decode():
             await event.delete()
-        
+
         if data.startswith(InlineButtonsData.SELECT_LANGUAGE.decode()):
             with SessionLocal() as session:
-                user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+                user = session.query(UserModel).filter_by(
+                    user_id=event.sender_id).first()
                 await check_user(event.sender_id, send_message=False)
-                user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+                user = session.query(UserModel).filter_by(
+                    user_id=event.sender_id).first()
                 if user:
-                    user.language_code = data.replace(InlineButtonsData.SELECT_LANGUAGE.decode(), "")
+                    user.language_code = data.replace(
+                        InlineButtonsData.SELECT_LANGUAGE.decode(), "")
                     session.commit()
-                    await event.answer(_("LANGUAGE_SELECTED"), alert=True)
-                    await event.delete()
-                    await client.send_message(event.chat_id, _("START_MENU"), buttons=TextButtons.START_MENU())
+                    with with_user_language(event.sender_id):
+                        await event.answer(_("LANGUAGE_SELECTED"), alert=True)
+                        await event.delete()
+                        await client.send_message(
+                            event.chat_id,
+                            _("START_MENU"),
+                            buttons=TextButtons.START_MENU())
             return
 
         if not await check_user(event.sender_id):
@@ -43,18 +50,24 @@ async def check_user_inline(event: CallbackQuery.Event) -> None:
 
 
 # NewMessage handler, show send message panel
-@client.on(event=NewMessage(incoming=True, func=lambda e: set_filter(e) or e.message.message == Commands.START))
+@client.on(event=NewMessage(
+    incoming=True,
+    func=lambda e: set_filter(e) or e.message.message == Commands.START))
 async def check_user_text(event: Message) -> None:
     with with_user_language(event.sender_id):
         text = str(event.message.message)
 
         with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            user = session.query(UserModel).filter_by(
+                user_id=event.sender_id).first()
             if not user:
                 user = UserModel(user_id=event.sender_id)
                 session.add(user)
                 session.commit()
-                await client.send_message(event.chat_id, _("SETTINGS"), buttons=InlineButtons.select_county())
+                await client.send_message(
+                    event.chat_id,
+                    _("SETTINGS"),
+                    buttons=InlineButtons.select_county())
                 return
 
         if not await check_join(event.sender_id, send_message=True):
@@ -64,5 +77,6 @@ async def check_user_text(event: Message) -> None:
 
             delete_step(event.sender_id)
 
-            await event.respond(_("START_MENU"), buttons=TextButtons.START_MENU())
+            await event.respond(_("START_MENU"),
+                                buttons=TextButtons.START_MENU())
             raise StopPropagation
