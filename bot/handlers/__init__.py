@@ -6,5 +6,5 @@ from .bot_stats_handlers import *
 from .channels_settings import *
 from .send_message_settings import *
 from .users_settings_handlers import *
-from .download_media_handlers import *
 from .main_menu_handlers import *
+from .download_media_handlers import *  # last handler
