@@ -20,135 +20,135 @@ msgstr ""
 
 #: buttons/inline_buttons.py:48
 msgid "BOT_STATS_BUTTON"
-msgstr ""
+msgstr "👥 Estatísticas do Bot"
 
 #: buttons/inline_buttons.py:49
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr ""
+msgstr "👨🏻‍💻 Gerenciamento de Admin"
 
 #: buttons/inline_buttons.py:50
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr ""
+msgstr "👀 Gerenciamento de Usuários"
 
 #: buttons/inline_buttons.py:51
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr ""
+msgstr "🔐 Gerenciamento de Canais"
 
 #: buttons/inline_buttons.py:52
 msgid "SEND_PANEL_BUTTON"
-msgstr ""
+msgstr "📨 Seção de Transmissão"
 
 #: buttons/inline_buttons.py:53
 msgid "CHANGE_CONFIGS_BUTTON"
-msgstr ""
+msgstr "⚙️ Configurações"
 
 #: buttons/inline_buttons.py:55
 msgid "ADD_ADMIN_BUTTON"
-msgstr ""
+msgstr "➕ Adicionar Admin"
 
 #: buttons/inline_buttons.py:56
 msgid "DELETE_ADMIN_BUTTON"
-msgstr ""
+msgstr "➖ Remover Admin"
 
 #: buttons/inline_buttons.py:57
 msgid "SHOW_ADMINS_BUTTON"
-msgstr ""
+msgstr "👁 Ver Admins"
 
 #: buttons/inline_buttons.py:59
 msgid "ADD_CHANNEL_BUTTON"
-msgstr ""
+msgstr "➕ Adicionar Canal"
 
 #: buttons/inline_buttons.py:60
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr ""
+msgstr "➖ Remover Canal"
 
 #: buttons/inline_buttons.py:62
 msgid "SEND_TO_USER_BUTTON"
-msgstr ""
+msgstr "📩 Mensagem para Usuário"
 
 #: buttons/inline_buttons.py:63
 msgid "SEND_TO_USERS_BUTTON"
-msgstr ""
+msgstr "📩 Mensagem para Usuários"
 
 #: buttons/inline_buttons.py:64
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr ""
+msgstr "⏩ Encaminhar para Usuário"
 
 #: buttons/inline_buttons.py:65
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr ""
+msgstr "⏩ Encaminhar para Usuários"
 
 #: buttons/inline_buttons.py:67
 msgid "BAN_USER_BUTTON"
-msgstr ""
+msgstr "❌ Banir Usuário"
 
 #: buttons/inline_buttons.py:68
 msgid "UNBAN_USER_BUTTON"
-msgstr ""
+msgstr "✅ Desbanir Usuário"
 
 #: buttons/inline_buttons.py:69
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr ""
+msgstr "👀 Informações do Usuário"
 
 #: buttons/inline_buttons.py:71
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr ""
+msgstr "🔋 Aumentar Saldo do Usuário"
 
 #: buttons/inline_buttons.py:72
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr ""
+msgstr "🪫 Reduzir Saldo do Usuário"
 
 #: buttons/inline_buttons.py:74
 msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-msgstr ""
+msgstr "📌 Configurações de Informações do Bot"
 
 #: buttons/inline_buttons.py:75
 msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-msgstr ""
+msgstr "📌 Configurações de Textos"
 
 #: buttons/inline_buttons.py:77
 msgid "CHANGE_RULES_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Alterar Texto de Regras"
 
 #: buttons/inline_buttons.py:78
 msgid "CHANGE_HELP_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Alterar Texto de Ajuda"
 
 #: buttons/inline_buttons.py:79
 msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-msgstr ""
+msgstr "⚙️ Alterar Canal de Suporte"
 
 #: buttons/inline_buttons.py:80
 msgid "CHANGE_START_MENU_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Alterar Texto de Início"
 
 #: buttons/inline_buttons.py:81
 msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Alterar Texto de Suporte"
 
 #: buttons/inline_buttons.py:83
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr ""
+msgstr "Confirmar Assinatura ✅"
 
 #: buttons/inline_buttons.py:84
 msgid "I_UNDERSTAND_BUTTON"
-msgstr ""
+msgstr "⁉ Entendi"
 
 #: buttons/inline_buttons.py:85
 msgid "BACK_BUTTON"
-msgstr ""
+msgstr "📍 Voltar"
 
 #: buttons/inline_buttons.py:86
 msgid "ACC_BUTTON"
-msgstr ""
+msgstr "✔ Confirmar"
 
 #: buttons/inline_buttons.py:87
 msgid "REJECT_BUTTON"
-msgstr ""
+msgstr "❌ Rejeitar"
 
 #: buttons/url_buttons.py:8
 msgid "SUPPORT_CHANNEL_URL_BUTTON"
-msgstr ""
+msgstr "💢 Canal de Suporte"
 
 #: settings/strings.py:56
 msgid "BOT_STATS"

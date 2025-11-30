@@ -20,135 +20,135 @@ msgstr ""
 
 #: buttons/inline_buttons.py:48
 msgid "BOT_STATS_BUTTON"
-msgstr ""
+msgstr "👥 बॉट सांख्यिकी"
 
 #: buttons/inline_buttons.py:49
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr ""
+msgstr "👨🏻‍💻 व्यवस्थापक प्रबंधन"
 
 #: buttons/inline_buttons.py:50
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr ""
+msgstr "👀 उपयोगकर्ता प्रबंधन"
 
 #: buttons/inline_buttons.py:51
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr ""
+msgstr "🔐 चैनल प्रबंधन"
 
 #: buttons/inline_buttons.py:52
 msgid "SEND_PANEL_BUTTON"
-msgstr ""
+msgstr "📨 प्रसारण अनुभाग"
 
 #: buttons/inline_buttons.py:53
 msgid "CHANGE_CONFIGS_BUTTON"
-msgstr ""
+msgstr "⚙️ सेटिंग्स"
 
 #: buttons/inline_buttons.py:55
 msgid "ADD_ADMIN_BUTTON"
-msgstr ""
+msgstr "➕ व्यवस्थापक जोड़ें"
 
 #: buttons/inline_buttons.py:56
 msgid "DELETE_ADMIN_BUTTON"
-msgstr ""
+msgstr "➖ व्यवस्थापक हटाएं"
 
 #: buttons/inline_buttons.py:57
 msgid "SHOW_ADMINS_BUTTON"
-msgstr ""
+msgstr "👁 व्यवस्थापक देखें"
 
 #: buttons/inline_buttons.py:59
 msgid "ADD_CHANNEL_BUTTON"
-msgstr ""
+msgstr "➕ चैनल जोड़ें"
 
 #: buttons/inline_buttons.py:60
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr ""
+msgstr "➖ चैनल हटाएं"
 
 #: buttons/inline_buttons.py:62
 msgid "SEND_TO_USER_BUTTON"
-msgstr ""
+msgstr "📩 उपयोगकर्ता को संदेश"
 
 #: buttons/inline_buttons.py:63
 msgid "SEND_TO_USERS_BUTTON"
-msgstr ""
+msgstr "📩 उपयोगकर्ताओं को संदेश"
 
 #: buttons/inline_buttons.py:64
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr ""
+msgstr "⏩ उपयोगकर्ता को अग्रेषित करें"
 
 #: buttons/inline_buttons.py:65
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr ""
+msgstr "⏩ उपयोगकर्ताओं को अग्रेषित करें"
 
 #: buttons/inline_buttons.py:67
 msgid "BAN_USER_BUTTON"
-msgstr ""
+msgstr "❌ उपयोगकर्ता को प्रतिबंधित करें"
 
 #: buttons/inline_buttons.py:68
 msgid "UNBAN_USER_BUTTON"
-msgstr ""
+msgstr "✅ उपयोगकर्ता प्रतिबंध हटाएं"
 
 #: buttons/inline_buttons.py:69
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr ""
+msgstr "👀 उपयोगकर्ता जानकारी"
 
 #: buttons/inline_buttons.py:71
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr ""
+msgstr "🔋 उपयोगकर्ता शेष बढ़ाएं"
 
 #: buttons/inline_buttons.py:72
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr ""
+msgstr "🪫 उपयोगकर्ता शेष कम करें"
 
 #: buttons/inline_buttons.py:74
 msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-msgstr ""
+msgstr "📌 बॉट सूचना सेटिंग्स"
 
 #: buttons/inline_buttons.py:75
 msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-msgstr ""
+msgstr "📌 पाठ सेटिंग्स"
 
 #: buttons/inline_buttons.py:77
 msgid "CHANGE_RULES_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ नियम पाठ बदलें"
 
 #: buttons/inline_buttons.py:78
 msgid "CHANGE_HELP_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ सहायता पाठ बदलें"
 
 #: buttons/inline_buttons.py:79
 msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-msgstr ""
+msgstr "⚙️ सहायता चैनल बदलें"
 
 #: buttons/inline_buttons.py:80
 msgid "CHANGE_START_MENU_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ प्रारंभ पाठ बदलें"
 
 #: buttons/inline_buttons.py:81
 msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ सहायता पाठ बदलें"
 
 #: buttons/inline_buttons.py:83
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr ""
+msgstr "सदस्यता पुष्टि करें ✅"
 
 #: buttons/inline_buttons.py:84
 msgid "I_UNDERSTAND_BUTTON"
-msgstr ""
+msgstr "⁉ मैं समझ गया"
 
 #: buttons/inline_buttons.py:85
 msgid "BACK_BUTTON"
-msgstr ""
+msgstr "📍 वापस"
 
 #: buttons/inline_buttons.py:86
 msgid "ACC_BUTTON"
-msgstr ""
+msgstr "✔ पुष्टि करें"
 
 #: buttons/inline_buttons.py:87
 msgid "REJECT_BUTTON"
-msgstr ""
+msgstr "❌ अस्वीकार करें"
 
 #: buttons/url_buttons.py:8
 msgid "SUPPORT_CHANNEL_URL_BUTTON"
-msgstr ""
+msgstr "💢 सहायता चैनल"
 
 #: settings/strings.py:56
 msgid "BOT_STATS"

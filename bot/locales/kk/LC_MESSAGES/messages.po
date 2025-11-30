@@ -20,135 +20,135 @@ msgstr ""
 
 #: buttons/inline_buttons.py:48
 msgid "BOT_STATS_BUTTON"
-msgstr ""
+msgstr "👥 Бот статистикасы"
 
 #: buttons/inline_buttons.py:49
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr ""
+msgstr "👨🏻‍💻 Администратор басқаруы"
 
 #: buttons/inline_buttons.py:50
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr ""
+msgstr "👀 Пайдаланушы басқаруы"
 
 #: buttons/inline_buttons.py:51
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr ""
+msgstr "🔐 Арна басқаруы"
 
 #: buttons/inline_buttons.py:52
 msgid "SEND_PANEL_BUTTON"
-msgstr ""
+msgstr "📨 Жіберу бөлімі"
 
 #: buttons/inline_buttons.py:53
 msgid "CHANGE_CONFIGS_BUTTON"
-msgstr ""
+msgstr "⚙️ Баптаулар"
 
 #: buttons/inline_buttons.py:55
 msgid "ADD_ADMIN_BUTTON"
-msgstr ""
+msgstr "➕ Администратор қосу"
 
 #: buttons/inline_buttons.py:56
 msgid "DELETE_ADMIN_BUTTON"
-msgstr ""
+msgstr "➖ Администратор жою"
 
 #: buttons/inline_buttons.py:57
 msgid "SHOW_ADMINS_BUTTON"
-msgstr ""
+msgstr "👁 Администраторларды көрсету"
 
 #: buttons/inline_buttons.py:59
 msgid "ADD_CHANNEL_BUTTON"
-msgstr ""
+msgstr "➕ Арна қосу"
 
 #: buttons/inline_buttons.py:60
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr ""
+msgstr "➖ Арна жою"
 
 #: buttons/inline_buttons.py:62
 msgid "SEND_TO_USER_BUTTON"
-msgstr ""
+msgstr "📩 Пайдаланушыға хабарлама"
 
 #: buttons/inline_buttons.py:63
 msgid "SEND_TO_USERS_BUTTON"
-msgstr ""
+msgstr "📩 Пайдаланушыларға хабарлама"
 
 #: buttons/inline_buttons.py:64
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr ""
+msgstr "⏩ Пайдаланушыға жіберу"
 
 #: buttons/inline_buttons.py:65
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr ""
+msgstr "⏩ Пайдаланушыларға жіберу"
 
 #: buttons/inline_buttons.py:67
 msgid "BAN_USER_BUTTON"
-msgstr ""
+msgstr "❌ Пайдаланушыны бұғаттау"
 
 #: buttons/inline_buttons.py:68
 msgid "UNBAN_USER_BUTTON"
-msgstr ""
+msgstr "✅ Пайдаланушы бұғатын ашу"
 
 #: buttons/inline_buttons.py:69
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr ""
+msgstr "👀 Пайдаланушы ақпараты"
 
 #: buttons/inline_buttons.py:71
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr ""
+msgstr "🔋 Пайдаланушы балансын арттыру"
 
 #: buttons/inline_buttons.py:72
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr ""
+msgstr "🪫 Пайдаланушы балансын азайту"
 
 #: buttons/inline_buttons.py:74
 msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-msgstr ""
+msgstr "📌 Бот ақпарат баптаулары"
 
 #: buttons/inline_buttons.py:75
 msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-msgstr ""
+msgstr "📌 Мәтін баптаулары"
 
 #: buttons/inline_buttons.py:77
 msgid "CHANGE_RULES_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Ереже мәтінін өзгерту"
 
 #: buttons/inline_buttons.py:78
 msgid "CHANGE_HELP_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Көмек мәтінін өзгерту"
 
 #: buttons/inline_buttons.py:79
 msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-msgstr ""
+msgstr "⚙️ Қолдау арнасын өзгерту"
 
 #: buttons/inline_buttons.py:80
 msgid "CHANGE_START_MENU_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Бастау мәтінін өзгерту"
 
 #: buttons/inline_buttons.py:81
 msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-msgstr ""
+msgstr "⚙️ Қолдау мәтінін өзгерту"
 
 #: buttons/inline_buttons.py:83
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr ""
+msgstr "Мүшелікті растау ✅"
 
 #: buttons/inline_buttons.py:84
 msgid "I_UNDERSTAND_BUTTON"
-msgstr ""
+msgstr "⁉ Түсіндім"
 
 #: buttons/inline_buttons.py:85
 msgid "BACK_BUTTON"
-msgstr ""
+msgstr "📍 Артқа"
 
 #: buttons/inline_buttons.py:86
 msgid "ACC_BUTTON"
-msgstr ""
+msgstr "✔ Растау"
 
 #: buttons/inline_buttons.py:87
 msgid "REJECT_BUTTON"
-msgstr ""
+msgstr "❌ Бас тарту"
 
 #: buttons/url_buttons.py:8
 msgid "SUPPORT_CHANNEL_URL_BUTTON"
-msgstr ""
+msgstr "💢 Қолдау арнасы"
 
 #: settings/strings.py:56
 msgid "BOT_STATS"
