@@ -1,11 +1,12 @@
 # region imports
 
-from telethon.events import NewMessage, CallbackQuery, StopPropagation
+from telethon.events import NewMessage, CallbackQuery, StopPropagation, ChatAction
 from telethon.custom import Message
 from telethon.tl.functions.channels import GetFullChannelRequest
 from telethon.types import Channel, PeerChannel
 from functions.step_functions import Parts, set_step, delete_step
 from buttons.inline_buttons import InlineButtons, InlineButtonsData
+from buttons.url_buttons import UrlButtons
 from functions.filters_functions import set_filter, get_user_step
 from settings.client import client
 from settings.database import SessionLocal
@@ -139,5 +140,36 @@ async def new_channel(event: Message) -> None:
     finally:
         raise StopPropagation
 
+# endregion
+
+
+# region ChatAction handlers
+
+@client.on(ChatAction(func=lambda e: e.is_channel and e.user_left))
+async def check_channel_lefts(event: ChatAction.Event) -> None:
+
+    try:
+        find_user = await event.get_user()
+        
+        if not find_user:
+            return
+        
+        with with_user_language(find_user.id):
+            
+            with SessionLocal() as session:
+                channel = session.query(ChannelModel).filter_by(channel_id=event.original_update.channel_id).first()
+                if not channel:
+                    return
+        
+                await client.send_message(
+                    find_user.id, 
+                    _("YOU_LEFT_FROM_CHANNEL").format(channel_name=channel.channel_name),
+                    buttons=await UrlButtons.channels_locked([channel])
+                )
+
+    except Exception as e:
+        print(e)
+    finally:
+        raise StopPropagation
 
 # endregion
