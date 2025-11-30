@@ -6,7 +6,7 @@ from aiogram.types import URLInputFile, FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
-from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN
+from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME
 from models.medias_model import MediaModel
 from downloaders.instagram import InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
@@ -85,11 +85,13 @@ async def auto_upload_media(client: Bot,
 async def _download_task(sender_id: int, chat_id: int, language_code: str,
                          url: str, reply_to_message_id: int,
                          wait_message_id: int) -> None:
-    try:
+    client = None
+    downloader = None
+    is_delete = False
+    media_sended = None
+    medias = None
 
-        is_delete = False
-        media_sended = None
-        medias = None
+    try:
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
@@ -128,21 +130,24 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
 
         with with_language(language_code):
             if not medias:
-                await client.send_message(chat_id,
-                                          _("MEDIA_NOT_FOUND"),
-                                          reply_to_message_id=reply_to_message_id)
+                await client.send_message(
+                    chat_id,
+                    _("MEDIA_NOT_FOUND"),
+                    reply_to_message_id=reply_to_message_id)
 
             elif medias.STATUS is None:
-                await client.send_message(chat_id,
-                                          _("MEDIA_NOT_FOUND"),
-                                          reply_to_message_id=reply_to_message_id,
-                                          parse_mode=ParseMode.HTML)
+                await client.send_message(
+                    chat_id,
+                    _("MEDIA_NOT_FOUND"),
+                    reply_to_message_id=reply_to_message_id,
+                    parse_mode=ParseMode.HTML)
 
             elif medias.STATUS is False:
-                await client.send_message(chat_id,
-                                          _("ERROR"),
-                                          reply_to_message_id=reply_to_message_id,
-                                          parse_mode=ParseMode.HTML)
+                await client.send_message(
+                    chat_id,
+                    _("ERROR"),
+                    reply_to_message_id=reply_to_message_id,
+                    parse_mode=ParseMode.HTML)
 
             else:
 
@@ -152,10 +157,14 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
 
                         media_sended = None
 
-                        uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
+                        uploading_message = await client.send_message(
+                            chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
 
                         caption = _("MEDIA_DOWNLOADED").format(
-                            title=medias.TITLE, description=medias.DESCRIPTION)
+                            title=medias.TITLE,
+                            description=medias.DESCRIPTION,
+                            BOT_USERNAME=BOT_USERNAME,
+                            BOT_NAME=BOT_NAME)
 
                         media_sended = await auto_upload_media(
                             client=client,
@@ -222,26 +231,35 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
 
     except Exception as e:
         print(e)
-        with with_language(language_code):
-            await client.send_message(chat_id,
-                                      _("ERROR"),
-                                      reply_to_message_id=reply_to_message_id,
-                                      parse_mode=ParseMode.HTML)
+        if client:
+            try:
+                with with_language(language_code):
+                    await client.send_message(
+                        chat_id,
+                        _("ERROR"),
+                        reply_to_message_id=reply_to_message_id,
+                        parse_mode=ParseMode.HTML)
+            except:
+                pass
 
     finally:
 
         delete_step(sender_id)
 
-        if wait_message_id:
-            await client.delete_messages(chat_id, [wait_message_id])
+        if client and wait_message_id:
+            try:
+                await client.delete_messages(chat_id, [wait_message_id])
+            except:
+                pass
 
-        if is_delete and media_sended:
+        if client and is_delete and media_sended:
 
             try:
                 with with_language(language_code):
                     await client.send_message(
                         chat_id,
-                        _("DELETE_MEDIA_WARN"),
+                        _("DELETE_MEDIA_WARN").format(
+                            DELETE_MEDIA_TIME_LIMIT=DELETE_MEDIA_TIME_LIMIT),
                         reply_to_message_id=media_sended.message_id,
                         parse_mode=ParseMode.HTML)
                 await asyncio.sleep(DELETE_MEDIA_TIME_LIMIT)
@@ -249,10 +267,13 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
             except:
                 pass
 
-        if isinstance(downloader, YouTubeDownloader):
-            downloader.remove_cookie()
+        if downloader and isinstance(downloader, YouTubeDownloader):
+            try:
+                downloader.remove_cookie()
+            except:
+                pass
 
-        if medias and medias.STATUS is True:
+        if downloader and medias and medias.STATUS is True:
 
             for media in downloader.medias.MEDIAS:
 
@@ -264,10 +285,11 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
                 except:
                     pass
 
-        try:
-            await client.close()
-        except:
-            pass
+        if client:
+            try:
+                await client.close()
+            except:
+                pass
 
 
 def download_task(sender_id: int, chat_id: int, language_code: str, url: str,
