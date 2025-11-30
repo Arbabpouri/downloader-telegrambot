@@ -1,3 +1,4 @@
+import re
 from rq import Queue
 from redis import Redis
 from telethon.events import NewMessage, StopPropagation
@@ -12,7 +13,7 @@ from models.medias_model import MediaModel
 from settings.client import client
 from settings.database import SessionLocal, UserModel
 from settings.config import REDIS_DB, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
-from functions.translator import _, with_language
+from functions.translator import _, with_language, with_user_language
 
 # ---------------- Redis Config ------------------
 redis = Redis(host=REDIS_HOST,
@@ -26,8 +27,8 @@ download_tasks_queue = Queue(name="downloads_tasks", connection=redis)
 
 @client.on(event=NewMessage(
     incoming=True,
-    func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True),
-    pattern = r"^(https?:\/\/)?(www\.)?(instagram\.com\/.+|((m|on)\.)?soundcloud\.com\/[^\s]+|(vm|vt)\.tiktok\.com\/.*|tiktok\.com\/.*|pinterest\.com\/[^\s]+|pin\.it\/[\w]+|(twitter\.com|x\.com)\/[A-Za-z0-9_\/]+|youtu\.be\/.+|youtube\.com\/.+)"
+    func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True) and e.message.message,
+    pattern=r".*"
 ))
 async def download_media(event: Message) -> None:
     try:
@@ -35,25 +36,32 @@ async def download_media(event: Message) -> None:
         job = None
         wait_message = None
 
+        if not re.match(
+            r"^(https?:\/\/)?(www\.)?(instagram\.com\/.+|((m|on)\.)?soundcloud\.com\/[^\s]+|(vm|vt)\.tiktok\.com\/.*|tiktok\.com\/.*|pinterest\.com\/[^\s]+|pin\.it\/[\w]+|(twitter\.com|x\.com)\/[A-Za-z0-9_\/]+|youtu\.be\/.+|youtube\.com\/.+)",
+            event.message.message
+        ):
+            
+            
+            if event.is_private:
+                with with_user_language(event.sender_id):
+                    await event.reply(_("SEND_PLATFORM_URL"))
+            return
+
         with SessionLocal() as session:
 
-            user = session.query(UserModel).filter_by(
-                user_id=event.sender_id).first()
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
             language_code = user.language_code if user else None
+
             with with_language(language_code):
                 if event.is_group:
                     if user:
-                        if not await check_join(event.sender_id,
-                                                send_message=True):
+                        if not await check_join(event.sender_id, send_message=True):
                             return
                     else:
                         await event.reply(_("PLEASE_START_BOT"))
+                        return
 
-        await client(
-            SendReactionRequest(peer=event.chat_id,
-                                msg_id=event.id,
-                                big=True,
-                                reaction=[ReactionEmoji('🫡')]))
+        await client(SendReactionRequest(peer=event.chat_id, msg_id=event.id, big=True, reaction=[ReactionEmoji('🫡')]))
 
         url = event.message.message
 
