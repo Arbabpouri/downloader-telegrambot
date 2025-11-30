@@ -27,7 +27,8 @@ download_tasks_queue = Queue(name="downloads_tasks", connection=redis)
 @client.on(event=NewMessage(
     incoming=True,
     func=lambda e: set_filter(e, is_private_chat=True, is_group_chat=True),
-    pattern=r"^((http(s)?:\/\/)|(www\.)).*"))
+    pattern = r"^(https?:\/\/)?(www\.)?(instagram\.com\/.+|((m|on)\.)?soundcloud\.com\/[^\s]+|(vm|vt)\.tiktok\.com\/.*|tiktok\.com\/.*|pinterest\.com\/[^\s]+|pin\.it\/[\w]+|(twitter\.com|x\.com)\/[A-Za-z0-9_\/]+|youtu\.be\/.+|youtube\.com\/.+)"
+))
 async def download_media(event: Message) -> None:
     try:
 
