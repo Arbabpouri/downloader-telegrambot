@@ -166,6 +166,25 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
                             BOT_USERNAME=BOT_USERNAME,
                             BOT_NAME=BOT_NAME)
 
+                        if isinstance(downloader, TwitterDownloader):
+                            if not media.media_path:
+                                downloaded_media = await downloader.download_media(
+                                    index=index)
+                                if not downloaded_media or not downloaded_media.media_path:
+                                    continue
+                                media = downloaded_media
+
+                            media_sended = await auto_upload_media(
+                                client=client,
+                                chat_id=chat_id,
+                                media=media,
+                                media_path=media.media_path,
+                                caption=caption,
+                                reply_to_message_id=reply_to_message_id,
+                                send_as_document=True,
+                            )
+                            continue
+
                         media_sended = await auto_upload_media(
                             client=client,
                             chat_id=chat_id,
@@ -207,8 +226,8 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
                             try:
 
                                 channel_id = MEDIA_CHANNEL if str(
-                                    MEDIA_CHANNEL).startswith("-100"
-                                ) else int(f"-100{MEDIA_CHANNEL}")
+                                    MEDIA_CHANNEL).startswith("-100") else int(
+                                        f"-100{MEDIA_CHANNEL}")
                                 saved_media = await client.copy_message(
                                     chat_id=channel_id,
                                     from_chat_id=chat_id,
