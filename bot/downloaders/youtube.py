@@ -18,7 +18,7 @@ class YouTubeDownloader(BaseDownloaders):
         self.__ydl_opts = {
             'outtmpl': f'{MEDIAS_FOLDER}/%(id)s.%(ext)s',
             'format':
-            'bv*[vcodec^=avc1][height<=720]+ba[acodec^=mp4a]/b[vcodec^=avc1][height<=720]/bv*[height<=720]+ba/b[height<=720]',
+            'bestvideo[ext=mp4][vcodec~=^avc1][height<=720]+bestaudio[ext=m4a][acodec~=^mp4a]/best[ext=mp4][vcodec~=^avc1][height<=720]/best[ext=mp4][height<=720]',
             'merge_output_format': 'mp4',
             'concurrent_fragment_downloads': 2,
             'fragment_retries': 5,
@@ -49,7 +49,7 @@ class YouTubeDownloader(BaseDownloaders):
             'force_overwrites': True,
             'sleep_interval_requests': 0.4,
             'max_sleep_interval_requests': 1.2,
-            'throttled_rate': 1024 * 1024,  # 1 MB/s
+            'throttled_rate': 1024 * 1024,
             'socket_timeout': 30,
             'skip_unavailable_fragments': True,
         }
