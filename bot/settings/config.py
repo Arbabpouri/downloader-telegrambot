@@ -54,3 +54,4 @@ MEDIAS_FOLDER = r"/tmp"
 MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
 DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT',
                                       30)  # in seconds, default 30 seconds
+TELEGRAM_API_URL = get_env_str('TELEGRAM_API_URL', 'https://api.telegram.org')

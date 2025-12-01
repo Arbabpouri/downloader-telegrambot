@@ -1,12 +1,12 @@
 import re
 import os
 import asyncio
-from aiogram import Bot
+from aiogram import Bot, AiohttpSession, TelegramAPIServer
 from aiogram.types import URLInputFile, FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
-from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME
+from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL
 from models.medias_model import MediaModel
 from downloaders.instagram import InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
@@ -126,7 +126,9 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
             return
 
         medias = await downloader.get_medias()
-        client = Bot(token=BOT_TOKEN)
+        tg_api_session = AiohttpSession(
+            api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
+        client = Bot(token=BOT_TOKEN, session=tg_api_session)
 
         with with_language(language_code):
             if not medias:

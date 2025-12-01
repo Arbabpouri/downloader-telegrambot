@@ -21,6 +21,7 @@ data:
   DB_PORT: "5432"
   REDIS_HOST: "redis-master.redis.svc.cluster.local"
   REDIS_PORT: "6379"
+  TELEGRAM_API_URL: "http://tg-api.tg-api.svc.cluster.local"
 ---
 apiVersion: v1
 kind: Secret
