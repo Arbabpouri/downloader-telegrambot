@@ -1,7 +1,9 @@
 import re
 import os
 import asyncio
-from aiogram import Bot, AiohttpSession, TelegramAPIServer
+from aiogram import Bot
+from aiogram.client.session.aiohttp import AiohttpSession
+from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types import URLInputFile, FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
