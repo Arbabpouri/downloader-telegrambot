@@ -206,8 +206,11 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
 
                             try:
 
+                                channel_id = MEDIA_CHANNEL if str(
+                                    MEDIA_CHANNEL).startswith("-100"
+                                ) else int(f"-100{MEDIA_CHANNEL}")
                                 saved_media = await client.copy_message(
-                                    chat_id=int(f"-100{MEDIA_CHANNEL}"),
+                                    chat_id=channel_id,
                                     from_chat_id=chat_id,
                                     message_id=media_sended.message_id,
                                     caption=caption,

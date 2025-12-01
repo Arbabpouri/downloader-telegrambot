@@ -18,7 +18,7 @@ class YouTubeDownloader(BaseDownloaders):
         self.__ydl_opts = {
             'outtmpl': f'{MEDIAS_FOLDER}/%(id)s.%(ext)s',
             'format':
-            'bestvideo[ext=mp4][vcodec~=^avc1][height<=720]+bestaudio[ext=m4a][acodec~=^mp4a]/best[ext=mp4][vcodec~=^avc1][height<=720]/best[ext=mp4][height<=720]',
+            'bestvideo[ext=mp4][vcodec^=avc1][height<=720]+bestaudio[acodec^=mp4a]/best[ext=mp4][vcodec^=avc1][height<=720]/best[ext=mp4][height<=720]',
             'merge_output_format': 'mp4',
             'concurrent_fragment_downloads': 2,
             'fragment_retries': 5,
