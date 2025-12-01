@@ -4,13 +4,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 def get_env_int(key, default=None):
     """Get environment variable as integer with better error handling"""
     value = os.getenv(key)
     if value is None or value == "":
         if default is not None:
             return default
-        raise ValueError(f"Required environment variable '{key}' is not set or empty")
+        raise ValueError(
+            f"Required environment variable '{key}' is not set or empty")
     try:
         return int(value)
     except ValueError:
@@ -23,14 +25,17 @@ def get_env_str(key, default=None):
     """Get environment variable as string with better error handling"""
     value = os.getenv(key, default)
     if value is None or (value == "" and default is None):
-        raise ValueError(f"Required environment variable '{key}' is not set or empty")
+        raise ValueError(
+            f"Required environment variable '{key}' is not set or empty")
     return value
+
 
 SESSION_NAME = get_env_str('SESSION_NAME', 'Downloader')
 API_ID = get_env_int('API_ID')
 API_HASH = get_env_str('API_HASH')
 BOT_TOKEN = get_env_str('BOT_TOKEN')
-BOT_USERNAME = get_env_str('BOT_USERNAME')  # Without @, example: BaseDownloader_TelegramBot
+BOT_USERNAME = get_env_str(
+    'BOT_USERNAME')  # Without @, example: BaseDownloader_TelegramBot
 BOT_NAME = get_env_str('BOT_NAME', "Mega Downloader")
 REDIS_HOST = get_env_str('REDIS_HOST', '127.0.0.1')
 REDIS_PORT = get_env_int('REDIS_PORT', 6379)
@@ -43,7 +48,9 @@ DEFAULT_ADMINS_USER_ID = {
     if admin_id.strip()
 }
 CREATOR_USER_ID = get_env_int('CREATOR_USER_ID', 2056493966)
-SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME', "Jarrare") # without @, example Jarrae
+SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME',
+                               "Jarrare")  # without @, example Jarrae
 MEDIAS_FOLDER = r"/tmp"
 MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
-DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT', 30)  # in seconds, default 30 seconds
+DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT',
+                                      30)  # in seconds, default 30 seconds

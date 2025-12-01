@@ -203,23 +203,23 @@ class InstagramDownloaderV2(BaseDownloaders):
                                 )
                         return self.medias
 
-                    account_profile = soup.find(
-                        'img', 
-                        attrs={
-                            'alt': 'Instagram Logo', 
-                            'class': 'rounded-circle', 
-                            'style': 'width: 100px; height: 100px;',
-                        }
-                    )
+                    # account_profile = soup.find(
+                    #     'img', 
+                    #     attrs={
+                    #         'alt': 'Instagram Logo', 
+                    #         'class': 'rounded-circle', 
+                    #         'style': 'width: 100px; height: 100px;',
+                    #     }
+                    # )
                     
-                    if account_profile and account_profile.get('src', None):
-                        self.medias.STATUS = True
-                        self.medias.MEDIAS.append(
-                            Media(
-                                download_url=account_profile.get('src', None)
-                            )
-                        )
-                        return self.medias
+                    # if account_profile and account_profile.get('src', None):
+                    #     self.medias.STATUS = True
+                    #     self.medias.MEDIAS.append(
+                    #         Media(
+                    #             download_url=account_profile.get('src', None)
+                    #         )
+                    #     )
+                    #     return self.medias
                     
                     self.medias.STATUS = None
                     return self.medias
