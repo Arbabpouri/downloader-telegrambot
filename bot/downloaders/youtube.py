@@ -6,10 +6,10 @@ from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
 from settings.database import SessionLocal
 from models.youtube_cookie_model import YouTubeCookie
-                    
+
 
 class YouTubeDownloader(BaseDownloaders):
-    
+
     def __init__(self, url):
         super().__init__(url)
 
@@ -17,10 +17,10 @@ class YouTubeDownloader(BaseDownloaders):
 
         self.__ydl_opts = {
             'outtmpl': f'{MEDIAS_FOLDER}/%(id)s.%(ext)s',
-            'format': 'best[ext=mp4][height<=720]',
-
+            'format':
+            'bv*[vcodec^=avc1][height<=720]+ba[acodec^=mp4a]/b[vcodec^=avc1][height<=720]/bv*[height<=720]+ba/b[height<=720]',
+            'merge_output_format': 'mp4',
             'concurrent_fragment_downloads': 2,
-
             'fragment_retries': 5,
             'retries': 5,
             'continuedl': True,
@@ -29,26 +29,28 @@ class YouTubeDownloader(BaseDownloaders):
             'no_warnings': True,
             'ignoreerrors': True,
             'nocheckcertificate': True,
-
             'http_headers': {
-                "User-Agent": random.choice([
+                "User-Agent":
+                random.choice([
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
                     "Mozilla/5.0 (X11; Linux x86_64)",
                     "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_4)"
                 ]),
-                'Referer': 'https://www.youtube.com/',
-                'Origin': 'https://www.youtube.com',
-                'Accept-Language': 'en-US,en;q=0.9',
-                'Sec-Fetch-Mode': 'navigate',
+                'Referer':
+                'https://www.youtube.com/',
+                'Origin':
+                'https://www.youtube.com',
+                'Accept-Language':
+                'en-US,en;q=0.9',
+                'Sec-Fetch-Mode':
+                'navigate',
             },
-
             'noplaylist': True,
             'force_overwrites': True,
             'sleep_interval_requests': 0.4,
             'max_sleep_interval_requests': 1.2,
             'throttled_rate': 1024 * 1024,  # 1 MB/s
             'socket_timeout': 30,
-
             'skip_unavailable_fragments': True,
         }
 
@@ -58,16 +60,18 @@ class YouTubeDownloader(BaseDownloaders):
             os.remove(self.__tmp_cookie)
 
     def __get_cookies(self) -> str | None:
-        
+
         try:
-            
+
             with SessionLocal() as session:
 
                 cookie = session.query(YouTubeCookie).first()
                 if not cookie or not cookie.youtube_cookie:
                     return None
-                
-                with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".txt") as tmp:
+
+                with tempfile.NamedTemporaryFile(mode="w",
+                                                 delete=False,
+                                                 suffix=".txt") as tmp:
                     tmp.write(cookie.youtube_cookie)
                     self.__tmp_cookie = tmp.name
 
@@ -78,23 +82,23 @@ class YouTubeDownloader(BaseDownloaders):
             return None
 
     async def get_medias(self) -> Medias:
-        
+
         try:
-            
+
             cookie_path = self.__get_cookies()
             if not cookie_path:
                 self.medias.STATUS = None
                 return self.medias
-            
+
             self.__ydl_opts['cookiefile'] = cookie_path
-        
+
             with yt_dlp.YoutubeDL(self.__ydl_opts) as ydl:
                 info = ydl.extract_info(self.url, download=False)
 
                 if not info:
                     self.medias.STATUS = None
                     return self.medias
-                
+
                 media_url = info.get('url', None)
 
                 if not media_url:
@@ -102,15 +106,12 @@ class YouTubeDownloader(BaseDownloaders):
                     return self.medias
 
                 self.medias.MEDIAS.append(
-                    Media(
-                        download_url=media_url,
-                        media_type='mp4',
-                        duration=info.get('duration', None),
-                        width=info.get('width', None),
-                        height=info.get('height', None),
-                        info=info
-                    )
-                )
+                    Media(download_url=media_url,
+                          media_type='mp4',
+                          duration=info.get('duration', None),
+                          width=info.get('width', None),
+                          height=info.get('height', None),
+                          info=info))
                 self.medias.TITLE = info.get('title', None)
                 self.medias.DESCRIPTION = info.get('description', None)
                 self.medias.STATUS = True
@@ -122,7 +123,7 @@ class YouTubeDownloader(BaseDownloaders):
             return self.medias
 
     async def download_media(self, index: int) -> Media | None:
-        
+
         try:
 
             media = self.medias.MEDIAS[index]
@@ -131,11 +132,11 @@ class YouTubeDownloader(BaseDownloaders):
 
             if filesize and filesize > 1 * 1024 * 1024 * 1024:
                 return None
-            
+
             with yt_dlp.YoutubeDL(self.__ydl_opts) as ydl:
-            
+
                 ydl.download([self.url])
-            
+
                 name = media.info.get('id', None)
                 ext = media.info.get('ext', None)
 
@@ -147,11 +148,10 @@ class YouTubeDownloader(BaseDownloaders):
 
                 if not os.path.exists(media_path):
                     return None
-                
+
                 self.medias.MEDIAS[index].media_path = media_path
                 return self.medias.MEDIAS[index]
 
         except Exception as e:
             print(f"error in YouTubeDownloader.download_media :", e)
             return None
-        
