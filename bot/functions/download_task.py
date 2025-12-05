@@ -30,8 +30,7 @@ async def auto_upload_media(client: Bot,
 
     try:
 
-        if media_path.startswith("http://") or media_path.startswith(
-                "https://"):
+        if media_path.startswith("http://") or media_path.startswith("https://"):
             input_file = URLInputFile(media_path)
         else:
             if not os.path.exists(media_path):
@@ -80,7 +79,8 @@ async def auto_upload_media(client: Bot,
 
         return None
 
-    except:
+    except Exception as e:
+        print('error in send media auto :', e)
         return None
 
 

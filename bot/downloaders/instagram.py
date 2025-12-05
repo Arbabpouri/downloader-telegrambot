@@ -82,8 +82,6 @@ class InstagramDownloaderV2(BaseDownloaders):
                 else:
                     params = self.__GET_POST_PARAMS
                 
-                print(params)
-
                 async with session.post(url=self.__API_URL, params=params, headers=self.__HEADERS, timeout=120) as get_medias:
 
                     if get_medias.status != 200:
@@ -185,8 +183,7 @@ class InstagramDownloaderV2(BaseDownloaders):
                             media_path = temp_file.name
 
                             self.medias.MEDIAS[index].media_path = media_path
-                    
-                    self.medias.MEDIAS[index].media_path = media_path
+
                     return self.medias.MEDIAS[index]
 
         except Exception as e:
