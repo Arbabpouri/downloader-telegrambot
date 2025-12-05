@@ -109,9 +109,14 @@ async def auto_upload_media(
         return None
 
 
-async def _download_task(sender_id: int, chat_id: int, language_code: str,
-                         url: str, reply_to_message_id: int,
-                         wait_message_id: int) -> None:
+async def _download_task(
+    sender_id: int, 
+    chat_id: int, 
+    language_code: str,
+    url: str, reply_to_message_id: int,
+    wait_message_id: int
+) -> None:
+    
     client = None
     downloader = None
     is_delete = False
@@ -178,10 +183,10 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
                         uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
 
                         caption = _("MEDIA_DOWNLOADED").format(
-                            title=medias.TITLE,
-                            description=medias.DESCRIPTION,
-                            BOT_USERNAME=BOT_USERNAME,
-                            BOT_NAME=BOT_NAME
+                            title=medias.TITLE or "",
+                            description=medias.DESCRIPTION or "",
+                            BOT_USERNAME=BOT_USERNAME or "",
+                            BOT_NAME=BOT_NAME or ""
                         )
 
                         if isinstance(downloader, TwitterDownloader):
