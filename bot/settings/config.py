@@ -34,8 +34,7 @@ SESSION_NAME = get_env_str('SESSION_NAME', 'Downloader')
 API_ID = get_env_int('API_ID')
 API_HASH = get_env_str('API_HASH')
 BOT_TOKEN = get_env_str('BOT_TOKEN')
-BOT_USERNAME = get_env_str(
-    'BOT_USERNAME')  # Without @, example: BaseDownloader_TelegramBot
+BOT_USERNAME = get_env_str('BOT_USERNAME')  # Without @, example: BaseDownloader_TelegramBot
 BOT_NAME = get_env_str('BOT_NAME', "Mega Downloader")
 REDIS_HOST = get_env_str('REDIS_HOST', '127.0.0.1')
 REDIS_PORT = get_env_int('REDIS_PORT', 6379)
@@ -48,10 +47,8 @@ DEFAULT_ADMINS_USER_ID = {
     if admin_id.strip()
 }
 CREATOR_USER_ID = get_env_int('CREATOR_USER_ID', 2056493966)
-SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME',
-                               "Jarrare")  # without @, example Jarrae
+SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME', "Jarrare")  # without @, example Jarrae
 MEDIAS_FOLDER = r"/tmp"
 MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
-DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT',
-                                      30)  # in seconds, default 30 seconds
+DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT', 300)  # in seconds, default 300 seconds
 TELEGRAM_API_URL = get_env_str('TELEGRAM_API_URL', 'https://api.telegram.org')
