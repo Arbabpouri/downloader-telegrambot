@@ -20,19 +20,20 @@ from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
 from functions.translator import _, with_language
 
+# LOGGER
+from settings.logger import setup_logger
+logger = setup_logger("Downloader")
+
 
 def get_video_duration(path: str) -> float | int | None:
-    """
-    Return duration of video in seconds using ffmpeg-python
-    """
     try:
-
+        logger.debug(f"Probing video duration: {path}")
         probe = ffmpeg.probe(path)
-
         duration = float(probe['format']['duration'])
+        logger.info(f"Video duration detected: {duration}s ({path})")
         return duration
     except ffmpeg.Error as e:
-        print("FFmpeg error:", e)
+        logger.exception(f"FFmpeg error on probe: {e}")
         return None
 
 
@@ -45,26 +46,26 @@ async def auto_upload_media(
     reply_to_message_id: int,
     send_as_document: bool = False
 ):
-
     try:
+        logger.debug("Uploading media")
 
-        if media_path and media_path.startswith("http://") or media_path.startswith("https://"):
+        if media_path and (media_path.startswith("http://") or media_path.startswith("https://")):
             input_file = URLInputFile(media_path)
         
         else:
             if not os.path.exists(media_path):
                 raise FileNotFoundError(media_path)
-
             input_file = FSInputFile(media_path)
 
         ext = (media.media_type or media_path.split(".")[-1]).lower()
-        
-        if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
 
+        if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
             if not media.duration and media.media_path:
                 media.duration = get_video_duration(media.media_path)
                 if media.duration:
                     media.duration = int(media.duration)
+
+            logger.info(f"Sending video: {media_path}")
 
             return await client.send_video(
                 chat_id,
@@ -78,6 +79,7 @@ async def auto_upload_media(
                 parse_mode=ParseMode.HTML)
 
         elif ext in ['mp3', 'm4a', 'wav', 'flac', 'aac', 'ogg']:
+            logger.info(f"Sending audio: {media_path}")
             return await client.send_audio(
                 chat_id,
                 audio=input_file,
@@ -87,6 +89,7 @@ async def auto_upload_media(
                 parse_mode=ParseMode.HTML)
 
         elif ext in ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tiff']:
+            logger.info(f"Sending photo: {media_path}")
             return await client.send_photo(
                 chat_id,
                 photo=input_file,
@@ -95,6 +98,7 @@ async def auto_upload_media(
                 parse_mode=ParseMode.HTML)
 
         if send_as_document:
+            logger.info(f"Sending as document: {media_path}")
             return await client.send_document(
                 chat_id,
                 document=input_file,
@@ -105,18 +109,21 @@ async def auto_upload_media(
         return None
 
     except Exception as e:
-        print('error in send media auto :', e)
+        logger.exception(f"Error in auto_upload_media ({media_path}): {e}")
         return None
 
 
 async def _download_task(
-    sender_id: int, 
-    chat_id: int, 
+    sender_id: int,
+    chat_id: int,
     language_code: str,
-    url: str, reply_to_message_id: int,
+    url: str,
+    reply_to_message_id: int,
     wait_message_id: int
 ) -> None:
-    
+
+    logger.info(f"Starting download task | chat={chat_id} url={url}")
+
     client = None
     downloader = None
     is_delete = False
@@ -124,158 +131,153 @@ async def _download_task(
     medias = None
 
     try:
-
+        # Detect downloader
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
+            logger.debug("Instagram downloader selected")
 
         elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
             downloader = SoundCloudDownloader(url)
+            logger.debug("SoundCloud downloader selected")
 
         elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
             downloader = TikTokDownloader(url)
+            logger.debug("TikTok downloader selected")
 
         elif re.match(r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)", url):
             downloader = PinterestDownloader(url)
+            logger.debug("Pinterest downloader selected")
 
         elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
             downloader = TwitterDownloader(url)
             is_delete = True
+            logger.debug("Twitter downloader selected")
 
         elif re.match(r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))", url):
             downloader = YouTubeDownloader(url)
+            logger.debug("YouTube downloader selected")
 
         else:
+            logger.warning(f"No downloader matched URL: {url}")
             return
 
+        logger.info("Fetching medias from source...")
         medias = await downloader.get_medias()
+        logger.debug("Medias received")
+
         tg_api_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
         client = Bot(token=BOT_TOKEN, session=tg_api_session)
 
         with with_language(language_code):
             if not medias:
-                await client.send_message(
-                    chat_id,
-                    _("MEDIA_NOT_FOUND"),
-                    reply_to_message_id=reply_to_message_id)
+                logger.warning("No media found")
+                await client.send_message(chat_id, _("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
+                return
 
-            elif medias.STATUS is None:
-                await client.send_message(
-                    chat_id,
-                    _("MEDIA_NOT_FOUND"),
-                    reply_to_message_id=reply_to_message_id,
-                    parse_mode=ParseMode.HTML)
+            if medias.STATUS is None:
+                logger.warning("Downloader returned STATUS=None")
+                await client.send_message(chat_id, _("MEDIA_NOT_FOUND"),
+                                          reply_to_message_id=reply_to_message_id,
+                                          parse_mode=ParseMode.HTML)
+                return
 
-            elif medias.STATUS is False:
-                await client.send_message(
-                    chat_id,
-                    _("ERROR"),
-                    reply_to_message_id=reply_to_message_id,
-                    parse_mode=ParseMode.HTML)
+            if medias.STATUS is False:
+                logger.error("Downloader returned STATUS=False")
+                await client.send_message(chat_id, _("ERROR"),
+                                          reply_to_message_id=reply_to_message_id,
+                                          parse_mode=ParseMode.HTML)
+                return
 
-            else:
+            # Upload medias
+            for index, media in enumerate(medias.MEDIAS):
+                logger.info(f"Processing media #{index} → {media.media_path or 'media url'}")
 
-                for index, media in enumerate(medias.MEDIAS):
+                uploading_message = await client.send_message(
+                    chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML
+                )
 
-                    try:
+                try:
+                    caption = _("MEDIA_DOWNLOADED").format(
+                        title=medias.TITLE or "",
+                        description=medias.DESCRIPTION or "",
+                        BOT_USERNAME=BOT_USERNAME or "",
+                        BOT_NAME=BOT_NAME or ""
+                    )
 
-                        media_sended = None
-
-                        uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
-
-                        caption = _("MEDIA_DOWNLOADED").format(
-                            title=medias.TITLE or "",
-                            description=medias.DESCRIPTION or "",
-                            BOT_USERNAME=BOT_USERNAME or "",
-                            BOT_NAME=BOT_NAME or ""
-                        )
-
-                        if isinstance(downloader, TwitterDownloader):
-                            if not media.media_path:
-                                downloaded_media = await downloader.download_media(
-                                    index=index)
-                                if not downloaded_media or not downloaded_media.media_path:
-                                    continue
-                                media = downloaded_media
-
-                            media_sended = await auto_upload_media(
-                                client=client,
-                                chat_id=chat_id,
-                                media=media,
-                                media_path=media.media_path,
-                                caption=caption,
-                                reply_to_message_id=reply_to_message_id,
-                                send_as_document=True,
-                            )
-                            continue
-
+                    if isinstance(downloader, TwitterDownloader):
+                        if not media.media_path:
+                            media = await downloader.download_media(index=index)
                         media_sended = await auto_upload_media(
                             client=client,
                             chat_id=chat_id,
                             media=media,
-                            media_path=media.download_url,
+                            media_path=media.media_path,
                             caption=caption,
                             reply_to_message_id=reply_to_message_id,
-                            send_as_document=False)
+                            send_as_document=True
+                        )
+                        continue
 
-                        if not media_sended:
+                    # Try uploading via URL
+                    media_sended = await auto_upload_media(
+                        client=client,
+                        chat_id=chat_id,
+                        media=media,
+                        media_path=media.download_url,
+                        caption=caption,
+                        reply_to_message_id=reply_to_message_id,
+                        send_as_document=False
+                    )
 
-                            if media.media_path:
-                                media_path = media.media_path
-                            else:
-                                media_path = await downloader.download_media(
-                                    index=index)
-
-                                if media_path:
-                                    media_path = media_path.media_path
-                                else:
-                                    continue
-
+                    # Fallback: download file then upload
+                    if not media_sended:
+                        logger.debug("URL upload failed, downloading...")
+                        downloaded = await downloader.download_media(index=index)
+                        if downloaded:
                             media_sended = await auto_upload_media(
                                 client=client,
                                 chat_id=chat_id,
                                 media=media,
-                                media_path=media.media_path,
+                                media_path=downloaded.media_path,
                                 caption=caption,
                                 reply_to_message_id=reply_to_message_id,
-                                send_as_document=True)
+                                send_as_document=True
+                            )
+                finally:
+                    if uploading_message:
+                        await uploading_message.delete()
 
-                    finally:
+                # Save in media channel
+                if media_sended:
+                    try:
+                        channel_id = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith("-100") else int(f"-100{MEDIA_CHANNEL}")
 
-                        if uploading_message:
-                            await uploading_message.delete()
+                        saved_media = await client.copy_message(
+                            chat_id=channel_id,
+                            from_chat_id=chat_id,
+                            message_id=media_sended.message_id,
+                            caption=caption,
+                            parse_mode=ParseMode.HTML
+                        )
 
-                        if media_sended:
+                        if saved_media:
+                            with SessionLocal() as session:
+                                media_model = MediaModel(
+                                    url=url,
+                                    channel_id=MEDIA_CHANNEL,
+                                    post_id=saved_media.message_id
+                                )
+                                session.add(media_model)
+                                session.commit()
 
-                            try:
+                        logger.info(f"Media saved to channel: {saved_media.message_id}")
 
-                                channel_id = MEDIA_CHANNEL if str(
-                                    MEDIA_CHANNEL).startswith("-100") else int(
-                                        f"-100{MEDIA_CHANNEL}")
-                                saved_media = await client.copy_message(
-                                    chat_id=channel_id,
-                                    from_chat_id=chat_id,
-                                    message_id=media_sended.message_id,
-                                    caption=caption,
-                                    parse_mode=ParseMode.HTML)
-
-                                if saved_media:
-
-                                    with SessionLocal() as session:
-
-                                        media_model = MediaModel(
-                                            url=url,
-                                            channel_id=MEDIA_CHANNEL,
-                                            post_id=saved_media.message_id,
-                                        )
-
-                                        session.add(media_model)
-                                        session.commit()
-
-                            except Exception as e:
-                                print(e)
+                    except Exception as e:
+                        logger.exception(f"Failed saving media to channel: {e}")
 
     except Exception as e:
-        print(e)
+        logger.exception(f"Task failed: {e}")
+
         if client:
             try:
                 with with_language(language_code):
@@ -283,12 +285,12 @@ async def _download_task(
                         chat_id,
                         _("ERROR"),
                         reply_to_message_id=reply_to_message_id,
-                        parse_mode=ParseMode.HTML)
+                        parse_mode=ParseMode.HTML
+                    )
             except:
                 pass
 
     finally:
-
         delete_step(sender_id)
 
         if client and wait_message_id:
@@ -298,15 +300,14 @@ async def _download_task(
                 pass
 
         if client and is_delete and media_sended:
-
             try:
                 with with_language(language_code):
                     await client.send_message(
                         chat_id,
-                        _("DELETE_MEDIA_WARN").format(
-                            DELETE_MEDIA_TIME_LIMIT=DELETE_MEDIA_TIME_LIMIT),
+                        _("DELETE_MEDIA_WARN").format(DELETE_MEDIA_TIME_LIMIT=DELETE_MEDIA_TIME_LIMIT),
                         reply_to_message_id=media_sended.message_id,
-                        parse_mode=ParseMode.HTML)
+                        parse_mode=ParseMode.HTML
+                    )
                 await asyncio.sleep(DELETE_MEDIA_TIME_LIMIT)
                 await media_sended.delete()
             except:
@@ -318,15 +319,11 @@ async def _download_task(
             except:
                 pass
 
-        if downloader and medias and medias.STATUS is True:
-
+        if downloader and medias and medias.STATUS:
             for media in downloader.medias.MEDIAS:
-
                 try:
-
                     if media.media_path and os.path.exists(media.media_path):
                         os.remove(media.media_path)
-
                 except:
                     pass
 
@@ -339,11 +336,17 @@ async def _download_task(
 
 def download_task(sender_id: int, chat_id: int, language_code: str, url: str,
                   reply_to_message_id: int, wait_message_id: int) -> None:
+
+    logger.info(f"RQ Worker: Running task on URL: {url}")
+
     loop = asyncio.get_event_loop()
     loop.run_until_complete(
-        _download_task(sender_id=sender_id,
-                       chat_id=chat_id,
-                       language_code=language_code,
-                       url=url,
-                       reply_to_message_id=reply_to_message_id,
-                       wait_message_id=wait_message_id))
+        _download_task(
+            sender_id=sender_id,
+            chat_id=chat_id,
+            language_code=language_code,
+            url=url,
+            reply_to_message_id=reply_to_message_id,
+            wait_message_id=wait_message_id
+        )
+    )
