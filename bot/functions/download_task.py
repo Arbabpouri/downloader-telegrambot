@@ -98,30 +98,20 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
 
-        elif re.match(
-                r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+",
-                url):
+        elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
             downloader = SoundCloudDownloader(url)
 
-        elif re.match(
-                r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)",
-                url):
+        elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
             downloader = TikTokDownloader(url)
 
-        elif re.match(
-                r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)",
-                url):
+        elif re.match(r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)", url):
             downloader = PinterestDownloader(url)
 
-        elif re.match(
-                r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+",
-                url):
+        elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
             downloader = TwitterDownloader(url)
             is_delete = True
 
-        elif re.match(
-                r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))",
-                url):
+        elif re.match(r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))", url):
             downloader = YouTubeDownloader(url)
 
         else:
@@ -160,14 +150,14 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
 
                         media_sended = None
 
-                        uploading_message = await client.send_message(
-                            chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
+                        uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
 
                         caption = _("MEDIA_DOWNLOADED").format(
                             title=medias.TITLE,
                             description=medias.DESCRIPTION,
                             BOT_USERNAME=BOT_USERNAME,
-                            BOT_NAME=BOT_NAME)
+                            BOT_NAME=BOT_NAME
+                        )
 
                         if isinstance(downloader, TwitterDownloader):
                             if not media.media_path:
