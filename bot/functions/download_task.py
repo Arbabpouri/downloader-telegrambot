@@ -1,3 +1,4 @@
+import ffmpeg
 import re
 import os
 import asyncio
@@ -20,18 +21,36 @@ from downloaders.base import Media
 from functions.translator import _, with_language
 
 
-async def auto_upload_media(client: Bot,
-                            chat_id: int,
-                            media: Media,
-                            media_path: str,
-                            caption: str,
-                            reply_to_message_id: int,
-                            send_as_document: bool = False):
+def get_video_duration(path: str) -> float | int | None:
+    """
+    Return duration of video in seconds using ffmpeg-python
+    """
+    try:
+
+        probe = ffmpeg.probe(path)
+
+        duration = float(probe['format']['duration'])
+        return duration
+    except ffmpeg.Error as e:
+        print("FFmpeg error:", e)
+        return None
+
+
+async def auto_upload_media(
+    client: Bot,
+    chat_id: int,
+    media: Media,
+    media_path: str,
+    caption: str,
+    reply_to_message_id: int,
+    send_as_document: bool = False
+):
 
     try:
 
         if media_path.startswith("http://") or media_path.startswith("https://"):
             input_file = URLInputFile(media_path)
+        
         else:
             if not os.path.exists(media_path):
                 raise FileNotFoundError(media_path)
@@ -39,8 +58,14 @@ async def auto_upload_media(client: Bot,
             input_file = FSInputFile(media_path)
 
         ext = (media.media_type or media_path.split(".")[-1]).lower()
-
+        
         if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
+
+            if not media.duration and media.media_path:
+                media.duration = get_video_duration(media.media_path)
+                if media.duration:
+                    media.duration = int(media.duration)
+
             return await client.send_video(
                 chat_id,
                 video=input_file,

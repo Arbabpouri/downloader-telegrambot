@@ -16,19 +16,20 @@ ENV API_HASH=${API_HASH}
 # Set the working directory in the container
 WORKDIR /app
 
+# Install system dependencies including ffmpeg
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
 # Copy the requirements file into the container at /app
 COPY requirements.txt /app/
 
-# Install any needed packages specified in requirements.txt
+# Install Python packages
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the rest of the application's code into the container at /app
 COPY . /app/
-
-# Install system dependencies for potential native packages
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
 
 # Compile Babel translations at build time
 RUN cd /app/bot && pybabel compile -d locales -D messages && \
