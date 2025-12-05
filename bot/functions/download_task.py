@@ -128,8 +128,7 @@ async def _download_task(sender_id: int, chat_id: int, language_code: str,
             return
 
         medias = await downloader.get_medias()
-        tg_api_session = AiohttpSession(
-            api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
+        tg_api_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
         client = Bot(token=BOT_TOKEN, session=tg_api_session)
 
         with with_language(language_code):
