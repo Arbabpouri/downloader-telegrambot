@@ -53,7 +53,6 @@ class SoundCloudDownloader(BaseDownloaders):
                 Media(
                     download_url=media.download_url,
                     media_type='mp3',
-                    media_obj=media
                 )
             )
 
@@ -73,17 +72,18 @@ class SoundCloudDownloader(BaseDownloaders):
         
         try:
 
+            media = self.__soundcloud_client.resolve(self.url)
             music = self.medias.MEDIAS[index]
             
             with tempfile.NamedTemporaryFile(
                         mode='wb+',
                         dir=MEDIAS_FOLDER,
-                        prefix=music.media_obj.title,
+                        prefix=media.title,
                         suffix=f'.mp3',
                         delete=False
                     ) as temp_file:
                         
-                        music.media_obj.write_mp3_to(temp_file)
+                        media.write_mp3_to(temp_file)
                         temp_file.seek(0)
                         media_path = temp_file.name
             

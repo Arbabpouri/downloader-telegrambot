@@ -48,7 +48,7 @@ async def auto_upload_media(
 
     try:
 
-        if media_path.startswith("http://") or media_path.startswith("https://"):
+        if media_path and media_path.startswith("http://") or media_path.startswith("https://"):
             input_file = URLInputFile(media_path)
         
         else:
