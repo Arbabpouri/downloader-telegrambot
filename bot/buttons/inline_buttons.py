@@ -200,19 +200,6 @@ class InlineButtons:
             Button.inline(text=_("I_UNDERSTAND_BUTTON"), data=InlineButtonsData.MESSAGE_TO_SUPPORT_CONFIRM_RULES),
         )
 
-    @staticmethod
-    def configs_panel():
-        return (
-            (
-                Button.inline(text=_("CHANGE_BOT_INFO_SETTINGS_BUTTON"), data=InlineButtonsData.CHANGE_BOT_INFO_SETTINGS),
-            ),
-            (
-                Button.inline(text=_("CHANGE_TEXTS_SETTINGS_BUTTON"), data=InlineButtonsData.CHANGE_TEXTS_SETTINGS),
-            ),
-            (
-                InlineButtons.back_to(back_to=BackToEnum.ADMIN_PANEL),
-            )
-        )
 
     @staticmethod
     def select_county(data_func = InlineButtonsData.select_language):
