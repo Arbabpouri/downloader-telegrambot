@@ -68,7 +68,7 @@ async def check_user_text(event: Message) -> None:
                     event.chat_id,
                     _("SETTINGS"),
                     buttons=InlineButtons.select_county())
-                return
+                raise StopPropagation
 
         if not await check_join(event.sender_id, send_message=True):
             raise StopPropagation
