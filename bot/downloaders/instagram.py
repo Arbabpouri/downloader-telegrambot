@@ -1,116 +1,27 @@
 import tempfile
 import aiohttp
 import re
-import shortuuid
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse, unquote
 from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
 
 
-class InstagramDownloader(BaseDownloaders):
+def extract_story_username(url: str):
 
-    def __init__(self, url):
+    patterns = [
+        r"instagram\.com/stories/([^/]+)/",
+        r"instagram\.com/s/([^/?]+)",
+        # r"instagram\.com/reel/([^/?]+)",
+        r"instagram\.com/([^/?]+)/story",
+    ]
 
-        super().__init__(url)
+    for pattern in patterns:
+        match = re.search(pattern, url)
+        if match:
+            return match.group(1)
 
-        self.__API_URL = f"https://vdser.vercel.app/api/insta?link={self.url}"
-        self.__HEADERS = {
-            "Host": "vdser.vercel.app",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Accept-Encoding": "gzip, deflate, br",
-            "Connection": "keep-alive",
-            "Content-Type": "application/x-www-form-urlencoded",
-            "Origin": 'https://socialdownload.vercel.app',
-            "Refer": "https://socialdownload.vercel.app/"
-        }
-        
-        self.__DOWNLOAD_HEADERS = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Accept-Encoding": "gzip, deflate, br",
-            "Connection": "keep-alive",
-        }
-
-
-    async def get_medias(self) -> Medias:
-        
-        try:
-
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(20)) as session:
-                
-                async with session.get(url=self.__API_URL, headers=self.__HEADERS) as get_medias:
-                    
-                    if get_medias.status != 200:
-                        self.medias.STATUS = None
-                        return self.medias
-                    
-                    results = await get_medias.json()
-                                        
-                    medias = results.get('data', None)
-                    
-                    if not medias:
-                        self.medias.STATUS = None
-                        return self.medias
-                            
-                for media in medias:
-                    
-                    media_url = media.get('url', None)
-                    media_type = media.get("type", None)
-                       
-                    self.medias.MEDIAS.append(
-                        Media(
-                            download_url=media_url,
-                            media_type=media_type
-                        )
-                    )
-                
-                self.medias.STATUS = True
-                    
-                return self.medias
-
-        except Exception as e:
-            print('error in InstagramDownloader.get_medias :', e.__repr__())
-            self.medias.STATUS = False
-            return self.medias
-
-    
-    async def download_media(self, index: int) -> Media | None:
-        try:
-
-            media = self.medias.MEDIAS[index]
-
-            if not media.download_url:
-                return None
-
-            parsed = urlparse(media.download_url)
-
-            if not parsed.netloc:
-                return None
-            
-            host = parsed.netloc
-            self.__DOWNLOAD_HEADERS["Host"] = host
-
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(30)) as session:
-                async with session.get(url=media.download_url, headers=self.__DOWNLOAD_HEADERS) as download_media:
-
-                    if download_media.status != 200:
-                        return None
-                    
-                    filename = download_media.headers.get("Content-Disposition", "").lower()
-                    mime_type = filename.split('.')[-1]
-                    
-                    media_path = f"{MEDIAS_FOLDER}/{shortuuid.uuid()}.{mime_type}"
-                    with open(media_path, "wb") as file:
-                        file.write(await download_media.read())
-                    
-                    self.medias.MEDIAS[index].media_path = media_path
-                    return self.medias.MEDIAS[index]
-
-        except Exception as e:
-            print('error in InstagramDownloader.download_media :', e)
-            return None
+    return None
 
 
 class InstagramDownloaderV2(BaseDownloaders):
@@ -119,7 +30,14 @@ class InstagramDownloaderV2(BaseDownloaders):
 
         super().__init__(url)
 
-        self.__API_URL = f"https://insta-save.net/content.php?url={self.url}"
+        self.__API_URL = f"https://insta-save.net/content.php"
+        self.__GET_POST_PARAMS = {
+            'url': self.url
+        }
+        self.__GET_STORIES_PARAMS = {
+            'method': 'allstories',
+            'url': None  # Page Username
+        }
         self.__HEADERS = {
             "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
             "accept-language": "en-US,en;q=0.9",
@@ -149,15 +67,24 @@ class InstagramDownloaderV2(BaseDownloaders):
             "Accept-Encoding": "gzip, deflate, br",
             "Connection": "keep-alive",
         }
-
-
+        
     async def get_medias(self) -> Medias:
         
         try:
 
             async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
+
+                username_for_story = extract_story_username(self.url)
                 
-                async with session.post(url=self.__API_URL, headers=self.__HEADERS, timeout=120) as get_medias:
+                if username_for_story:
+                    params = self.__GET_STORIES_PARAMS
+                    params['url'] = username_for_story
+                else:
+                    params = self.__GET_POST_PARAMS
+                
+                print(params)
+
+                async with session.post(url=self.__API_URL, params=params, headers=self.__HEADERS, timeout=120) as get_medias:
 
                     if get_medias.status != 200:
                         self.medias.STATUS = None
@@ -174,11 +101,20 @@ class InstagramDownloaderV2(BaseDownloaders):
                     if not html_content:
                         self.medias.STATUS = None
                         return self.medias
-                    
-                    pattern = r'<a[^>]+href="([^"]*media\.php\?media[^"]+)"[^>]*>(?:.|\n)*?(?:Download|Download HD)(?:.|\n)*?<\/a>'
-
-                    links = re.findall(pattern, html_content, flags=re.IGNORECASE)
+                                        
                     soup = BeautifulSoup(html_content, 'html.parser')
+
+                    links_find = soup.find_all(
+                        'a',
+                        class_=['btn', 'bg-gradient-success', 'mb-0'],
+                        title='Download'
+                    )
+
+                    links = []
+                    for link in links_find:
+                        url = link.get('href', None)
+                        if url:
+                            links.append(url)
 
                     if links:
                         links = list(set(links))
@@ -202,34 +138,15 @@ class InstagramDownloaderV2(BaseDownloaders):
                                     )
                                 )
                         return self.medias
-
-                    # account_profile = soup.find(
-                    #     'img', 
-                    #     attrs={
-                    #         'alt': 'Instagram Logo', 
-                    #         'class': 'rounded-circle', 
-                    #         'style': 'width: 100px; height: 100px;',
-                    #     }
-                    # )
-                    
-                    # if account_profile and account_profile.get('src', None):
-                    #     self.medias.STATUS = True
-                    #     self.medias.MEDIAS.append(
-                    #         Media(
-                    #             download_url=account_profile.get('src', None)
-                    #         )
-                    #     )
-                    #     return self.medias
                     
                     self.medias.STATUS = None
                     return self.medias
                     
 
         except Exception as e:
-            print('error in InstagramDownloader.get_medias :', e.__repr__())
+            print('error in InstagramDownloaderV2.get_medias :', e.__repr__())
             self.medias.STATUS = False
             return self.medias
-
     
     async def download_media(self, index: int) -> Media | None:
         try:
