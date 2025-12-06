@@ -25,13 +25,24 @@ from settings.logger import setup_logger
 logger = setup_logger("Downloader")
 
 
-def get_video_duration(path: str) -> float | int | None:
+def get_video_info(path: str) -> dict | None:
+    """
+        Return a dict with keys : [duration, width, height]
+    """
     try:
         logger.debug(f"Probing video duration: {path}")
         probe = ffmpeg.probe(path)
         duration = float(probe['format']['duration'])
-        logger.info(f"Video duration detected: {duration}s ({path})")
-        return duration
+        info = next(s for s in probe["streams"] if s["codec_type"] == "video")
+        width = info.get('width', 320)
+        height = info.get('height', 320)
+
+        logger.info(f"Video duration/width/height detected: {duration}s/{width}/{height} ({path})")
+        return {
+            'duration': duration,
+            'width': width,
+            'height': height, 
+        }
     except ffmpeg.Error as e:
         logger.exception(f"FFmpeg error on probe: {e}")
         return None
@@ -61,9 +72,11 @@ async def auto_upload_media(
 
         if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
             if not media.duration and media.media_path:
-                media.duration = get_video_duration(media.media_path)
-                if media.duration:
-                    media.duration = int(media.duration)
+                media_info = get_video_info(media.media_path)
+                if media_info:
+                    media.duration = int(media_info.get('duration'))
+                    media.width = media_info.get('width', None)
+                    media.height = media_info.get('height', None)
 
             logger.info(f"Sending video: {media_path}")
 
@@ -73,10 +86,11 @@ async def auto_upload_media(
                 width=media.width,
                 height=media.height,
                 duration=media.duration,
-                supports_streaming=True,
+                supports_streaming=True,                
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML)
+                parse_mode=ParseMode.HTML
+            )
 
         elif ext in ['mp3', 'm4a', 'wav', 'flac', 'aac', 'ogg']:
             logger.info(f"Sending audio: {media_path}")
