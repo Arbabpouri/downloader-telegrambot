@@ -213,7 +213,7 @@ async def _download_task(
                 try:
                     caption = _("MEDIA_DOWNLOADED").format(
                         title=medias.TITLE or "",
-                        description=medias.DESCRIPTION or "",
+                        description=(medias.DESCRIPTION or "")[:500],
                         BOT_USERNAME=BOT_USERNAME or "",
                         BOT_NAME=BOT_NAME or ""
                     )
