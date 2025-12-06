@@ -25,9 +25,11 @@ extract() {
     pybabel extract \
         -F babel.cfg \
         -k _ \
+        -k gettext \
+        -k ngettext \
+        -k lazy_gettext \
         -o locales/messages.pot \
         .
-    
     if [ $? -eq 0 ]; then
         echo "✓ Successfully extracted strings to $POT_FILE"
     else
