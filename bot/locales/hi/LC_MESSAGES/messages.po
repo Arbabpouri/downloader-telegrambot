@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 00:01+0330\n"
+"POT-Creation-Date: 2025-12-06 17:06+0330\n"
 "PO-Revision-Date: 2025-11-29 12:29+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -112,17 +112,15 @@ msgstr "⁉ मैं समझ गया"
 
 #: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
 msgid "ADD_BOT_TO_GROUP"
-msgstr ""
+msgstr "➕ बॉट को समूह में जोड़ें"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
-#, fuzzy
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ सेटिंग्स"
+msgstr "⚙️ देश सेटिंग बदलें"
 
 #: buttons/url_buttons.py:36
-#, fuzzy
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
-msgstr "⏩ उपयोगकर्ता को अग्रेषित करें"
+msgstr "➕ समूह में जोड़ें"
 
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
@@ -140,27 +138,27 @@ msgstr ""
 "⚠ <b>बॉट का उपयोग करने के लिए, आपको निम्नलिखित चैनलों में शामिल होना "
 "होगा:</b>"
 
-#: functions/download_task.py:174 functions/download_task.py:179
+#: functions/download_task.py:188 functions/download_task.py:193
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>डाउनलोड के लिए मीडिया नहीं मिला</b> 👀"
 
-#: functions/download_task.py:186 functions/download_task.py:286
+#: functions/download_task.py:200 functions/download_task.py:300
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:84 handlers/channels_settings.py:128
 msgid "ERROR"
 msgstr "📍 <b>एक त्रुटि हुई, कृपया बाद में पुनः प्रयास करें</b>"
 
-#: functions/download_task.py:196
+#: functions/download_task.py:210
 msgid "UPLOADING"
 msgstr "📤 <b>अपलोड हो रहा है...</b>"
 
-#: functions/download_task.py:200
+#: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}{description}🚀 <i>द्वारा डाउनलोड किया गया</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:307
+#: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>अनुचित मीडिया की उपस्थिति के कारण, भेजे गए मीडिया "
@@ -210,18 +208,15 @@ msgstr "❌ <b>सफलतापूर्वक हटा दिया गय�
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr ""
+msgstr "📍 <b>कोई फ़ाइल संलग्न नहीं है या अमान्य है</b>"
 
 #: handlers/admin_settings_handlers.py:152
-#, fuzzy
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr ""
-"{title}{description}🚀 <i>द्वारा डाउनलोड किया गया</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+msgstr "📍 <b>फ़ाइल डाउनलोड करने में विफल</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr ""
+msgstr "📍 <b>अमान्य फ़ाइल प्रकार</b>"
 
 #: handlers/back_handlers.py:20 handlers/back_handlers.py:33
 #: handlers/back_handlers.py:46
@@ -245,11 +240,8 @@ msgid "CANCELED"
 msgstr "❤️ <b>ऑपरेशन सफलतापूर्वक रद्द कर दिया गया</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
-#, fuzzy
 msgid "SHOW_REGION"
-msgstr ""
-"👥 <b>बॉट प्रशासकों की सूची:</b>\n"
-"\n"
+msgstr "⭕️ <b>अपना क्षेत्र चुनें:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127
@@ -267,22 +259,12 @@ msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠ <b>यह चैनल पहले से ही पंजीकृत है</b>"
 
 #: handlers/channels_settings.py:158
-#, fuzzy
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr ""
-"⚠ <b>बॉट का उपयोग करने के लिए, आपको निम्नलिखित चैनलों में शामिल होना "
-"होगा:</b>"
+msgstr "⚠ <b>आप चैनल छोड़ गए: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:36
-#, fuzzy
 msgid "LANGUAGE_SELECTED"
-msgstr ""
-"🗑 <b>निम्नलिखित चैनल को सिस्टम से हटा दिया गया क्योंकि बॉट को प्रशासकों "
-"से हटा दिया गया था:</b>\n"
-"\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
-"📛 <b>शीर्षक:</b> <code>{channel_name}</code>\n"
-"🔗 <b>लिंक:</b> <a href='{channel_url}'>चैनल में प्रवेश करें</a>\n"
+msgstr "✅ भाषा चुनी गई"
 
 #: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
 #: handlers/check_user_handler.py:80
@@ -300,14 +282,21 @@ msgstr ""
 "▶️ YouTube"
 
 #: handlers/check_user_handler.py:69
-#, fuzzy
 msgid "SETTINGS"
-msgstr "📌 <b>भेजा जा रहा है...</b>"
+msgstr "⚙️ <b>सेटिंग्स</b>"
 
 #: handlers/download_media_handlers.py:47
-#, fuzzy
 msgid "SEND_PLATFORM_URL"
-msgstr "🔢 <b>कृपया संख्यात्मक ID भेजें:</b>"
+msgstr ""
+"🔗 <b>कृपया प्लेटफ़ॉर्म URL भेजें</b>\n"
+"\n"
+"<b>समर्थित प्लेटफ़ॉर्म:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:58
 #: handlers/download_media_handlers.py:100
@@ -320,7 +309,7 @@ msgstr "⏳ <b>कृपया प्रतीक्षा करें...</b>"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr ""
+msgstr "📌 <b>बॉट को समूह में जोड़ने के लिए, नीचे दिए गए बटन पर क्लिक करें:</b>"
 
 #: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
 msgid "ENTER_MESSAGE"

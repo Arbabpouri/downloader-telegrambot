@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 00:01+0330\n"
+"POT-Creation-Date: 2025-12-06 17:06+0330\n"
 "PO-Revision-Date: 2025-11-29 12:29+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -113,17 +113,15 @@ msgstr "⁉ Понятно"
 
 #: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
 msgid "ADD_BOT_TO_GROUP"
-msgstr ""
+msgstr "➕ Добавить бота в группу"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
-#, fuzzy
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Настройки"
+msgstr "⚙️ Изменить настройки страны"
 
 #: buttons/url_buttons.py:36
-#, fuzzy
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
-msgstr "⏩ Переслать пользователю"
+msgstr "➕ Добавить в группу"
 
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
@@ -141,27 +139,27 @@ msgstr ""
 "⚠ <b>Для использования бота вы должны присоединиться к следующим "
 "каналам:</b>"
 
-#: functions/download_task.py:174 functions/download_task.py:179
+#: functions/download_task.py:188 functions/download_task.py:193
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>Медиа для загрузки не найдено</b> 👀"
 
-#: functions/download_task.py:186 functions/download_task.py:286
+#: functions/download_task.py:200 functions/download_task.py:300
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:84 handlers/channels_settings.py:128
 msgid "ERROR"
 msgstr "📍 <b>Произошла ошибка, пожалуйста, попробуйте позже</b>"
 
-#: functions/download_task.py:196
+#: functions/download_task.py:210
 msgid "UPLOADING"
 msgstr "📤 <b>Загрузка...</b>"
 
-#: functions/download_task.py:200
+#: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}{description}🚀 <i>Загружено через</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:307
+#: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>Из-за наличия неприемлемого контента отправленные медиа будут "
@@ -211,18 +209,15 @@ msgstr "❌ <b>Успешно удалено</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr ""
+msgstr "📍 <b>Файл не прикреплен или недействителен</b>"
 
 #: handlers/admin_settings_handlers.py:152
-#, fuzzy
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr ""
-"{title}{description}🚀 <i>Загружено через</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+msgstr "📍 <b>Не удалось загрузить файл</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr ""
+msgstr "📍 <b>Недействительный тип файла</b>"
 
 #: handlers/back_handlers.py:20 handlers/back_handlers.py:33
 #: handlers/back_handlers.py:46
@@ -246,11 +241,8 @@ msgid "CANCELED"
 msgstr "❤️ <b>Операция успешно отменена</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
-#, fuzzy
 msgid "SHOW_REGION"
-msgstr ""
-"👥 <b>Список администраторов бота:</b>\n"
-"\n"
+msgstr "⭕️ <b>Выберите ваш регион:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127
@@ -268,22 +260,12 @@ msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠ <b>Этот канал уже зарегистрирован</b>"
 
 #: handlers/channels_settings.py:158
-#, fuzzy
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr ""
-"⚠ <b>Для использования бота вы должны присоединиться к следующим "
-"каналам:</b>"
+msgstr "⚠ <b>Вы покинули канал: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:36
-#, fuzzy
 msgid "LANGUAGE_SELECTED"
-msgstr ""
-"🗑 <b>Следующий канал был удален из системы, так как бот был удален из "
-"администраторов:</b>\n"
-"\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
-"📛 <b>Название:</b> <code>{channel_name}</code>\n"
-"🔗 <b>Ссылка:</b> <a href='{channel_url}'>Войти в канал</a>\n"
+msgstr "✅ Язык выбран"
 
 #: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
 #: handlers/check_user_handler.py:80
@@ -301,14 +283,21 @@ msgstr ""
 "▶️ YouTube"
 
 #: handlers/check_user_handler.py:69
-#, fuzzy
 msgid "SETTINGS"
-msgstr "📌 <b>Отправка...</b>"
+msgstr "⚙️ <b>Настройки</b>"
 
 #: handlers/download_media_handlers.py:47
-#, fuzzy
 msgid "SEND_PLATFORM_URL"
-msgstr "🔢 <b>Пожалуйста, отправьте числовой ID:</b>"
+msgstr ""
+"🔗 <b>Пожалуйста, отправьте URL платформы</b>\n"
+"\n"
+"<b>Поддерживаемые платформы:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:58
 #: handlers/download_media_handlers.py:100
@@ -321,7 +310,7 @@ msgstr "⏳ <b>Пожалуйста, подождите...</b>"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr ""
+msgstr "📌 <b>Чтобы добавить бота в группу, нажмите кнопку ниже:</b>"
 
 #: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
 msgid "ENTER_MESSAGE"

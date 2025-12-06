@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 00:01+0330\n"
+"POT-Creation-Date: 2025-12-06 17:06+0330\n"
 "PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -112,17 +112,15 @@ msgstr "⁉ I Understand"
 
 #: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
 msgid "ADD_BOT_TO_GROUP"
-msgstr ""
+msgstr "➕ Add Bot to Group"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
-#, fuzzy
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Settings"
+msgstr "⚙️ Change Country Settings"
 
 #: buttons/url_buttons.py:36
-#, fuzzy
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
-msgstr "⏩ Forward to User"
+msgstr "➕ Add to Group"
 
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
@@ -138,27 +136,27 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠ <b>To use the bot, you must join the following channels:</b>"
 
-#: functions/download_task.py:174 functions/download_task.py:179
+#: functions/download_task.py:188 functions/download_task.py:193
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>No media found for download</b> 👀"
 
-#: functions/download_task.py:186 functions/download_task.py:286
+#: functions/download_task.py:200 functions/download_task.py:300
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:84 handlers/channels_settings.py:128
 msgid "ERROR"
 msgstr "📍 <b>An error occurred, please try again later</b>"
 
-#: functions/download_task.py:196
+#: functions/download_task.py:210
 msgid "UPLOADING"
 msgstr "📤 <b>Uploading...</b>"
 
-#: functions/download_task.py:200
+#: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}{description}🚀 <i>Downloaded By</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:307
+#: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>Due to the presence of inappropriate media, the sent media will be "
@@ -208,18 +206,15 @@ msgstr "❌ <b>Successfully deleted</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr ""
+msgstr "📍 <b>No file attached or invalid</b>"
 
 #: handlers/admin_settings_handlers.py:152
-#, fuzzy
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr ""
-"{title}{description}🚀 <i>Downloaded By</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+msgstr "📍 <b>Failed to download file</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr ""
+msgstr "📍 <b>Invalid file type</b>"
 
 #: handlers/back_handlers.py:20 handlers/back_handlers.py:33
 #: handlers/back_handlers.py:46
@@ -243,11 +238,8 @@ msgid "CANCELED"
 msgstr "❤️ <b>Operation cancelled successfully</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
-#, fuzzy
 msgid "SHOW_REGION"
-msgstr ""
-"👥 <b>Bot Administrators List:</b>\n"
-"\n"
+msgstr "⭕️ <b>Select your region:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127
@@ -265,20 +257,12 @@ msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠ <b>This channel is already registered</b>"
 
 #: handlers/channels_settings.py:158
-#, fuzzy
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr "⚠ <b>To use the bot, you must join the following channels:</b>"
+msgstr "⚠ <b>You left from channel: {channel_name}</b>"
 
 #: handlers/check_user_handler.py:36
-#, fuzzy
 msgid "LANGUAGE_SELECTED"
-msgstr ""
-"🗑 <b>The following channel was removed from the system because the bot "
-"was removed from administrators:</b>\n"
-"\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
-"📛 <b>Title:</b> <code>{channel_name}</code>\n"
-"🔗 <b>Link:</b> <a href='{channel_url}'>Enter Channel</a>\n"
+msgstr "✅ Language selected"
 
 #: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
 #: handlers/check_user_handler.py:80
@@ -296,14 +280,21 @@ msgstr ""
 "▶️ YouTube"
 
 #: handlers/check_user_handler.py:69
-#, fuzzy
 msgid "SETTINGS"
-msgstr "📌 <b>Sending...</b>"
+msgstr "⚙️ <b>Settings</b>"
 
 #: handlers/download_media_handlers.py:47
-#, fuzzy
 msgid "SEND_PLATFORM_URL"
-msgstr "🔢 <b>Please send the numeric ID:</b>"
+msgstr ""
+"🔗 <b>Please send the platform URL</b>\n"
+"\n"
+"<b>Supported platforms:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
 
 #: handlers/download_media_handlers.py:58
 #: handlers/download_media_handlers.py:100
@@ -316,7 +307,7 @@ msgstr "⏳ <b>Please wait...</b>"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr ""
+msgstr "📌 <b>To add bot to group, click the button below:</b>"
 
 #: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
 msgid "ENTER_MESSAGE"
@@ -349,124 +340,4 @@ msgstr ""
 "🆔 <b>Numeric ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Balance:</b> <code>{balance:,} Toman</code>\n"
 "⛓ <b>Number of Referrals:</b> <code>{referrals_count}</code>\n"
-
-#~ msgid "CHANGE_RULES_TEXT_BUTTON"
-#~ msgstr "📌 Text Settings"
-
-#~ msgid "CHANGE_HELP_TEXT_BUTTON"
-#~ msgstr "📌 Text Settings"
-
-#~ msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-#~ msgstr "➕ Add Channel"
-
-#~ msgid "CHANGE_START_MENU_TEXT_BUTTON"
-#~ msgstr "📌 Bot Information Settings"
-
-#~ msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-#~ msgstr ""
-
-#~ msgid "ACC_BUTTON"
-#~ msgstr "📍 Back"
-
-#~ msgid "REJECT_BUTTON"
-#~ msgstr "📍 Back"
-
-#~ msgid "SUPPORT_CHANNEL_URL_BUTTON"
-#~ msgstr "🔐 Channel Management"
-
-#~ msgid "CONTACT_US"
-#~ msgstr ""
-
-#~ msgid "NEW_UPDATE"
-#~ msgstr "💥 <b>Update completed</b>"
-
-#~ msgid "NO_YOU"
-#~ msgstr ""
-
-#~ msgid "IS_CREATOR"
-#~ msgstr ""
-
-#~ msgid "USER_EXIST"
-#~ msgstr "👤 <b>This person does not exist in the list, please check</b>"
-
-#~ msgid "ENTER_TEXT"
-#~ msgstr "🔢 <b>Please send the numeric ID:</b>"
-
-#~ msgid "ENTER_VALUE"
-#~ msgstr "🔢 <b>Please send the numeric ID:</b>"
-
-#~ msgid "ENTER_URL"
-#~ msgstr "🔑 <b>Please send the link:</b>"
-
-#~ msgid "ENTER_NUMBER"
-#~ msgstr "🔢 <b>Please send the numeric ID:</b>"
-
-#~ msgid "TEXT_IS_LONG"
-#~ msgstr ""
-
-#~ msgid "SEND_AMOUNT"
-#~ msgstr ""
-
-#~ msgid "SENDED"
-#~ msgstr "📌 <b>Sending...</b>"
-
-#~ msgid "RULES"
-#~ msgstr ""
-
-#~ msgid "HELP"
-#~ msgstr ""
-
-#~ msgid "MESSAGE_TO_SUPPORT_TEXT"
-#~ msgstr ""
-
-#~ msgid "ADD_BOT_TO_GROUP"
-#~ msgstr "➕ Add Bot to Group"
-
-#~ msgid "CHANGE_COUNTRY_SETTING"
-#~ msgstr "⚙️ Change Country Setting"
-
-#~ msgid "ADD_TO_GROUP_BUTTON_TEXT"
-#~ msgstr "➕ Add to Group"
-
-#~ msgid "NO_FILE_ATTACHED_OR_INVALID"
-#~ msgstr "📍 <b>No file attached or invalid</b>"
-
-#~ msgid "FAILED_TO_DOWNLOAD_FILE"
-#~ msgstr "📍 <b>Failed to download file</b>"
-
-#~ msgid "INVALID_FILE_TYPE"
-#~ msgstr "📍 <b>Invalid file type</b>"
-
-#~ msgid "SHOW_REGION"
-#~ msgstr "⭕️ <b>Select your region:</b> 👇"
-
-#~ msgid "YOU_LEFT_FROM_CHANNEL"
-#~ msgstr "⚠ <b>You left from channel: {channel_name}</b>"
-
-#~ msgid "LANGUAGE_SELECTED"
-#~ msgstr "✅ Language selected"
-
-#~ msgid "SETTINGS"
-#~ msgstr "⚙️ <b>Settings</b>"
-
-#~ msgid "SEND_PLATFORM_URL"
-#~ msgstr ""
-#~ "🔗 <b>Please send the platform URL</b>\n"
-#~ "\n"
-#~ "<b>Supported platforms:</b>\n"
-#~ "📷 Instagram\n"
-#~ "🎵 SoundCloud\n"
-#~ "🎬 TikTok\n"
-#~ "📌 Pinterest\n"
-#~ "🐦 Twitter/X\n"
-#~ "▶️ YouTube"
-
-#~ msgid "ADD_TO_GROUP_HELP"
-#~ msgstr "📌 <b>To add the bot to a group, click the button below:</b>"
-
-#~ msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-#~ msgstr "📌 Bot Information Settings"
-
-#~ msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-#~ msgstr "📌 Text Settings"
 

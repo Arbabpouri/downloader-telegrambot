@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 00:01+0330\n"
+"POT-Creation-Date: 2025-12-06 17:06+0330\n"
 "PO-Revision-Date: 2025-11-29 12:29+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: kk\n"
@@ -135,27 +135,27 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠ <b>Ботты пайдалану үшін сіз келесі арналарға қосылуыңыз керек:</b>"
 
-#: functions/download_task.py:174 functions/download_task.py:179
+#: functions/download_task.py:188 functions/download_task.py:193
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>Жүктеу үшін медиа табылмады</b> 👀"
 
-#: functions/download_task.py:186 functions/download_task.py:286
+#: functions/download_task.py:200 functions/download_task.py:300
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:84 handlers/channels_settings.py:128
 msgid "ERROR"
 msgstr "📍 <b>Қате орын алды, өтінемін кейінірек қайталаңыз</b>"
 
-#: functions/download_task.py:196
+#: functions/download_task.py:210
 msgid "UPLOADING"
 msgstr "📤 <b>Жүктелуде...</b>"
 
-#: functions/download_task.py:200
+#: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}{description}🚀 <i>Жүктелді</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:307
+#: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>Қолайсыз медиа болғандықтан, жіберілген медиа "
