@@ -1,3 +1,7 @@
+import asyncio
+from telethon.tl.functions.bots import SetBotCommandsRequest
+from telethon.tl.types import BotCommandScopeDefault, BotCommand
+from buttons.commands import Commands
 import logging
 import os
 from settings.database import default_data
@@ -14,6 +18,19 @@ def main():
 
     print("Bot Runned")
     client.start(bot_token=BOT_TOKEN)
+    loop = asyncio.get_event_loop()
+
+    # set default commands
+    loop.run_until_complete(client(SetBotCommandsRequest(
+            scope=BotCommandScopeDefault(),
+            lang_code='en',
+            commands=[
+                BotCommand(command=Commands.START.replace('/', ''), description='start'),
+                BotCommand(command=Commands.CHANGE_COUNTRY_SETTING.replace('/', ''), description='change language'),
+            ]
+        )
+    ))
+
     client.run_until_disconnected()
 
 
