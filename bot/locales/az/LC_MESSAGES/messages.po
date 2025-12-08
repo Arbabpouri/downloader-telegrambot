@@ -116,7 +116,7 @@ msgstr "➕ Botu Qrupa Əlavə Et"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Ölkə Parametrlərini Dəyiş"
+msgstr "⚙️ Dil Parametrlərini Dəyiş"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
@@ -239,7 +239,7 @@ msgstr "❤️ <b>Əməliyyat uğurla ləğv edildi</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Bölgənizi seçin:</b> 👇"
+msgstr "⭕️ <b>Dilinizi seçin:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127

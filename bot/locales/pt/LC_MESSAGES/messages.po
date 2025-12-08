@@ -116,7 +116,7 @@ msgstr "➕ Adicionar Bot ao Grupo"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Alterar Configurações do País"
+msgstr "⚙️ Alterar Configurações de Idioma"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
@@ -239,7 +239,7 @@ msgstr "❤️ <b>Operação cancelada com sucesso</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Selecione sua região:</b> 👇"
+msgstr "⭕️ <b>Selecione seu idioma:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127

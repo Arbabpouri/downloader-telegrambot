@@ -5,22 +5,28 @@ from contextvars import ContextVar
 from contextlib import contextmanager
 import os
 
-LANGUAGES = ['en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz']
+LANGUAGES = [
+    'en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz', 'ku',
+    'tr', 'ar'
+]
 DEFAULT_LANGUAGE = 'en'
 
 SELECT_LANGUAGE = {
-  "fa": "ایران 🇮🇷",
-  "ru": "Россия 🇷🇺",
-  "hi": "भारत 🇮🇳",
-  "uz": "O‘zbekiston 🇺🇿",
-  "pt": "Brasil 🇧🇷",
-  "uk": "Україна 🇺🇦",
-  "kk": "Қазақстан 🇰🇿",
-  "be": "Беларусь 🇧🇾",
-  "az": "Azərbaycan 🇦🇿",
-  "id": "Indonesia 🇮🇩"
+    "en": "English 🇬🇧",
+    "fa": "فارسی 🇮🇷",
+    "ru": "Русский 🇷🇺",
+    "hi": "हिन्दी 🇮🇳",
+    "uz": "O'zbek 🇺🇿",
+    "pt": "Português 🇧🇷",
+    "uk": "Українська 🇺🇦",
+    "kk": "Қазақша 🇰🇿",
+    "be": "Беларуская 🇧🇾",
+    "az": "Azərbaycan 🇦🇿",
+    "id": "Bahasa Indonesia 🇮🇩",
+    "ku": "کوردی 🇮🇶",
+    "tr": "Türkçe 🇹🇷",
+    "ar": "العربية 🇸🇦"
 }
-
 
 _translator_dir = os.path.dirname(os.path.abspath(__file__))
 _locales_dir = os.path.normpath(os.path.join(_translator_dir, '..', 'locales'))

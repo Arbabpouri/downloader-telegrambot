@@ -116,7 +116,7 @@ msgstr "➕ Botni Guruhga Qo'shish"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Mamlakat Sozlamalarini O'zgartirish"
+msgstr "⚙️ Til Sozlamalarini O'zgartirish"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
@@ -241,7 +241,7 @@ msgstr "❤️ <b>Operatsiya muvaffaqiyatli bekor qilindi</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Hududingizni tanlang:</b> 👇"
+msgstr "⭕️ <b>Tilingizni tanlang:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127
