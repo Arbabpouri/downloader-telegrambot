@@ -80,108 +80,146 @@ jobs:
       - name: Install envsubst
         run: sudo apt-get update && sudo apt-get install -y gettext-base
 
-      - name: Prepare deployment manifest
+      - name: Prepare deployment manifests
         run: |
           export TAG="main-$(echo ${{ github.sha }} | cut -c1-7)"
           export IMAGE_NAME=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
 
           echo "🔍 Deploying image: ${IMAGE_NAME}:${TAG}"
 
-          # Set all environment variables for envsubst
           export API_ID="${{ secrets.API_ID }}"
           export API_HASH="${{ secrets.API_HASH }}"
-          export BOT_TOKEN="${{ secrets.TELEGRAM_BOT_TOKEN }}"
           export POSTGRES_USER="${{ secrets.POSTGRES_USER }}"
           export POSTGRES_PASSWORD="${{ secrets.POSTGRES_PASSWORD }}"
           export POSTGRES_DB="${{ secrets.POSTGRES_DB }}"
           export REDIS_PASSWORD="${{ secrets.REDIS_PASSWORD }}"
 
-          # Substitute environment variables in the deployment manifest
-          envsubst < manifest.yaml > kubernetes-deployment-final.yaml
+          export BOT_TOKEN="${{ secrets.TELEGRAM_BOT_TOKEN }}"
+          envsubst < manifest-megadl.yaml > kubernetes-deployment-megadl.yaml
 
-          echo "Generated deployment manifest for image: ${IMAGE_NAME}:${TAG}"
-          echo "--- Deployment YAML Preview ---"
-          head -50 kubernetes-deployment-final.yaml
+          export BOT_TOKEN="${{ secrets.TELEGRAM_BOT_TOKEN_2 }}"
+          envsubst < manifest-bestper.yaml > kubernetes-deployment-bestper.yaml
 
-      - name: Validate deployment manifest
+          echo "Generated deployment manifests for image: ${IMAGE_NAME}:${TAG}"
+          echo "--- MegaDL Deployment YAML Preview ---"
+          head -50 kubernetes-deployment-megadl.yaml
+          echo "--- BestPer Deployment YAML Preview ---"
+          head -50 kubernetes-deployment-bestper.yaml
+
+      - name: Validate deployment manifests
         run: |
-          echo "Validating Kubernetes manifest..."
-          kubectl apply --dry-run=client -f kubernetes-deployment-final.yaml
+          echo "Validating Kubernetes manifests..."
+          kubectl apply --dry-run=client -f kubernetes-deployment-megadl.yaml
+          kubectl apply --dry-run=client -f kubernetes-deployment-bestper.yaml
           echo "✅ Manifest validation successful"
 
-      - name: Create image pull secret
+      - name: Create image pull secrets
         run: |
-          echo "🔐 Creating/updating image pull secret for GHCR..."
+          echo "🔐 Creating/updating image pull secrets for GHCR..."
 
-          # Create namespace if it doesn't exist
           kubectl create namespace megadl-bot --dry-run=client -o yaml | kubectl apply -f -
+          kubectl create namespace bestprdl-bot --dry-run=client -o yaml | kubectl apply -f -
 
-          # Delete existing secret if it exists (to update it)
           kubectl delete secret ghcr-secret -n megadl-bot --ignore-not-found=true
+          kubectl delete secret ghcr-secret -n bestprdl-bot --ignore-not-found=true
 
-          # Create new image pull secret with custom GitHub token
           kubectl create secret docker-registry ghcr-secret \
             --docker-server=ghcr.io \
             --docker-username=hakanestavi \
             --docker-password=${{ secrets.CUSTOM_GITHUB_TOKEN }} \
             -n megadl-bot
 
-          echo "✅ Image pull secret created successfully"
+          kubectl create secret docker-registry ghcr-secret \
+            --docker-server=ghcr.io \
+            --docker-username=hakanestavi \
+            --docker-password=${{ secrets.CUSTOM_GITHUB_TOKEN }} \
+            -n bestprdl-bot
+
+          echo "✅ Image pull secrets created successfully"
 
       - name: Deploy to Kubernetes
         run: |
-          echo "� Deploying to Kubernetes cluster..."
-          kubectl apply -f kubernetes-deployment-final.yaml
+          echo "🚀 Deploying to Kubernetes cluster..."
 
-          echo "⏳ Waiting for deployment to be ready..."
+          echo "📦 Deploying MegaDL bot..."
+          kubectl apply -f kubernetes-deployment-megadl.yaml
+
+          echo "📦 Deploying BestPer bot..."
+          kubectl apply -f kubernetes-deployment-bestper.yaml
+
+          echo "⏳ Waiting for MegaDL deployments to be ready..."
           kubectl rollout status deployment/megadl-bot -n megadl-bot --timeout=300s
+          kubectl rollout status deployment/megadl-worker -n megadl-bot --timeout=300s
+
+          echo "⏳ Waiting for BestPer deployments to be ready..."
+          kubectl rollout status deployment/bestprdl-bot -n bestprdl-bot --timeout=300s
+          kubectl rollout status deployment/bestprdl-worker -n bestprdl-bot --timeout=300s
 
           echo "🔄 Performing rollout restart to ensure new image is pulled..."
           kubectl rollout restart deployment/megadl-bot -n megadl-bot
+          kubectl rollout restart deployment/megadl-worker -n megadl-bot
+          kubectl rollout restart deployment/bestprdl-bot -n bestprdl-bot
+          kubectl rollout restart deployment/bestprdl-worker -n bestprdl-bot
 
           echo "⏳ Waiting for rollout restart to complete..."
           kubectl rollout status deployment/megadl-bot -n megadl-bot --timeout=300s
+          kubectl rollout status deployment/megadl-worker -n megadl-bot --timeout=300s
+          kubectl rollout status deployment/bestprdl-bot -n bestprdl-bot --timeout=300s
+          kubectl rollout status deployment/bestprdl-worker -n bestprdl-bot --timeout=300s
 
-          echo "✅ Deployment completed successfully!"
-          kubectl get pods -n megadl-bot -l app=megadl-bot
-
-          echo "📊 Deployment details:"
-          kubectl describe deployment/megadl-bot -n megadl-bot
+          echo "✅ Deployments completed successfully!"
+          echo "📊 MegaDL pods:"
+          kubectl get pods -n megadl-bot
+          echo "📊 BestPer pods:"
+          kubectl get pods -n bestprdl-bot
 
       - name: Post-deployment verification
         run: |
           echo "🔍 Verifying deployment health..."
 
-          # Wait a bit for pods to stabilize
           sleep 30
 
-          # Check pod status
-          echo "Pod status:"
+          echo "=== MegaDL Bot Status ==="
           kubectl get pods -n megadl-bot -l app=megadl-bot -o wide
+          kubectl get pods -n megadl-bot -l app=megadl-worker -o wide
 
-          # Check events for any issues
-          echo "Recent events:"
+          echo "=== BestPer Bot Status ==="
+          kubectl get pods -n bestprdl-bot -l app=bestprdl-bot -o wide
+          kubectl get pods -n bestprdl-bot -l app=bestprdl-worker -o wide
+
+          echo "=== Recent Events ==="
           kubectl get events -n megadl-bot --sort-by='.lastTimestamp' | tail -10
+          kubectl get events -n bestprdl-bot --sort-by='.lastTimestamp' | tail -10
 
-          # Check if pods are running
-          RUNNING_PODS=$(kubectl get pods -n megadl-bot -l app=megadl-bot -o jsonpath='{.items[?(@.status.phase=="Running")].metadata.name}' | wc -w)
-          if [ "$RUNNING_PODS" -eq 0 ]; then
-            echo "❌ No pods are running. Deployment may have failed."
+          MEGADL_RUNNING=$(kubectl get pods -n megadl-bot -l app=megadl-bot -o jsonpath='{.items[?(@.status.phase=="Running")].metadata.name}' | wc -w)
+          BESTPER_RUNNING=$(kubectl get pods -n bestprdl-bot -l app=bestprdl-bot -o jsonpath='{.items[?(@.status.phase=="Running")].metadata.name}' | wc -w)
+
+          if [ "$MEGADL_RUNNING" -eq 0 ]; then
+            echo "❌ No MegaDL bot pods are running. Deployment may have failed."
             kubectl logs -n megadl-bot -l app=megadl-bot --tail=50
             exit 1
           else
-            echo "✅ $RUNNING_PODS pod(s) are running successfully"
+            echo "✅ $MEGADL_RUNNING MegaDL bot pod(s) are running successfully"
           fi
 
-          # Verify the correct image is being used
-          CURRENT_IMAGE=$(kubectl get deployment megadl-bot -n megadl-bot -o jsonpath='{.spec.template.spec.containers[0].image}')
-          echo "🏷️  Current deployed image: ${CURRENT_IMAGE}"
+          if [ "$BESTPER_RUNNING" -eq 0 ]; then
+            echo "❌ No BestPer bot pods are running. Deployment may have failed."
+            kubectl logs -n bestprdl-bot -l app=bestprdl-bot --tail=50
+            exit 1
+          else
+            echo "✅ $BESTPER_RUNNING BestPer bot pod(s) are running successfully"
+          fi
+
+          MEGADL_IMAGE=$(kubectl get deployment megadl-bot -n megadl-bot -o jsonpath='{.spec.template.spec.containers[0].image}')
+          BESTPER_IMAGE=$(kubectl get deployment bestprdl-bot -n bestprdl-bot -o jsonpath='{.spec.template.spec.containers[0].image}')
+          echo "🏷️  MegaDL deployed image: ${MEGADL_IMAGE}"
+          echo "🏷️  BestPer deployed image: ${BESTPER_IMAGE}"
 
       - name: Cleanup
         if: always()
         run: |
           echo "🧹 Cleaning up temporary files..."
-          rm -f kubernetes-deployment-final.yaml
+          rm -f kubernetes-deployment-megadl.yaml kubernetes-deployment-bestper.yaml
           echo "✅ Cleanup completed"
 
       - name: Deployment finished
