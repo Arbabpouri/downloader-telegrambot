@@ -56,10 +56,10 @@ jobs:
             API_HASH=${{ secrets.API_HASH }}
           cache-from: |
             type=gha
-            type=registry,ref=ghcr.io/hakanestavi/downloaderbot:buildcache
+            type=registry,ref=ghcr.io/bridgehq121/bestper-downloader:buildcache
           cache-to: |
             type=gha,mode=max
-            type=registry,ref=ghcr.io/hakanestavi/downloaderbot:buildcache,mode=max
+            type=registry,ref=ghcr.io/bridgehq121/bestper-downloader:buildcache,mode=max
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
