@@ -116,7 +116,7 @@ msgstr "➕ افزودن ربات به گروه"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ تغییر تنظیمات کشور"
+msgstr "⚙️ تغییر تنظیمات زبان"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
@@ -238,7 +238,7 @@ msgstr "❤️ <b>عملیات با موفقیت لغو شد</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>منطقه خود را انتخاب کنید:</b> 👇"
+msgstr "⭕️ <b>زبان خود را انتخاب کنید:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127

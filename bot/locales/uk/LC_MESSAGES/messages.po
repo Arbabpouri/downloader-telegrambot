@@ -117,7 +117,7 @@ msgstr "➕ Додати бота до групи"
 
 #: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Змінити налаштування країни"
+msgstr "⚙️ Змінити налаштування мови"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
@@ -242,7 +242,7 @@ msgstr "❤️ <b>Операцію успішно скасовано</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Виберіть ваш регіон:</b> 👇"
+msgstr "⭕️ <b>Виберіть вашу мову:</b> 👇"
 
 #: handlers/channels_settings.py:63 handlers/channels_settings.py:103
 #: handlers/channels_settings.py:127
