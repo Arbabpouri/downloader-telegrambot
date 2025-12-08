@@ -1,0 +1,139 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bestprdl-bot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bestprdl-bot-config
+  namespace: bestprdl-bot
+data:
+  SESSION_NAME: "DownloaderBot"
+  BOT_USERNAME: "BestPerDLBot"
+  BOT_NAME: "BestPer دانلودر"
+  SUPPORT_USERNAME: "BestPerDL"
+  SUPPORT_CHANNEL_URL: "https://t.me/BestPerDL"
+  MEDIA_CHANNEL: "-1003174066624"
+  DEFAULT_ADMINS_USER_ID: "6615809536,2056493966"
+  CREATOR_USER_ID: "6615809536"
+  DB_HOST: "postgresql.postgresql.svc.cluster.local"
+  DB_PORT: "5432"
+  REDIS_HOST: "redis-master.redis.svc.cluster.local"
+  REDIS_PORT: "6379"
+  TELEGRAM_API_URL: "http://tg-api.tg-api.svc.cluster.local"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: bestprdl-bot-secret
+  namespace: bestprdl-bot
+type: Opaque
+stringData:
+  API_ID: "${API_ID}"
+  API_HASH: "${API_HASH}"
+  BOT_TOKEN: "${BOT_TOKEN}"
+  POSTGRES_USER: "${POSTGRES_USER}"
+  POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+  POSTGRES_DB: "${POSTGRES_DB}"
+  REDIS_PASSWORD: "${REDIS_PASSWORD}"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bestprdl-bot-session-pvc
+  namespace: bestprdl-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bestprdl-bot-logs-pvc
+  namespace: bestprdl-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bestprdl-bot
+  namespace: bestprdl-bot
+  labels:
+    app: bestprdl-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bestprdl-bot
+  template:
+    metadata:
+      labels:
+        app: bestprdl-bot
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: bestprdl-bot
+          image: ${IMAGE_NAME}:${TAG}
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: bestprdl-bot-secret
+            - configMapRef:
+                name: bestprdl-bot-config
+          volumeMounts:
+            - name: bot-session
+              mountPath: /app/DownloaderBot.session
+              subPath: DownloaderBot.session
+            - name: logs
+              mountPath: /app/logs
+      volumes:
+        - name: bot-session
+          persistentVolumeClaim:
+            claimName: bestprdl-bot-session-pvc
+        - name: logs
+          persistentVolumeClaim:
+            claimName: bestprdl-bot-logs-pvc
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bestprdl-worker
+  namespace: bestprdl-bot
+  labels:
+    app: bestprdl-worker
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: bestprdl-worker
+  template:
+    metadata:
+      labels:
+        app: bestprdl-worker
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: bestprdl-worker
+          image: ${IMAGE_NAME}:${TAG}
+          command: ["/app/rq.sh"]
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: bestprdl-bot-secret
+            - configMapRef:
+                name: bestprdl-bot-config
+      restartPolicy: Always
