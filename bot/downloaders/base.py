@@ -19,7 +19,7 @@ class Media(BaseModel):
     
 class Medias(BaseModel):
     
-    STATUS : Optional[bool] = None  # None : Not found | False : Error | True : Downloaded
+    STATUS : bool | int | None = None  # None : Not found | False : Error | True : Downloaded
     MEDIAS: Optional[List[Media]] = []
     TITLE: Optional[str] = None
     DESCRIPTION: Optional[str] = None

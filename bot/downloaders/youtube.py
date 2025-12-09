@@ -102,7 +102,7 @@ class YouTubeDownloader(BaseDownloaders):
                 media_url = info.get('url', None)
 
                 if not media_url:
-                    self.medias.STATUS = None
+                    self.medias.STATUS = 401
                     return self.medias
 
                 self.medias.MEDIAS.append(

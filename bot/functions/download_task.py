@@ -11,6 +11,7 @@ from functions.step_functions import delete_step
 from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL
 from models.medias_model import MediaModel
+from models.user_model import UserModel
 from downloaders.instagram import InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
 from downloaders.tiktok import TikTokDownloader
@@ -192,15 +193,23 @@ async def _download_task(
                 logger.warning("No media found")
                 await client.send_message(chat_id, _("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
                 return
+            
+            elif medias.STATUS == 401:
+                logger.warning("Youtube Downloader cookie ecpired")
+                with SessionLocal() as session:
+                    get_admin = session.query(UserModel).filter_by(is_admin=True).first()
+                    if get_admin:
+                        await client.send_message(get_admin.user_id, _("YOUTUBE_COOKIE_EXPIRED"))
+                        return
 
-            if medias.STATUS is None:
+            elif medias.STATUS is None:
                 logger.warning("Downloader returned STATUS=None")
                 await client.send_message(chat_id, _("MEDIA_NOT_FOUND"),
                                           reply_to_message_id=reply_to_message_id,
                                           parse_mode=ParseMode.HTML)
                 return
 
-            if medias.STATUS is False:
+            elif medias.STATUS is False:
                 logger.error("Downloader returned STATUS=False")
                 await client.send_message(chat_id, _("ERROR"),
                                           reply_to_message_id=reply_to_message_id,
