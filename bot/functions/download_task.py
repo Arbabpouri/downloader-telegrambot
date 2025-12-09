@@ -176,7 +176,12 @@ async def _download_task(
             return
 
         logger.info("Fetching medias from source...")
-        medias = await downloader.get_medias()
+
+        for _ in range(2):
+            medias = await downloader.get_medias()
+            if medias and medias.STATUS:
+                break
+
         logger.debug("Medias received")
 
         tg_api_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
