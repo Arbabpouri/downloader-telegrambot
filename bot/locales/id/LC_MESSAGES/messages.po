@@ -2,13 +2,13 @@
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 17:06+0330\n"
-"PO-Revision-Date: 2025-11-29 12:29+0330\n"
+"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
 "Language-Team: id <LL@li.org>\n"
@@ -18,9 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
+# --- 🎛 Tombol Inline (Inline Buttons) ---
 #: buttons/inline_buttons.py:62
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr "➖ Hapus Saluran"
+msgstr "🗑 Hapus Saluran"
 
 #: buttons/inline_buttons.py:69
 msgid "ADD_CHANNEL_BUTTON"
@@ -28,27 +29,27 @@ msgstr "➕ Tambah Saluran"
 
 #: buttons/inline_buttons.py:107
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr "Konfirmasi Keanggotaan ✅"
+msgstr "✅ Konfirmasi Keanggotaan"
 
 #: buttons/inline_buttons.py:115
 msgid "BOT_STATS_BUTTON"
-msgstr "👥 Statistik Bot"
+msgstr "📊 Statistik Bot"
 
 #: buttons/inline_buttons.py:118
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr "👨🏻‍💻 Manajemen Admin"
+msgstr "👑 Panel Admin"
 
 #: buttons/inline_buttons.py:119
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr "👀 Manajemen Pengguna"
+msgstr "👤 Panel Pengguna"
 
 #: buttons/inline_buttons.py:122
 msgid "SEND_PANEL_BUTTON"
-msgstr "📨 Bagian Siaran"
+msgstr "📢 Panel Siaran Umum"
 
 #: buttons/inline_buttons.py:123
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr "🔐 Manajemen Saluran"
+msgstr "🔗 Panel Saluran"
 
 #: buttons/inline_buttons.py:126
 msgid "CHANGE_CONFIGS_BUTTON"
@@ -56,19 +57,19 @@ msgstr "⚙️ Pengaturan"
 
 #: buttons/inline_buttons.py:135
 msgid "ADD_ADMIN_BUTTON"
-msgstr "➕ Tambah Admin"
+msgstr "👑 Tambah Admin"
 
 #: buttons/inline_buttons.py:136
 msgid "DELETE_ADMIN_BUTTON"
-msgstr "➖ Hapus Admin"
+msgstr "🗑 Hapus Admin"
 
 #: buttons/inline_buttons.py:139
 msgid "SHOW_ADMINS_BUTTON"
-msgstr "👁 Lihat Admin"
+msgstr "📋 Lihat Admin"
 
 #: buttons/inline_buttons.py:151
 msgid "BAN_USER_BUTTON"
-msgstr "❌ Blokir Pengguna"
+msgstr "⛔️ Blokir Pengguna"
 
 #: buttons/inline_buttons.py:152
 msgid "UNBAN_USER_BUTTON"
@@ -76,390 +77,432 @@ msgstr "✅ Buka Blokir Pengguna"
 
 #: buttons/inline_buttons.py:155
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr "👀 Informasi Pengguna"
+msgstr "📄 Detail Pengguna"
 
 #: buttons/inline_buttons.py:158
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr "🔋 Tingkatkan Saldo Pengguna"
+msgstr "💎 Tingkatkan Saldo"
 
 #: buttons/inline_buttons.py:159
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr "🪫 Kurangi Saldo Pengguna"
+msgstr "📉 Kurangi Saldo"
 
 #: buttons/inline_buttons.py:171
 msgid "SEND_TO_USER_BUTTON"
-msgstr "📩 Pesan ke Pengguna"
+msgstr "📤 Kirim ke Pengguna"
 
 #: buttons/inline_buttons.py:172
 msgid "SEND_TO_USERS_BUTTON"
-msgstr "📩 Pesan ke Pengguna"
+msgstr "🌍 Kirim ke Semua Pengguna"
 
 #: buttons/inline_buttons.py:175
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr "⏩ Teruskan ke Pengguna"
+msgstr "↪️ Teruskan ke Pengguna"
 
 #: buttons/inline_buttons.py:176
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr "⏩ Teruskan ke Pengguna"
+msgstr "🔄 Teruskan ke Semua Pengguna"
 
-#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
+#: buttons/inline_buttons.py:187
 msgid "BACK_BUTTON"
-msgstr "📍 Kembali"
+msgstr "🔙 Kembali"
+
+#: buttons/inline_buttons.py:194
+msgid "BACK_BUTTON"
+msgstr "🔙 Kembali"
 
 #: buttons/inline_buttons.py:200
 msgid "I_UNDERSTAND_BUTTON"
-msgstr "⁉ Saya Mengerti"
+msgstr "🤔 Saya Mengerti"
 
-#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
+# --- 📝 Tombol Teks (Text Buttons) ---
+#: buttons/text_buttons.py:10
 msgid "ADD_BOT_TO_GROUP"
-msgstr "➕ Tambahkan Bot ke Grup"
+msgstr "🤖 Tambahkan Bot ke Grup"
 
-#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
+#: buttons/text_buttons.py:13
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Ubah Pengaturan Bahasa"
+msgstr "🌐 Pengaturan Bahasa"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
 msgstr "➕ Tambahkan ke Grup"
 
+# --- 🔧 Pesan Fungsi dan Penangan ---
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
 msgstr ""
-"🗑 <b>Saluran berikut dihapus dari sistem karena bot dihapus dari "
-"administrator:</b>\n"
+"🗑 <b>Saluran telah dihapus dari sistem karena bot dihapus dari daftar administratornya.</b>\n"
 "\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
+"🆔 <b>ID Saluran:</b> <code>{channel_id}</code>\n"
 "📛 <b>Judul:</b> <code>{channel_name}</code>\n"
-"🔗 <b>Tautan:</b> <a href='{channel_url}'>Masuk ke Saluran</a>\n"
+"🔗 <b>Tautan:</b> <a href='{channel_url}'>Buka Saluran</a>\n"
 
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
-msgstr ""
-"⚠ <b>Untuk menggunakan bot, Anda harus bergabung dengan saluran "
-"berikut:</b>"
+msgstr "⚠️ <b>Untuk melanjutkan penggunaan bot, silakan bergabung dengan saluran resmi kami:</b>"
 
-#: functions/download_task.py:188 functions/download_task.py:193
+#: functions/download_task.py:188
 msgid "MEDIA_NOT_FOUND"
-msgstr "✨ <b>Tidak ada media yang ditemukan untuk diunduh</b> 👀"
+msgstr "🔍 <b>Tidak ada media yang ditemukan untuk diunduh. Silakan periksa tautan dan coba lagi.</b>"
 
-#: functions/download_task.py:200 functions/download_task.py:300
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:128
+#: functions/download_task.py:193
+msgid "MEDIA_NOT_FOUND"
+msgstr "🔍 <b>Tidak ada media yang ditemukan untuk diunduh. Silakan periksa tautan dan coba lagi.</b>"
+
+#: functions/download_task.py:200
 msgid "ERROR"
-msgstr "📍 <b>Terjadi kesalahan, silakan coba lagi nanti</b>"
+msgstr "❌ <b>Terjadi kesalahan tak terduga. Silakan coba lagi nanti.</b>"
 
 #: functions/download_task.py:210
 msgid "UPLOADING"
-msgstr "📤 <b>Mengunggah...</b>"
+msgstr "📤 <b>Mengunggah media Anda... Silakan tunggu.</b>"
 
 #: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}{description}🚀 <i>Diunduh Oleh</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+"{title}\n"
+"{description}\n"
+"✨ <i>Diunduh oleh</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:300
+msgid "ERROR"
+msgstr "❌ <b>Terjadi kesalahan tak terduga. Silakan coba lagi nanti.</b>"
 
 #: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"🚫 <b>Karena adanya media yang tidak pantas, media yang dikirim akan "
-"dihapus dalam <code>{DELETE_MEDIA_TIME_LIMIT}</code> detik, silakan "
-"simpan di suatu tempat</b>"
+"⚠️ <b>Karena kebijakan konten, media ini akan dihapus dalam <code>{DELETE_MEDIA_TIME_LIMIT}</code> detik. Silakan simpan di tempat lain jika diperlukan.</b>"
 
-#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
-#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+#: handlers/admin_settings_handlers.py:24
 msgid "SELECT"
-msgstr "⭕️ <b>Pilih opsi:</b> 👇"
+msgstr "📌 <b>Silakan pilih opsi:</b> 👇"
 
 #: handlers/admin_settings_handlers.py:38
 msgid "SHOW_ADMINS"
 msgstr ""
-"👥 <b>Daftar Administrator Bot:</b>\n"
+"👑 <b>Daftar Administrator Bot:</b>\n"
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
-#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
-#: handlers/users_settings_handlers.py:32
-#: handlers/users_settings_handlers.py:44
-#: handlers/users_settings_handlers.py:56
 msgid "ENTER_USER_ID"
-msgstr "🔢 <b>Silakan kirim ID numerik:</b>"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
+
+#: handlers/admin_settings_handlers.py:68
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
 
 #: handlers/admin_settings_handlers.py:85
 msgid "ADMIN_PANEL"
-msgstr "💢 <b>Selamat Datang di Panel Admin</b>"
+msgstr "🎛 <b>Selamat Datang di Panel Kontrol Admin.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:122
 msgid "ADDED"
-msgstr "✅ <b>Berhasil ditambahkan</b>"
+msgstr "✅ <b>Berhasil ditambahkan.</b>"
 
 #: handlers/admin_settings_handlers.py:109
-#: handlers/admin_settings_handlers.py:133
-#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
-#: handlers/users_settings_handlers.py:109
-#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
-msgstr "👤 <b>Orang ini tidak ada dalam daftar, silakan periksa</b>"
+msgstr "👤 <b>Pengguna ini tidak ada. Silakan verifikasi ID.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129
 msgid "DELETED"
-msgstr "❌ <b>Berhasil dihapus</b>"
+msgstr "🗑 <b>Berhasil dihapus.</b>"
+
+#: handlers/admin_settings_handlers.py:133
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Pengguna ini tidak ada. Silakan verifikasi ID.</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr "📍 <b>Tidak ada file terlampir atau tidak valid</b>"
+msgstr "📁 <b>Tidak ada file valid yang terlampir. Silakan coba lagi.</b>"
 
 #: handlers/admin_settings_handlers.py:152
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr "📍 <b>Gagal mengunduh file</b>"
+msgstr "❌ <b>Gagal mengunduh file. Silakan periksa sumbernya.</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr "📍 <b>Jenis file tidak valid</b>"
+msgstr "🚫 <b>Jenis file tidak valid. Silakan unggah format yang didukung.</b>"
 
-#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
+#: handlers/admin_settings_handlers.py:170
+msgid "ADDED"
+msgstr "✅ <b>Berhasil ditambahkan.</b>"
+
+#: handlers/back_handlers.py:20
+msgid "BACKED"
+msgstr "🔙 <b>Kembali ke menu sebelumnya.</b>"
+
+#: handlers/back_handlers.py:33
+msgid "BACKED"
+msgstr "🔙 <b>Kembali ke menu sebelumnya.</b>"
+
 #: handlers/back_handlers.py:46
 msgid "BACKED"
-msgstr "🔙 <b>Kembali selesai</b>"
+msgstr "🔙 <b>Kembali ke menu sebelumnya.</b>"
 
 #: handlers/bot_stats_handlers.py:39
 msgid "BOT_STATS"
 msgstr ""
-"📊 <b>Statistik Keseluruhan Bot</b>\n"
+"📈 <b>Dasbor Statistik Bot</b>\n"
 "\n"
-"🫂 <b>Total Pengguna:</b> <code>{all_users:,}</code>\n"
-"🔐 <b>Saluran Terkunci:</b> <code>{channels:,}</code>\n"
-"📥 <b>Unduhan Hari Ini:</b> <code>{downloads_today:,}</code>\n"
-"👤 <b>Pengguna Hari Ini:</b> <code>{users_today:,}</code>\n"
-"📅 <b>Pengguna 7 Hari Terakhir:</b> <code>{users_7day:,}</code>\n"
-"📆 <b>Pengguna 30 Hari Terakhir:</b> <code>{users_30day:,}</code>\n"
+"👥 <b>Total Pengguna:</b> <code>{all_users:,}</code>\n"
+"🔗 <b>Saluran Terkunci:</b> <code>{channels:,}</code>\n"
+"⬇️ <b>Unduhan Hari Ini:</b> <code>{downloads_today:,}</code>\n"
+"🆕 <b>Pengguna Baru Hari Ini:</b> <code>{users_today:,}</code>\n"
+"📅 <b>Pengguna (7 Hari Terakhir):</b> <code>{users_7day:,}</code>\n"
+"🗓 <b>Pengguna (30 Hari Terakhir):</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+#: handlers/cancel_handlers.py:17
 msgid "CANCELED"
-msgstr "❤️ <b>Operasi berhasil dibatalkan</b>"
+msgstr "🛑 <b>Operasi berhasil dibatalkan.</b>"
 
-#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
+#: handlers/cancel_handlers.py:19
+msgid "ERROR"
+msgstr "❌ <b>Terjadi kesalahan tak terduga. Silakan coba lagi nanti.</b>"
+
+#: handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "🛑 <b>Operasi berhasil dibatalkan.</b>"
+
+#: handlers/cancel_handlers.py:33
+msgid "ERROR"
+msgstr "❌ <b>Terjadi kesalahan tak terduga. Silakan coba lagi nanti.</b>"
+
+#: handlers/channels_settings.py:28
+msgid "SELECT"
+msgstr "📌 <b>Silakan pilih opsi:</b> 👇"
+
+#: handlers/channels_settings.py:42
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Pilih bahasa Anda:</b> 👇"
+msgstr "🌐 <b>Silakan pilih bahasa yang Anda inginkan:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:127
+#: handlers/channels_settings.py:63
 msgid "ADD_CHANNEL"
-msgstr ""
-"📌 <b>Pertama jadikan bot sebagai admin saluran, lalu teruskan pesan dari "
-"saluran</b>"
+msgstr "📌 <b>Langkah 1:</b> Jadikan bot sebagai admin di saluran Anda.\n<b>Langkah 2:</b> Teruskan pesan apa pun dari saluran tersebut ke sini."
+
+#: handlers/channels_settings.py:82
+msgid "DELETED"
+msgstr "🗑 <b>Berhasil dihapus.</b>"
+
+#: handlers/channels_settings.py:84
+msgid "ERROR"
+msgstr "❌ <b>Terjadi kesalahan tak terduga. Silakan coba lagi nanti.</b>"
+
+#: handlers/channels_settings.py:103
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>Langkah 1:</b> Jadikan bot sebagai admin di saluran Anda.\n<b>Langkah 2:</b> Teruskan pesan apa pun dari saluran tersebut ke sini."
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>Bot bukan admin di saluran</b>"
+msgstr "🤖 <b>Bot bukan admin di saluran ini. Silakan berikan izin admin terlebih dahulu.</b>"
+
+#: handlers/channels_settings.py:122
+msgid "ADDED"
+msgstr "✅ <b>Berhasil ditambahkan.</b>"
 
 #: handlers/channels_settings.py:124
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr "⚠ <b>Saluran ini sudah terdaftar</b>"
+msgstr "⚠️ <b>Saluran ini sudah terdaftar dalam sistem.</b>"
+
+#: handlers/channels_settings.py:127
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>Langkah 1:</b> Jadikan bot sebagai admin di saluran Anda.\n<b>Langkah 2:</b> Teruskan pesan apa pun dari saluran tersebut ke sini."
+
+#: handlers/channels_settings.py:128
+msgid "ERROR"
+msgstr "❌ <b>Terjadi kesalahan tak terduga. Silakan coba lagi nanti.</b>"
 
 #: handlers/channels_settings.py:158
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr "⚠ <b>Anda meninggalkan saluran: {channel_name}</b>"
+msgstr "🚪 <b>Anda telah meninggalkan saluran:</b> <code>{channel_name}</code>"
 
 #: handlers/check_user_handler.py:36
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ Bahasa dipilih"
+msgstr "✅ <b>Preferensi bahasa berhasil disimpan!</b>"
 
-#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
-#: handlers/check_user_handler.py:80
+#: handlers/check_user_handler.py:40
 msgid "START_MENU"
 msgstr ""
-"<b>Halo, cukup salin tautan dari yang ingin Anda unduh dan kirim ke sini "
-"❤️</b>\n"
+"👋 <b>Halo, pengguna yang terhormat!</b> ❤️\n"
 "\n"
-"<b>Platform yang didukung:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"Cukup <b>salin dan kirim</b> tautan konten yang Anda inginkan, dan saya akan mengunduhnya untuk Anda!\n"
+"\n"
+"<b>📢 Platform yang Didukung:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Mulai dengan mengirim tautan...</i>"
+
+#: handlers/check_user_handler.py:48
+msgid "START_MENU"
+msgstr ""
+"👋 <b>Halo, pengguna yang terhormat!</b> ❤️\n"
+"\n"
+"Cukup <b>salin dan kirim</b> tautan konten yang Anda inginkan, dan saya akan mengunduhnya untuk Anda!\n"
+"\n"
+"<b>📢 Platform yang Didukung:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Mulai dengan mengirim tautan...</i>"
 
 #: handlers/check_user_handler.py:69
 msgid "SETTINGS"
-msgstr "⚙️ <b>Pengaturan</b>"
+msgstr "⚙️ <b>Panel Pengaturan Pengguna</b>"
+
+#: handlers/check_user_handler.py:80
+msgid "START_MENU"
+msgstr ""
+"👋 <b>Halo, pengguna yang terhormat!</b> ❤️\n"
+"\n"
+"Cukup <b>salin dan kirim</b> tautan konten yang Anda inginkan, dan saya akan mengunduhnya untuk Anda!\n"
+"\n"
+"<b>📢 Platform yang Didukung:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Mulai dengan mengirim tautan...</i>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
 msgstr ""
-"🔗 <b>Silakan kirim URL platform</b>\n"
+"🔗 <b>Silakan kirim URL yang valid dari salah satu platform yang didukung.</b>\n"
 "\n"
-"<b>Platform yang didukung:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"<b>✅ Platform yang Didukung:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Cukup tempel tautan di sini...</i>"
 
 #: handlers/download_media_handlers.py:58
-#: handlers/download_media_handlers.py:100
 msgid "PLEASE_START_BOT"
-msgstr "⚠ <b>Pengguna harus memulai bot terlebih dahulu</b>"
+msgstr "🤖 <b>Pengguna ini harus memulai bot terlebih dahulu untuk menggunakan fitur ini.</b>"
 
 #: handlers/download_media_handlers.py:88
 msgid "PLEASE_WAIT"
-msgstr "⏳ <b>Silakan tunggu...</b>"
+msgstr "⏳ <b>Memproses permintaan Anda... Silakan tunggu sebentar.</b>"
+
+#: handlers/download_media_handlers.py:100
+msgid "PLEASE_START_BOT"
+msgstr "🤖 <b>Pengguna ini harus memulai bot terlebih dahulu untuk menggunakan fitur ini.</b>"
+
+#: handlers/main_menu_handlers.py:19
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "🌐 Pengaturan Bahasa"
+
+#: handlers/main_menu_handlers.py:22
+msgid "SHOW_REGION"
+msgstr "🌐 <b>Silakan pilih bahasa yang Anda inginkan:</b> 👇"
+
+#: handlers/main_menu_handlers.py:36
+msgid "ADD_BOT_TO_GROUP"
+msgstr "🤖 Tambahkan Bot ke Grup"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr "📌 <b>Untuk menambahkan bot ke grup, klik tombol di bawah:</b>"
+msgstr "📌 <b>Untuk menambahkan bot ini ke grup Anda, cukup klik tombol di bawah:</b>"
 
-#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+#: handlers/send_message_settings.py:24
+msgid "SELECT"
+msgstr "📌 <b>Silakan pilih opsi:</b> 👇"
+
+#: handlers/send_message_settings.py:35
 msgid "ENTER_MESSAGE"
-msgstr "💎 <b>Silakan kirim pesan Anda</b>"
+msgstr "💬 <b>Silakan tulis pesan Anda:</b>"
+
+#: handlers/send_message_settings.py:47
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
+
+#: handlers/send_message_settings.py:59
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
+
+#: handlers/send_message_settings.py:71
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
-msgstr "📌 <b>Mengirim...</b>"
+msgstr "📨 <b>Mengirim pesan Anda... Silakan tunggu.</b>"
 
-#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
+#: handlers/send_message_settings.py:111
 msgid "MESSAGE_SENDED"
-msgstr ""
-"✅ <b>Pesan Anda berhasil dikirim ke</b> <code>{success_num:,}</code> "
-"<b>pengguna</b>."
+msgstr "✅ <b>Pesan Anda berhasil dikirim ke <code>{success_num:,}</code> pengguna.</b>"
+
+#: handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💬 <b>Silakan tulis pesan Anda:</b>"
+
+#: handlers/send_message_settings.py:141
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Pengguna ini tidak ada. Silakan verifikasi ID.</b>"
+
+#: handlers/send_message_settings.py:167
+msgid "MESSAGE_SENDED"
+msgstr "✅ <b>Pesan Anda berhasil dikirim ke <code>{success_num:,}</code> pengguna.</b>"
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
-msgstr "🧶 <b>Pesan tidak terkirim, kemungkinan pengguna telah memblokir bot</b>"
+msgstr "⚠️ <b>Pesan tidak terkirim (pengguna mungkin telah memblokir bot).</b>"
+
+#: handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "📌 <b>Silakan pilih opsi:</b> 👇"
+
+#: handlers/users_settings_handlers.py:32
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
+
+#: handlers/users_settings_handlers.py:44
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
+
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Silakan masukkan ID numerik pengguna:</b>"
 
 #: handlers/users_settings_handlers.py:81
+msgid "UPDATED"
+msgstr "✅ <b>Pembaruan berhasil diselesaikan.</b>"
+
+#: handlers/users_settings_handlers.py:85
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Pengguna ini tidak ada. Silakan verifikasi ID.</b>"
+
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
-msgstr "💥 <b>Pembaruan selesai</b>"
+msgstr "✅ <b>Pembaruan berhasil diselesaikan.</b>"
+
+#: handlers/users_settings_handlers.py:109
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Pengguna ini tidak ada. Silakan verifikasi ID.</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
 msgstr ""
-"ℹ <b>Informasi Pengguna:</b>\n"
+"📋 <b>Profil Informasi Pengguna</b>\n"
 "\n"
-"🆔 <b>ID Numerik:</b> <code>{user_id}</code>\n"
+"🆔 <b>ID Pengguna:</b> <code>{user_id}</code>\n"
 "💰 <b>Saldo:</b> <code>{balance:,} Toman</code>\n"
-"⛓ <b>Jumlah Referral:</b> <code>{referrals_count}</code>\n"
+"🤝 <b>Referral:</b> <code>{referrals_count}</code>"
 
-#~ msgid "CHANGE_RULES_TEXT_BUTTON"
-#~ msgstr "📌 Pengaturan Teks"
-
-#~ msgid "CHANGE_HELP_TEXT_BUTTON"
-#~ msgstr "📌 Pengaturan Teks"
-
-#~ msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-#~ msgstr "➕ Tambah Saluran"
-
-#~ msgid "CHANGE_START_MENU_TEXT_BUTTON"
-#~ msgstr "📌 Pengaturan Informasi Bot"
-
-#~ msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-#~ msgstr ""
-
-#~ msgid "ACC_BUTTON"
-#~ msgstr "📍 Kembali"
-
-#~ msgid "REJECT_BUTTON"
-#~ msgstr "📍 Kembali"
-
-#~ msgid "SUPPORT_CHANNEL_URL_BUTTON"
-#~ msgstr "🔐 Manajemen Saluran"
-
-#~ msgid "CONTACT_US"
-#~ msgstr ""
-
-#~ msgid "NEW_UPDATE"
-#~ msgstr "💥 <b>Pembaruan selesai</b>"
-
-#~ msgid "NO_YOU"
-#~ msgstr ""
-
-#~ msgid "IS_CREATOR"
-#~ msgstr ""
-
-#~ msgid "USER_EXIST"
-#~ msgstr "👤 <b>Orang ini tidak ada dalam daftar, silakan periksa</b>"
-
-#~ msgid "ENTER_TEXT"
-#~ msgstr "🔢 <b>Silakan kirim ID numerik:</b>"
-
-#~ msgid "ENTER_VALUE"
-#~ msgstr "🔢 <b>Silakan kirim ID numerik:</b>"
-
-#~ msgid "ENTER_URL"
-#~ msgstr "🔑 <b>Silakan kirim tautan:</b>"
-
-#~ msgid "ENTER_NUMBER"
-#~ msgstr "🔢 <b>Silakan kirim ID numerik:</b>"
-
-#~ msgid "TEXT_IS_LONG"
-#~ msgstr ""
-
-#~ msgid "SEND_AMOUNT"
-#~ msgstr ""
-
-#~ msgid "SENDED"
-#~ msgstr "📌 <b>Mengirim...</b>"
-
-#~ msgid "RULES"
-#~ msgstr ""
-
-#~ msgid "HELP"
-#~ msgstr ""
-
-#~ msgid "MESSAGE_TO_SUPPORT_TEXT"
-#~ msgstr ""
-
-#~ msgid "ADD_BOT_TO_GROUP"
-#~ msgstr "➕ Tambahkan Bot ke Grup"
-
-#~ msgid "CHANGE_COUNTRY_SETTING"
-#~ msgstr "⚙️ Ubah Pengaturan Negara"
-
-#~ msgid "ADD_TO_GROUP_BUTTON_TEXT"
-#~ msgstr "➕ Tambahkan ke Grup"
-
-#~ msgid "NO_FILE_ATTACHED_OR_INVALID"
-#~ msgstr "📍 <b>Tidak ada file terlampir atau tidak valid</b>"
-
-#~ msgid "FAILED_TO_DOWNLOAD_FILE"
-#~ msgstr "📍 <b>Gagal mengunduh file</b>"
-
-#~ msgid "INVALID_FILE_TYPE"
-#~ msgstr "📍 <b>Jenis file tidak valid</b>"
-
-#~ msgid "SHOW_REGION"
-#~ msgstr "⭕️ <b>Pilih wilayah Anda:</b> 👇"
-
-#~ msgid "YOU_LEFT_FROM_CHANNEL"
-#~ msgstr "⚠ <b>Anda meninggalkan saluran: {channel_name}</b>"
-
-#~ msgid "LANGUAGE_SELECTED"
-#~ msgstr "✅ Bahasa dipilih"
-
-#~ msgid "SETTINGS"
-#~ msgstr "⚙️ <b>Pengaturan</b>"
-
-#~ msgid "SEND_PLATFORM_URL"
-#~ msgstr ""
-#~ "🔗 <b>Silakan kirim URL platform</b>\n"
-#~ "\n"
-#~ "<b>Platform yang didukung:</b>\n"
-#~ "📷 Instagram\n"
-#~ "🎵 SoundCloud\n"
-#~ "🎬 TikTok\n"
-#~ "📌 Pinterest\n"
-#~ "🐦 Twitter/X\n"
-#~ "▶️ YouTube"
-
-#~ msgid "ADD_TO_GROUP_HELP"
-#~ msgstr "📌 <b>Untuk menambahkan bot ke grup, klik tombol di bawah:</b>"
-
-#~ msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-#~ msgstr "📌 Pengaturan Informasi Bot"
-
-#~ msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-#~ msgstr "📌 Pengaturan Teks"
-
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Pengguna ini tidak ada. Silakan verifikasi ID.</b>"

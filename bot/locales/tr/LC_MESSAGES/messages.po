@@ -2,13 +2,13 @@
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 17:06+0330\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
 "Language-Team: tr <LL@li.org>\n"
@@ -18,9 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
+# --- 🎛 Satır İçi Düğmeler (Inline Buttons) ---
 #: buttons/inline_buttons.py:62
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr "➖ Kanalı Sil"
+msgstr "🗑 Kanalı Sil"
 
 #: buttons/inline_buttons.py:69
 msgid "ADD_CHANNEL_BUTTON"
@@ -28,27 +29,27 @@ msgstr "➕ Kanal Ekle"
 
 #: buttons/inline_buttons.py:107
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr "Üyeliği Doğrula ✅"
+msgstr "✅ Üyeliği Doğrula"
 
 #: buttons/inline_buttons.py:115
 msgid "BOT_STATS_BUTTON"
-msgstr "👥 Bot İstatistikleri"
+msgstr "📊 Bot İstatistikleri"
 
 #: buttons/inline_buttons.py:118
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr "👨🏻‍💻 Yönetici Yönetimi"
+msgstr "👑 Yönetici Paneli"
 
 #: buttons/inline_buttons.py:119
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr "👀 Kullanıcı Yönetimi"
+msgstr "👤 Kullanıcı Paneli"
 
 #: buttons/inline_buttons.py:122
 msgid "SEND_PANEL_BUTTON"
-msgstr "📨 Yayın Bölümü"
+msgstr "📢 Genel Yayın Paneli"
 
 #: buttons/inline_buttons.py:123
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr "🔐 Kanal Yönetimi"
+msgstr "🔗 Kanallar Paneli"
 
 #: buttons/inline_buttons.py:126
 msgid "CHANGE_CONFIGS_BUTTON"
@@ -56,283 +57,452 @@ msgstr "⚙️ Ayarlar"
 
 #: buttons/inline_buttons.py:135
 msgid "ADD_ADMIN_BUTTON"
-msgstr "➕ Yönetici Ekle"
+msgstr "👑 Yönetici Ekle"
 
 #: buttons/inline_buttons.py:136
 msgid "DELETE_ADMIN_BUTTON"
-msgstr "➖ Yönetici Sil"
+msgstr "🗑 Yönetici Sil"
 
 #: buttons/inline_buttons.py:139
 msgid "SHOW_ADMINS_BUTTON"
-msgstr "👁 Yöneticileri Görüntüle"
+msgstr "📋 Yöneticileri Gör"
 
 #: buttons/inline_buttons.py:151
 msgid "BAN_USER_BUTTON"
-msgstr "❌ Kullanıcıyı Yasakla"
+msgstr "⛔️ Kullanıcıyı Yasakla"
 
 #: buttons/inline_buttons.py:152
 msgid "UNBAN_USER_BUTTON"
-msgstr "✅ Kullanıcı Yasağını Kaldır"
+msgstr "✅ Kullanıcı Yasaklamasını Kaldır"
 
 #: buttons/inline_buttons.py:155
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr "👀 Kullanıcı Detayları"
+msgstr "📄 Kullanıcı Detayları"
 
 #: buttons/inline_buttons.py:158
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr "🔋 Kullanıcı Bakiyesini Artır"
+msgstr "💎 Bakiye Artır"
 
 #: buttons/inline_buttons.py:159
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr "🪫 Kullanıcı Bakiyesini Azalt"
+msgstr "📉 Bakiye Azalt"
 
 #: buttons/inline_buttons.py:171
 msgid "SEND_TO_USER_BUTTON"
-msgstr "📩 Kullanıcıya Mesaj"
+msgstr "📤 Kullanıcıya Gönder"
 
 #: buttons/inline_buttons.py:172
 msgid "SEND_TO_USERS_BUTTON"
-msgstr "📩 Kullanıcılara Mesaj"
+msgstr "🌍 Tüm Kullanıcılara Gönder"
 
 #: buttons/inline_buttons.py:175
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr "⏩ Kullanıcıya İlet"
+msgstr "↪️ Kullanıcıya İlet"
 
 #: buttons/inline_buttons.py:176
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr "⏩ Kullanıcılara İlet"
+msgstr "🔄 Tüm Kullanıcılara İlet"
 
-#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
+#: buttons/inline_buttons.py:187
 msgid "BACK_BUTTON"
-msgstr "📍 Geri"
+msgstr "🔙 Geri"
+
+#: buttons/inline_buttons.py:194
+msgid "BACK_BUTTON"
+msgstr "🔙 Geri"
 
 #: buttons/inline_buttons.py:200
 msgid "I_UNDERSTAND_BUTTON"
-msgstr "⁉ Anladım"
+msgstr "🤔 Anladım"
 
-#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
+# --- 📝 Metin Düğmeleri (Text Buttons) ---
+#: buttons/text_buttons.py:10
 msgid "ADD_BOT_TO_GROUP"
-msgstr "➕ Botu Gruba Ekle"
+msgstr "🤖 Botu Gruba Ekle"
 
-#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
+#: buttons/text_buttons.py:13
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Dil Ayarlarını Değiştir"
+msgstr "🌐 Dil Ayarları"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
 msgstr "➕ Gruba Ekle"
 
+# --- 🔧 Fonksiyon ve İşleyici Mesajları ---
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
 msgstr ""
-"🗑 <b>Aşağıdaki kanal sistemden kaldırıldı çünkü bot yöneticilerden kaldırıldı:</b>\n"
+"🗑 <b>Bot yöneticiler listesinden çıkarıldığı için bir kanal sistemden silindi.</b>\n"
 "\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
+"🆔 <b>Kanal ID:</b> <code>{channel_id}</code>\n"
 "📛 <b>Başlık:</b> <code>{channel_name}</code>\n"
 "🔗 <b>Bağlantı:</b> <a href='{channel_url}'>Kanala Gir</a>\n"
 
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
-msgstr "⚠ <b>Botu kullanmak için aşağıdaki kanallara katılmalısınız:</b>"
+msgstr "⚠️ <b>Botu kullanmaya devam etmek için, lütfen resmi kanallarımıza katılın:</b>"
 
-#: functions/download_task.py:188 functions/download_task.py:193
+#: functions/download_task.py:188
 msgid "MEDIA_NOT_FOUND"
-msgstr "✨ <b>İndirme için medya bulunamadı</b> 👀"
+msgstr "🔍 <b>İndirme için medya bulunamadı. Lütfen bağlantıyı kontrol edin ve tekrar deneyin.</b>"
 
-#: functions/download_task.py:200 functions/download_task.py:300
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:128
+#: functions/download_task.py:193
+msgid "MEDIA_NOT_FOUND"
+msgstr "🔍 <b>İndirme için medya bulunamadı. Lütfen bağlantıyı kontrol edin ve tekrar deneyin.</b>"
+
+#: functions/download_task.py:200
 msgid "ERROR"
-msgstr "📍 <b>Bir hata oluştu, lütfen daha sonra tekrar deneyin</b>"
+msgstr "❌ <b>Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</b>"
 
 #: functions/download_task.py:210
 msgid "UPLOADING"
-msgstr "📤 <b>Yükleniyor...</b>"
+msgstr "📤 <b>Medyanız yükleniyor... Lütfen bekleyin.</b>"
 
 #: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}{description}🚀 <i>İndirildi</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+"{title}\n"
+"{description}\n"
+"✨ <i>Tarafından indirildi</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:300
+msgid "ERROR"
+msgstr "❌ <b>Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</b>"
 
 #: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"🚫 <b>Uygunsuz medya içeriği nedeniyle gönderilen medya "
-"<code>{DELETE_MEDIA_TIME_LIMIT}</code> saniye içinde silinecek, lütfen bir yerde saklayın</b>"
+"⚠️ <b>İçerik politikası nedeniyle, bu medya <code>{DELETE_MEDIA_TIME_LIMIT}</code> saniye içinde silinecektir. Lütfen gerekirse başka bir yerde saklayın.</b>"
 
-#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
-#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+#: handlers/admin_settings_handlers.py:24
 msgid "SELECT"
-msgstr "⭕️ <b>Bir seçenek seçin:</b> 👇"
+msgstr "📌 <b>Lütfen bir seçenek seçin:</b> 👇"
 
 #: handlers/admin_settings_handlers.py:38
 msgid "SHOW_ADMINS"
 msgstr ""
-"👥 <b>Bot Yöneticileri Listesi:</b>\n"
+"👑 <b>Bot Yöneticileri Listesi:</b>\n"
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
-#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
-#: handlers/users_settings_handlers.py:32
-#: handlers/users_settings_handlers.py:44
-#: handlers/users_settings_handlers.py:56
 msgid "ENTER_USER_ID"
-msgstr "🔢 <b>Lütfen sayısal ID gönderin:</b>"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
+
+#: handlers/admin_settings_handlers.py:68
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
 
 #: handlers/admin_settings_handlers.py:85
 msgid "ADMIN_PANEL"
-msgstr "💢 <b>Yönetim Paneline Hoş Geldiniz</b>"
+msgstr "🎛 <b>Yönetici Kontrol Paneline hoş geldiniz.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:122
 msgid "ADDED"
-msgstr "✅ <b>Başarıyla eklendi</b>"
+msgstr "✅ <b>Başarıyla eklendi.</b>"
 
 #: handlers/admin_settings_handlers.py:109
-#: handlers/admin_settings_handlers.py:133
-#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
-#: handlers/users_settings_handlers.py:109
-#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
-msgstr "👤 <b>Bu kişi listede yok, lütfen kontrol edin</b>"
+msgstr "👤 <b>Bu kullanıcı mevcut değil. Lütfen ID'yi kontrol edin.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129
 msgid "DELETED"
-msgstr "❌ <b>Başarıyla silindi</b>"
+msgstr "🗑 <b>Başarıyla silindi.</b>"
+
+#: handlers/admin_settings_handlers.py:133
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Bu kullanıcı mevcut değil. Lütfen ID'yi kontrol edin.</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr "📍 <b>Dosya eklenmemiş veya geçersiz</b>"
+msgstr "📁 <b>Geçerli bir dosya eklenmemiş. Lütfen tekrar deneyin.</b>"
 
 #: handlers/admin_settings_handlers.py:152
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr "📍 <b>Dosya indirilemedi</b>"
+msgstr "❌ <b>Dosya indirme başarısız oldu. Lütfen kaynağı kontrol edin.</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr "📍 <b>Geçersiz dosya türü</b>"
+msgstr "🚫 <b>Geçersiz dosya türü. Lütfen desteklenen bir formatta dosya yükleyin.</b>"
 
-#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
+#: handlers/admin_settings_handlers.py:170
+msgid "ADDED"
+msgstr "✅ <b>Başarıyla eklendi.</b>"
+
+#: handlers/back_handlers.py:20
+msgid "BACKED"
+msgstr "🔙 <b>Önceki menüye dönüldü.</b>"
+
+#: handlers/back_handlers.py:33
+msgid "BACKED"
+msgstr "🔙 <b>Önceki menüye dönüldü.</b>"
+
 #: handlers/back_handlers.py:46
 msgid "BACKED"
-msgstr "🔙 <b>Geri dönüş tamamlandı</b>"
+msgstr "🔙 <b>Önceki menüye dönüldü.</b>"
 
 #: handlers/bot_stats_handlers.py:39
 msgid "BOT_STATS"
 msgstr ""
-"📊 <b>Bot Genel İstatistikleri</b>\n"
+"📈 <b>Bot İstatistikleri Gösterge Tablosu</b>\n"
 "\n"
-"🫂 <b>Toplam Kullanıcılar:</b> <code>{all_users:,}</code>\n"
-"🔐 <b>Kilitli Kanallar:</b> <code>{channels:,}</code>\n"
-"📥 <b>Bugün İndirmeler:</b> <code>{downloads_today:,}</code>\n"
-"👤 <b>Bugün Kullanıcılar:</b> <code>{users_today:,}</code>\n"
-"📅 <b>Son 7 Gün Kullanıcılar:</b> <code>{users_7day:,}</code>\n"
-"📆 <b>Son 30 Gün Kullanıcılar:</b> <code>{users_30day:,}</code>\n"
+"👥 <b>Toplam Kullanıcılar:</b> <code>{all_users:,}</code>\n"
+"🔗 <b>Kilitli Kanallar:</b> <code>{channels:,}</code>\n"
+"⬇️ <b>Bugünkü İndirmeler:</b> <code>{downloads_today:,}</code>\n"
+"🆕 <b>Bugünkü Yeni Kullanıcılar:</b> <code>{users_today:,}</code>\n"
+"📅 <b>Kullanıcılar (Son 7 Gün):</b> <code>{users_7day:,}</code>\n"
+"🗓 <b>Kullanıcılar (Son 30 Gün):</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+#: handlers/cancel_handlers.py:17
 msgid "CANCELED"
-msgstr "❤️ <b>İşlem başarıyla iptal edildi</b>"
+msgstr "🛑 <b>İşlem başarıyla iptal edildi.</b>"
 
-#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
+#: handlers/cancel_handlers.py:19
+msgid "ERROR"
+msgstr "❌ <b>Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</b>"
+
+#: handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "🛑 <b>İşlem başarıyla iptal edildi.</b>"
+
+#: handlers/cancel_handlers.py:33
+msgid "ERROR"
+msgstr "❌ <b>Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</b>"
+
+#: handlers/channels_settings.py:28
+msgid "SELECT"
+msgstr "📌 <b>Lütfen bir seçenek seçin:</b> 👇"
+
+#: handlers/channels_settings.py:42
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Dilinizi seçin:</b> 👇"
+msgstr "🌐 <b>Lütfen tercih ettiğiniz dili seçin:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:127
+#: handlers/channels_settings.py:63
 msgid "ADD_CHANNEL"
-msgstr ""
-"📌 <b>Önce botu kanal yöneticisi yapın, sonra kanaldan bir mesaj iletin</b>"
+msgstr "📌 <b>Adım 1:</b> Botu kanalınızda yönetici yapın.\n<b>Adım 2:</b> O kanaldan herhangi bir mesajı buraya iletin."
+
+#: handlers/channels_settings.py:82
+msgid "DELETED"
+msgstr "🗑 <b>Başarıyla silindi.</b>"
+
+#: handlers/channels_settings.py:84
+msgid "ERROR"
+msgstr "❌ <b>Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</b>"
+
+#: handlers/channels_settings.py:103
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>Adım 1:</b> Botu kanalınızda yönetici yapın.\n<b>Adım 2:</b> O kanaldan herhangi bir mesajı buraya iletin."
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>Bot kanalda yönetici değil</b>"
+msgstr "🤖 <b>Bot bu kanalda yönetici değil. Lütfen önce yönetici izinleri verin.</b>"
+
+#: handlers/channels_settings.py:122
+msgid "ADDED"
+msgstr "✅ <b>Başarıyla eklendi.</b>"
 
 #: handlers/channels_settings.py:124
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr "⚠ <b>Bu kanal zaten kayıtlı</b>"
+msgstr "⚠️ <b>Bu kanal zaten sistemde kayıtlı.</b>"
+
+#: handlers/channels_settings.py:127
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>Adım 1:</b> Botu kanalınızda yönetici yapın.\n<b>Adım 2:</b> O kanaldan herhangi bir mesajı buraya iletin."
+
+#: handlers/channels_settings.py:128
+msgid "ERROR"
+msgstr "❌ <b>Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</b>"
 
 #: handlers/channels_settings.py:158
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr "⚠ <b>Kanaldan ayrıldınız: {channel_name}</b>"
+msgstr "🚪 <b>Kanaldan ayrıldınız:</b> <code>{channel_name}</code>"
 
 #: handlers/check_user_handler.py:36
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ Dil seçildi"
+msgstr "✅ <b>Dil tercihi başarıyla kaydedildi!</b>"
 
-#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
-#: handlers/check_user_handler.py:80
+#: handlers/check_user_handler.py:40
 msgid "START_MENU"
 msgstr ""
-"<b>Merhaba, sadece indirmek istediğiniz şeyin bağlantısını kopyalayın ve buraya gönderin ❤️</b>\n"
+"👋 <b>Merhaba, sevgili kullanıcı!</b> ❤️\n"
 "\n"
-"<b>Desteklenen platformlar:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"Basitçe <b>istediğiniz içeriğin bağlantısını kopyalayın ve gönderin</b>, ben sizin için indireceğim!\n"
+"\n"
+"<b>📢 Desteklenen Platformlar:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Bir bağlantı göndererek başlayın...</i>"
+
+#: handlers/check_user_handler.py:48
+msgid "START_MENU"
+msgstr ""
+"👋 <b>Merhaba, sevgili kullanıcı!</b> ❤️\n"
+"\n"
+"Basitçe <b>istediğiniz içeriğin bağlantısını kopyalayın ve gönderin</b>, ben sizin için indireceğim!\n"
+"\n"
+"<b>📢 Desteklenen Platformlar:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Bir bağlantı göndererek başlayın...</i>"
 
 #: handlers/check_user_handler.py:69
 msgid "SETTINGS"
-msgstr "⚙️ <b>Ayarlar</b>"
+msgstr "⚙️ <b>Kullanıcı Ayarları Paneli</b>"
+
+#: handlers/check_user_handler.py:80
+msgid "START_MENU"
+msgstr ""
+"👋 <b>Merhaba, sevgili kullanıcı!</b> ❤️\n"
+"\n"
+"Basitçe <b>istediğiniz içeriğin bağlantısını kopyalayın ve gönderin</b>, ben sizin için indireceğim!\n"
+"\n"
+"<b>📢 Desteklenen Platformlar:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Bir bağlantı göndererek başlayın...</i>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
 msgstr ""
-"🔗 <b>Lütfen platform URL'sini gönderin</b>\n"
+"🔗 <b>Lütfen desteklenen platformlardan birine ait geçerli bir URL gönderin.</b>\n"
 "\n"
-"<b>Desteklenen platformlar:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"<b>✅ Desteklenen Platformlar:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Sadece bağlantıyı buraya yapıştırın...</i>"
 
 #: handlers/download_media_handlers.py:58
-#: handlers/download_media_handlers.py:100
 msgid "PLEASE_START_BOT"
-msgstr "⚠ <b>Kullanıcı önce botu başlatmalıdır</b>"
+msgstr "🤖 <b>Bu kullanıcı bu özelliği kullanmak için önce botu başlatmalıdır.</b>"
 
 #: handlers/download_media_handlers.py:88
 msgid "PLEASE_WAIT"
-msgstr "⏳ <b>Lütfen bekleyin...</b>"
+msgstr "⏳ <b>İsteğiniz işleniyor... Lütfen biraz bekleyin.</b>"
+
+#: handlers/download_media_handlers.py:100
+msgid "PLEASE_START_BOT"
+msgstr "🤖 <b>Bu kullanıcı bu özelliği kullanmak için önce botu başlatmalıdır.</b>"
+
+#: handlers/main_menu_handlers.py:19
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "🌐 Dil Ayarları"
+
+#: handlers/main_menu_handlers.py:22
+msgid "SHOW_REGION"
+msgstr "🌐 <b>Lütfen tercih ettiğiniz dili seçin:</b> 👇"
+
+#: handlers/main_menu_handlers.py:36
+msgid "ADD_BOT_TO_GROUP"
+msgstr "🤖 Botu Gruba Ekle"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr "📌 <b>Botu gruba eklemek için aşağıdaki düğmeye tıklayın:</b>"
+msgstr "📌 <b>Bu botu grubunuza eklemek için, sadece aşağıdaki düğmeye tıklayın:</b>"
 
-#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+#: handlers/send_message_settings.py:24
+msgid "SELECT"
+msgstr "📌 <b>Lütfen bir seçenek seçin:</b> 👇"
+
+#: handlers/send_message_settings.py:35
 msgid "ENTER_MESSAGE"
-msgstr "💎 <b>Lütfen mesajınızı gönderin</b>"
+msgstr "💬 <b>Lütfen mesajınızı yazın:</b>"
+
+#: handlers/send_message_settings.py:47
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
+
+#: handlers/send_message_settings.py:59
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
+
+#: handlers/send_message_settings.py:71
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
-msgstr "📌 <b>Gönderiliyor...</b>"
+msgstr "📨 <b>Mesajınız gönderiliyor... Lütfen bekleyin.</b>"
 
-#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
+#: handlers/send_message_settings.py:111
 msgid "MESSAGE_SENDED"
-msgstr ""
-"✅ <b>Mesajınız başarıyla</b> <code>{success_num:,}</code> <b>kullanıcıya gönderildi</b>."
+msgstr "✅ <b>Mesajınız başarıyla <code>{success_num:,}</code> kullanıcıya iletildi.</b>"
+
+#: handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💬 <b>Lütfen mesajınızı yazın:</b>"
+
+#: handlers/send_message_settings.py:141
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Bu kullanıcı mevcut değil. Lütfen ID'yi kontrol edin.</b>"
+
+#: handlers/send_message_settings.py:167
+msgid "MESSAGE_SENDED"
+msgstr "✅ <b>Mesajınız başarıyla <code>{success_num:,}</code> kullanıcıya iletildi.</b>"
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
-msgstr "🧶 <b>Mesaj gönderilmedi, muhtemelen kullanıcı botu engellemiştir</b>"
+msgstr "⚠️ <b>Mesaj iletilemedi (kullanıcı botu engellemiş olabilir).</b>"
+
+#: handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "📌 <b>Lütfen bir seçenek seçin:</b> 👇"
+
+#: handlers/users_settings_handlers.py:32
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
+
+#: handlers/users_settings_handlers.py:44
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
+
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Lütfen kullanıcının sayısal ID'sini girin:</b>"
 
 #: handlers/users_settings_handlers.py:81
+msgid "UPDATED"
+msgstr "✅ <b>Güncelleme başarıyla tamamlandı.</b>"
+
+#: handlers/users_settings_handlers.py:85
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Bu kullanıcı mevcut değil. Lütfen ID'yi kontrol edin.</b>"
+
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
-msgstr "💥 <b>Güncelleme tamamlandı</b>"
+msgstr "✅ <b>Güncelleme başarıyla tamamlandı.</b>"
+
+#: handlers/users_settings_handlers.py:109
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Bu kullanıcı mevcut değil. Lütfen ID'yi kontrol edin.</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
 msgstr ""
-"ℹ <b>Kullanıcı Bilgileri:</b>\n"
+"📋 <b>Kullanıcı Bilgi Profili</b>\n"
 "\n"
-"🆔 <b>Sayısal ID:</b> <code>{user_id}</code>\n"
+"🆔 <b>Kullanıcı ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Bakiye:</b> <code>{balance:,} Toman</code>\n"
-"⛓ <b>Referans Sayısı:</b> <code>{referrals_count}</code>\n"
+"🤝 <b>Yönlendirmeler:</b> <code>{referrals_count}</code>"
 
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Bu kullanıcı mevcut değil. Lütfen ID'yi kontrol edin.</b>"

@@ -2,120 +2,125 @@
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 17:06+0330\n"
-"PO-Revision-Date: 2025-11-29 12:29+0330\n"
+"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
 "Language-Team: uk <LL@li.org>\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: buttons/inline_buttons.py:62
+# --- 🎛 Inline Buttons ---
+#: buttons/inline_buttons.py:64
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "➖ Видалити канал"
 
-#: buttons/inline_buttons.py:69
+#: buttons/inline_buttons.py:70
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ Додати канал"
 
-#: buttons/inline_buttons.py:107
+#: buttons/inline_buttons.py:101
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "Підтвердити участь ✅"
 
-#: buttons/inline_buttons.py:115
+#: buttons/inline_buttons.py:108
 msgid "BOT_STATS_BUTTON"
 msgstr "👥 Статистика бота"
 
-#: buttons/inline_buttons.py:118
+#: buttons/inline_buttons.py:110
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👨🏻‍💻 Управління адміністраторами"
 
-#: buttons/inline_buttons.py:119
+#: buttons/inline_buttons.py:112
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👀 Управління користувачами"
 
-#: buttons/inline_buttons.py:122
+#: buttons/inline_buttons.py:114
 msgid "SEND_PANEL_BUTTON"
 msgstr "📨 Розділ розсилки"
 
-#: buttons/inline_buttons.py:123
+#: buttons/inline_buttons.py:116
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔐 Управління каналами"
 
-#: buttons/inline_buttons.py:126
+#: buttons/inline_buttons.py:118
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ Налаштування"
 
-#: buttons/inline_buttons.py:135
+#: buttons/inline_buttons.py:125
 msgid "ADD_ADMIN_BUTTON"
 msgstr "➕ Додати адміністратора"
 
-#: buttons/inline_buttons.py:136
+#: buttons/inline_buttons.py:127
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "➖ Видалити адміністратора"
 
-#: buttons/inline_buttons.py:139
+#: buttons/inline_buttons.py:129
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "👁 Показати адміністраторів"
 
-#: buttons/inline_buttons.py:151
+#: buttons/inline_buttons.py:137
 msgid "BAN_USER_BUTTON"
 msgstr "❌ Заблокувати користувача"
 
-#: buttons/inline_buttons.py:152
+#: buttons/inline_buttons.py:139
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ Розблокувати користувача"
 
-#: buttons/inline_buttons.py:155
+#: buttons/inline_buttons.py:142
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "👀 Інформація про користувача"
 
-#: buttons/inline_buttons.py:158
+#: buttons/inline_buttons.py:144
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "🔋 Збільшити баланс користувача"
 
-#: buttons/inline_buttons.py:159
+#: buttons/inline_buttons.py:146
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "🪫 Зменшити баланс користувача"
 
-#: buttons/inline_buttons.py:171
+#: buttons/inline_buttons.py:153
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📩 Повідомлення користувачу"
 
-#: buttons/inline_buttons.py:172
+#: buttons/inline_buttons.py:155
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "📩 Повідомлення користувачам"
 
-#: buttons/inline_buttons.py:175
+#: buttons/inline_buttons.py:157
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "⏩ Переслати користувачу"
 
-#: buttons/inline_buttons.py:176
+#: buttons/inline_buttons.py:159
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "⏩ Переслати користувачам"
 
-#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
+#: buttons/inline_buttons.py:167
 msgid "BACK_BUTTON"
 msgstr "📍 Назад"
 
-#: buttons/inline_buttons.py:200
+#: buttons/inline_buttons.py:174
+msgid "BACK_BUTTON"
+msgstr "📍 Назад"
+
+#: buttons/inline_buttons.py:180
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "⁉ Зрозуміло"
 
-#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
+# --- 📝 Text Buttons ---
+#: buttons/text_buttons.py:10
 msgid "ADD_BOT_TO_GROUP"
 msgstr "➕ Додати бота до групи"
 
-#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
+#: buttons/text_buttons.py:13
 msgid "CHANGE_COUNTRY_SETTING"
 msgstr "⚙️ Змінити налаштування мови"
 
@@ -123,11 +128,11 @@ msgstr "⚙️ Змінити налаштування мови"
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
 msgstr "➕ Додати до групи"
 
+# --- 🔧 Functions & Handlers Messages ---
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
 msgstr ""
-"🗑 <b>Наступний канал було видалено з системи, оскільки бота було видалено"
-" з адміністраторів:</b>\n"
+"🗑 <b>Наступний канал було видалено з системи, оскільки бота було видалено з адміністраторів:</b>\n"
 "\n"
 "🆔 <b>ID:</b> <code>{channel_id}</code>\n"
 "📛 <b>Назва:</b> <code>{channel_name}</code>\n"
@@ -136,38 +141,45 @@ msgstr ""
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
 msgstr ""
-"⚠ <b>Для використання бота ви повинні приєднатися до наступних "
-"каналів:</b>"
+"⚠ <b>Для використання бота ви повинні приєднатися до наступних каналів:</b>"
 
-#: functions/download_task.py:188 functions/download_task.py:193
+#: functions/download_task.py:194
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>Медіа для завантаження не знайдено</b> 👀"
 
-#: functions/download_task.py:200 functions/download_task.py:300
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:128
+#: functions/download_task.py:202
+msgid "YOUTUBE_COOKIE_EXPIRED"
+msgstr ""
+
+#: functions/download_task.py:207
+msgid "MEDIA_NOT_FOUND"
+msgstr "✨ <b>Медіа для завантаження не знайдено</b> 👀"
+
+#: functions/download_task.py:214
 msgid "ERROR"
 msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
 
-#: functions/download_task.py:210
+#: functions/download_task.py:224
 msgid "UPLOADING"
 msgstr "📤 <b>Завантаження...</b>"
 
-#: functions/download_task.py:214
+#: functions/download_task.py:228
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}{description}🚀 <i>Завантажено через</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+"{title}\n"
+"{description}\n"
+"🚀 <i>Завантажено через</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:321
+#: functions/download_task.py:314
+msgid "ERROR"
+msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
+
+#: functions/download_task.py:335
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"🚫 <b>Через наявність неприйнятного контенту відправлені медіа будуть "
-"видалені через <code>{DELETE_MEDIA_TIME_LIMIT}</code> секунд, будь ласка,"
-" збережіть їх де-небудь</b>"
+"🚫 <b>Через наявність неприйнятного контенту відправлені медіа будуть видалені через <code>{DELETE_MEDIA_TIME_LIMIT}</code> секунд, будь ласка, збережіть їх де-небудь</b>"
 
-#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
-#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+#: handlers/admin_settings_handlers.py:24
 msgid "SELECT"
 msgstr "⭕️ <b>Виберіть опцію:</b> 👇"
 
@@ -178,11 +190,10 @@ msgstr ""
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
-#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
-#: handlers/users_settings_handlers.py:32
-#: handlers/users_settings_handlers.py:44
-#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
+
+#: handlers/admin_settings_handlers.py:68
 msgid "ENTER_USER_ID"
 msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
 
@@ -191,21 +202,20 @@ msgid "ADMIN_PANEL"
 msgstr "💢 <b>Ласкаво просимо до панелі адміністратора</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:122
 msgid "ADDED"
 msgstr "✅ <b>Успішно додано</b>"
 
 #: handlers/admin_settings_handlers.py:109
-#: handlers/admin_settings_handlers.py:133
-#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
-#: handlers/users_settings_handlers.py:109
-#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
 msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129
 msgid "DELETED"
 msgstr "❌ <b>Успішно видалено</b>"
+
+#: handlers/admin_settings_handlers.py:133
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
@@ -219,7 +229,18 @@ msgstr "📍 <b>Не вдалося завантажити файл</b>"
 msgid "INVALID_FILE_TYPE"
 msgstr "📍 <b>Недійсний тип файлу</b>"
 
-#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
+#: handlers/admin_settings_handlers.py:170
+msgid "ADDED"
+msgstr "✅ <b>Успішно додано</b>"
+
+#: handlers/back_handlers.py:20
+msgid "BACKED"
+msgstr "🔙 <b>Повернення виконано</b>"
+
+#: handlers/back_handlers.py:33
+msgid "BACKED"
+msgstr "🔙 <b>Повернення виконано</b>"
+
 #: handlers/back_handlers.py:46
 msgid "BACKED"
 msgstr "🔙 <b>Повернення виконано</b>"
@@ -236,28 +257,68 @@ msgstr ""
 "📅 <b>Користувачів за 7 днів:</b> <code>{users_7day:,}</code>\n"
 "📆 <b>Користувачів за 30 днів:</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+#: handlers/cancel_handlers.py:17
 msgid "CANCELED"
 msgstr "❤️ <b>Операцію успішно скасовано</b>"
 
-#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
+#: handlers/cancel_handlers.py:19
+msgid "ERROR"
+msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
+
+#: handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "❤️ <b>Операцію успішно скасовано</b>"
+
+#: handlers/cancel_handlers.py:33
+msgid "ERROR"
+msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
+
+#: handlers/channels_settings.py:28
+msgid "SELECT"
+msgstr "⭕️ <b>Виберіть опцію:</b> 👇"
+
+#: handlers/channels_settings.py:42
 msgid "SHOW_REGION"
 msgstr "⭕️ <b>Виберіть вашу мову:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:127
+#: handlers/channels_settings.py:63
 msgid "ADD_CHANNEL"
 msgstr ""
-"📌 <b>Спочатку зробіть бота адміністратором каналу, потім перешліть "
-"повідомлення з каналу</b>"
+"📌 <b>Спочатку зробіть бота адміністратором каналу, потім перешліть повідомлення з каналу</b>"
+
+#: handlers/channels_settings.py:82
+msgid "DELETED"
+msgstr "❌ <b>Успішно видалено</b>"
+
+#: handlers/channels_settings.py:84
+msgid "ERROR"
+msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
+
+#: handlers/channels_settings.py:103
+msgid "ADD_CHANNEL"
+msgstr ""
+"📌 <b>Спочатку зробіть бота адміністратором каналу, потім перешліть повідомлення з каналу</b>"
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
 msgstr "🤖 <b>Бот не є адміністратором каналу</b>"
 
+#: handlers/channels_settings.py:122
+msgid "ADDED"
+msgstr "✅ <b>Успішно додано</b>"
+
 #: handlers/channels_settings.py:124
 msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠ <b>Цей канал вже зареєстровано</b>"
+
+#: handlers/channels_settings.py:127
+msgid "ADD_CHANNEL"
+msgstr ""
+"📌 <b>Спочатку зробіть бота адміністратором каналу, потім перешліть повідомлення з каналу</b>"
+
+#: handlers/channels_settings.py:128
+msgid "ERROR"
+msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
 
 #: handlers/channels_settings.py:158
 msgid "YOU_LEFT_FROM_CHANNEL"
@@ -267,12 +328,23 @@ msgstr "⚠ <b>Ви покинули канал: {channel_name}</b>"
 msgid "LANGUAGE_SELECTED"
 msgstr "✅ Мову вибрано"
 
-#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
-#: handlers/check_user_handler.py:80
+#: handlers/check_user_handler.py:40
 msgid "START_MENU"
 msgstr ""
-"<b>Привіт, просто скопіюйте посилання того, що хочете завантажити, і "
-"надішліть сюди ❤️</b>\n"
+"<b>Привіт, просто скопіюйте посилання того, що хочете завантажити, і надішліть сюди ❤️</b>\n"
+"\n"
+"<b>Підтримувані платформи:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
+
+#: handlers/check_user_handler.py:48
+msgid "START_MENU"
+msgstr ""
+"<b>Привіт, просто скопіюйте посилання того, що хочете завантажити, і надішліть сюди ❤️</b>\n"
 "\n"
 "<b>Підтримувані платформи:</b>\n"
 "📷 Instagram\n"
@@ -286,7 +358,20 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>Налаштування</b>"
 
-#: handlers/download_media_handlers.py:47
+#: handlers/check_user_handler.py:80
+msgid "START_MENU"
+msgstr ""
+"<b>Привіт, просто скопіюйте посилання того, що хочете завантажити, і надішліть сюди ❤️</b>\n"
+"\n"
+"<b>Підтримувані платформи:</b>\n"
+"📷 Instagram\n"
+"🎵 SoundCloud\n"
+"🎬 TikTok\n"
+"📌 Pinterest\n"
+"🐦 Twitter/X\n"
+"▶️ YouTube"
+
+#: handlers/download_media_handlers.py:45
 msgid "SEND_PLATFORM_URL"
 msgstr ""
 "🔗 <b>Будь ласка, надішліть URL платформи</b>\n"
@@ -300,40 +385,110 @@ msgstr ""
 "▶️ YouTube"
 
 #: handlers/download_media_handlers.py:58
-#: handlers/download_media_handlers.py:100
 msgid "PLEASE_START_BOT"
 msgstr "⚠ <b>Користувач повинен спочатку запустити бота</b>"
 
-#: handlers/download_media_handlers.py:88
+#: handlers/download_media_handlers.py:92
 msgid "PLEASE_WAIT"
 msgstr "⏳ <b>Будь ласка, зачекайте...</b>"
+
+#: handlers/download_media_handlers.py:104
+msgid "PLEASE_START_BOT"
+msgstr "⚠ <b>Користувач повинен спочатку запустити бота</b>"
+
+#: handlers/main_menu_handlers.py:19
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "⚙️ Змінити налаштування мови"
+
+#: handlers/main_menu_handlers.py:22
+msgid "SHOW_REGION"
+msgstr "⭕️ <b>Виберіть вашу мову:</b> 👇"
+
+#: handlers/main_menu_handlers.py:36
+msgid "ADD_BOT_TO_GROUP"
+msgstr "➕ Додати бота до групи"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
 msgstr "📌 <b>Щоб додати бота до групи, натисніть кнопку нижче:</b>"
 
-#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+#: handlers/send_message_settings.py:24
+msgid "SELECT"
+msgstr "⭕️ <b>Виберіть опцію:</b> 👇"
+
+#: handlers/send_message_settings.py:35
 msgid "ENTER_MESSAGE"
 msgstr "💎 <b>Будь ласка, надішліть ваше повідомлення</b>"
+
+#: handlers/send_message_settings.py:47
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
+
+#: handlers/send_message_settings.py:59
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
+
+#: handlers/send_message_settings.py:71
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
 msgstr "📌 <b>Відправка...</b>"
 
-#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
+#: handlers/send_message_settings.py:111
 msgid "MESSAGE_SENDED"
 msgstr ""
-"✅ <b>Ваше повідомлення успішно відправлено</b> "
-"<code>{success_num:,}</code> <b>користувачам</b>."
+"✅ <b>Ваше повідомлення успішно відправлено</b> <code>{success_num:,}</code> <b>користувачам</b>."
+
+#: handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💎 <b>Будь ласка, надішліть ваше повідомлення</b>"
+
+#: handlers/send_message_settings.py:141
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
+
+#: handlers/send_message_settings.py:167
+msgid "MESSAGE_SENDED"
+msgstr ""
+"✅ <b>Ваше повідомлення успішно відправлено</b> <code>{success_num:,}</code> <b>користувачам</b>."
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
 msgstr "🧶 <b>Повідомлення не відправлено, ймовірно, користувач заблокував бота</b>"
 
+#: handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "⭕️ <b>Виберіть опцію:</b> 👇"
+
+#: handlers/users_settings_handlers.py:32
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
+
+#: handlers/users_settings_handlers.py:44
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
+
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
+
 #: handlers/users_settings_handlers.py:81
+msgid "UPDATED"
+msgstr "💥 <b>Оновлення виконано</b>"
+
+#: handlers/users_settings_handlers.py:85
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
+
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
 msgstr "💥 <b>Оновлення виконано</b>"
+
+#: handlers/users_settings_handlers.py:109
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
@@ -344,123 +499,6 @@ msgstr ""
 "💰 <b>Баланс:</b> <code>{balance:,} Томан</code>\n"
 "⛓ <b>Кількість рефералів:</b> <code>{referrals_count}</code>\n"
 
-#~ msgid "CHANGE_RULES_TEXT_BUTTON"
-#~ msgstr "📌 Налаштування текстів"
-
-#~ msgid "CHANGE_HELP_TEXT_BUTTON"
-#~ msgstr "📌 Налаштування текстів"
-
-#~ msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-#~ msgstr "➕ Додати канал"
-
-#~ msgid "CHANGE_START_MENU_TEXT_BUTTON"
-#~ msgstr "📌 Налаштування інформації бота"
-
-#~ msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-#~ msgstr ""
-
-#~ msgid "ACC_BUTTON"
-#~ msgstr "📍 Назад"
-
-#~ msgid "REJECT_BUTTON"
-#~ msgstr "📍 Назад"
-
-#~ msgid "SUPPORT_CHANNEL_URL_BUTTON"
-#~ msgstr "🔐 Управління каналами"
-
-#~ msgid "CONTACT_US"
-#~ msgstr ""
-
-#~ msgid "NEW_UPDATE"
-#~ msgstr "💥 <b>Оновлення виконано</b>"
-
-#~ msgid "NO_YOU"
-#~ msgstr ""
-
-#~ msgid "IS_CREATOR"
-#~ msgstr ""
-
-#~ msgid "USER_EXIST"
-#~ msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"
-
-#~ msgid "ENTER_TEXT"
-#~ msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
-
-#~ msgid "ENTER_VALUE"
-#~ msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
-
-#~ msgid "ENTER_URL"
-#~ msgstr "🔑 <b>Будь ласка, надішліть посилання:</b>"
-
-#~ msgid "ENTER_NUMBER"
-#~ msgstr "🔢 <b>Будь ласка, надішліть числовий ID:</b>"
-
-#~ msgid "TEXT_IS_LONG"
-#~ msgstr ""
-
-#~ msgid "SEND_AMOUNT"
-#~ msgstr ""
-
-#~ msgid "SENDED"
-#~ msgstr "📌 <b>Відправка...</b>"
-
-#~ msgid "RULES"
-#~ msgstr ""
-
-#~ msgid "HELP"
-#~ msgstr ""
-
-#~ msgid "MESSAGE_TO_SUPPORT_TEXT"
-#~ msgstr ""
-
-#~ msgid "ADD_BOT_TO_GROUP"
-#~ msgstr "➕ Додати бота до групи"
-
-#~ msgid "CHANGE_COUNTRY_SETTING"
-#~ msgstr "⚙️ Змінити налаштування країни"
-
-#~ msgid "ADD_TO_GROUP_BUTTON_TEXT"
-#~ msgstr "➕ Додати до групи"
-
-#~ msgid "NO_FILE_ATTACHED_OR_INVALID"
-#~ msgstr "📍 <b>Файл не додано або недійсний</b>"
-
-#~ msgid "FAILED_TO_DOWNLOAD_FILE"
-#~ msgstr "📍 <b>Не вдалося завантажити файл</b>"
-
-#~ msgid "INVALID_FILE_TYPE"
-#~ msgstr "📍 <b>Недійсний тип файлу</b>"
-
-#~ msgid "SHOW_REGION"
-#~ msgstr "⭕️ <b>Виберіть ваш регіон:</b> 👇"
-
-#~ msgid "YOU_LEFT_FROM_CHANNEL"
-#~ msgstr "⚠ <b>Ви покинули канал: {channel_name}</b>"
-
-#~ msgid "LANGUAGE_SELECTED"
-#~ msgstr "✅ Мову вибрано"
-
-#~ msgid "SETTINGS"
-#~ msgstr "⚙️ <b>Налаштування</b>"
-
-#~ msgid "SEND_PLATFORM_URL"
-#~ msgstr ""
-#~ "🔗 <b>Будь ласка, надішліть URL платформи</b>\n"
-#~ "\n"
-#~ "<b>Підтримувані платформи:</b>\n"
-#~ "📷 Instagram\n"
-#~ "🎵 SoundCloud\n"
-#~ "🎬 TikTok\n"
-#~ "📌 Pinterest\n"
-#~ "🐦 Twitter/X\n"
-#~ "▶️ YouTube"
-
-#~ msgid "ADD_TO_GROUP_HELP"
-#~ msgstr "📌 <b>Щоб додати бота до групи, натисніть кнопку нижче:</b>"
-
-#~ msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-#~ msgstr "📌 Налаштування інформації бота"
-
-#~ msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-#~ msgstr "📌 Налаштування текстів"
-
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Цієї особи немає в списку, будь ласка, перевірте</b>"

@@ -2,13 +2,13 @@
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 17:06+0330\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ar\n"
 "Language-Team: ar <LL@li.org>\n"
@@ -18,9 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
+# --- 🎛 أزرار داخل السطر (Inline Buttons) ---
 #: buttons/inline_buttons.py:62
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr "➖ حذف القناة"
+msgstr "🗑 حذف القناة"
 
 #: buttons/inline_buttons.py:69
 msgid "ADD_CHANNEL_BUTTON"
@@ -28,27 +29,27 @@ msgstr "➕ إضافة قناة"
 
 #: buttons/inline_buttons.py:107
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr "تأكيد العضوية ✅"
+msgstr "✅ تأكيد العضوية"
 
 #: buttons/inline_buttons.py:115
 msgid "BOT_STATS_BUTTON"
-msgstr "👥 إحصائيات البوت"
+msgstr "📊 إحصائيات البوت"
 
 #: buttons/inline_buttons.py:118
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr "👨🏻‍💻 إدارة المشرفين"
+msgstr "👑 لوحة المشرفين"
 
 #: buttons/inline_buttons.py:119
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr "👀 إدارة المستخدمين"
+msgstr "👤 لوحة المستخدم"
 
 #: buttons/inline_buttons.py:122
 msgid "SEND_PANEL_BUTTON"
-msgstr "📨 قسم البث"
+msgstr "📢 لوحة البث العام"
 
 #: buttons/inline_buttons.py:123
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr "🔐 إدارة القنوات"
+msgstr "🔗 لوحة القنوات"
 
 #: buttons/inline_buttons.py:126
 msgid "CHANGE_CONFIGS_BUTTON"
@@ -56,19 +57,19 @@ msgstr "⚙️ الإعدادات"
 
 #: buttons/inline_buttons.py:135
 msgid "ADD_ADMIN_BUTTON"
-msgstr "➕ إضافة مشرف"
+msgstr "👑 إضافة مشرف"
 
 #: buttons/inline_buttons.py:136
 msgid "DELETE_ADMIN_BUTTON"
-msgstr "➖ حذف مشرف"
+msgstr "🗑 حذف مشرف"
 
 #: buttons/inline_buttons.py:139
 msgid "SHOW_ADMINS_BUTTON"
-msgstr "👁 عرض المشرفين"
+msgstr "📋 عرض المشرفين"
 
 #: buttons/inline_buttons.py:151
 msgid "BAN_USER_BUTTON"
-msgstr "❌ حظر مستخدم"
+msgstr "⛔️ حظر مستخدم"
 
 #: buttons/inline_buttons.py:152
 msgid "UNBAN_USER_BUTTON"
@@ -76,263 +77,432 @@ msgstr "✅ إلغاء حظر مستخدم"
 
 #: buttons/inline_buttons.py:155
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr "👀 تفاصيل المستخدم"
+msgstr "📄 تفاصيل المستخدم"
 
 #: buttons/inline_buttons.py:158
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr "🔋 زيادة رصيد المستخدم"
+msgstr "💎 زيادة الرصيد"
 
 #: buttons/inline_buttons.py:159
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr "🪫 تقليل رصيد المستخدم"
+msgstr "📉 تقليل الرصيد"
 
 #: buttons/inline_buttons.py:171
 msgid "SEND_TO_USER_BUTTON"
-msgstr "📩 رسالة للمستخدم"
+msgstr "📤 إرسال لمستخدم"
 
 #: buttons/inline_buttons.py:172
 msgid "SEND_TO_USERS_BUTTON"
-msgstr "📩 رسالة للمستخدمين"
+msgstr "🌍 إرسال لجميع المستخدمين"
 
 #: buttons/inline_buttons.py:175
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr "⏩ إعادة توجيه للمستخدم"
+msgstr "↪️ إعادة توجيه لمستخدم"
 
 #: buttons/inline_buttons.py:176
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr "⏩ إعادة توجيه للمستخدمين"
+msgstr "🔄 إعادة توجيه لجميع المستخدمين"
 
-#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
+#: buttons/inline_buttons.py:187
 msgid "BACK_BUTTON"
-msgstr "📍 رجوع"
+msgstr "🔙 رجوع"
+
+#: buttons/inline_buttons.py:194
+msgid "BACK_BUTTON"
+msgstr "🔙 رجوع"
 
 #: buttons/inline_buttons.py:200
 msgid "I_UNDERSTAND_BUTTON"
-msgstr "⁉ فهمت"
+msgstr "🤔 فهمت"
 
-#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
+# --- 📝 أزرار نصية (Text Buttons) ---
+#: buttons/text_buttons.py:10
 msgid "ADD_BOT_TO_GROUP"
-msgstr "➕ إضافة البوت للمجموعة"
+msgstr "🤖 إضافة البوت للمجموعة"
 
-#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
+#: buttons/text_buttons.py:13
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ تغيير إعدادات اللغة"
+msgstr "🌐 إعدادات اللغة"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
 msgstr "➕ إضافة للمجموعة"
 
+# --- 🔧 رسائل الدوال والمعالجات ---
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
 msgstr ""
-"🗑 <b>تمت إزالة القناة التالية من النظام لأن البوت تمت إزالته من المشرفين:</b>\n"
+"🗑 <b>تمت إزالة قناة من النظام لأن البوت أُزيل من قائمة مشرفيها.</b>\n"
 "\n"
-"🆔 <b>المعرف:</b> <code>{channel_id}</code>\n"
+"🆔 <b>معرف القناة:</b> <code>{channel_id}</code>\n"
 "📛 <b>العنوان:</b> <code>{channel_name}</code>\n"
-"🔗 <b>الرابط:</b> <a href='{channel_url}'>الدخول للقناة</a>\n"
+"🔗 <b>الرابط:</b> <a href='{channel_url}'>فتح القناة</a>\n"
 
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
-msgstr "⚠ <b>لاستخدام البوت، يجب عليك الانضمام للقنوات التالية:</b>"
+msgstr "⚠️ <b>لمواصلة استخدام البوت، يرجى الانضمام إلى قنواتنا الرسمية:</b>"
 
-#: functions/download_task.py:188 functions/download_task.py:193
+#: functions/download_task.py:188
 msgid "MEDIA_NOT_FOUND"
-msgstr "✨ <b>لم يتم العثور على وسائط للتحميل</b> 👀"
+msgstr "🔍 <b>لم يتم العثور على وسائط للتحميل. يرجى التحقق من الرابط والمحاولة مرة أخرى.</b>"
 
-#: functions/download_task.py:200 functions/download_task.py:300
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:128
+#: functions/download_task.py:193
+msgid "MEDIA_NOT_FOUND"
+msgstr "🔍 <b>لم يتم العثور على وسائط للتحميل. يرجى التحقق من الرابط والمحاولة مرة أخرى.</b>"
+
+#: functions/download_task.py:200
 msgid "ERROR"
-msgstr "📍 <b>حدث خطأ، يرجى المحاولة مرة أخرى لاحقاً</b>"
+msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
 
 #: functions/download_task.py:210
 msgid "UPLOADING"
-msgstr "📤 <b>جاري الرفع...</b>"
+msgstr "📤 <b>جاري رفع الوسائط الخاصة بك... يرجى الانتظار.</b>"
 
 #: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}{description}🚀 <i>تم التحميل بواسطة</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+"{title}\n"
+"{description}\n"
+"✨ <i>تم التحميل بواسطة</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:300
+msgid "ERROR"
+msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
 
 #: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"🚫 <b>بسبب وجود محتوى غير مناسب، سيتم حذف الوسائط المرسلة خلال "
-"<code>{DELETE_MEDIA_TIME_LIMIT}</code> ثانية، يرجى حفظها في مكان ما</b>"
+"⚠️ <b>بسبب سياسة المحتوى، سيتم حذف هذه الوسائط خلال <code>{DELETE_MEDIA_TIME_LIMIT}</code> ثانية. يرجى حفظها في مكان آخر إذا لزم الأمر.</b>"
 
-#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
-#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+#: handlers/admin_settings_handlers.py:24
 msgid "SELECT"
-msgstr "⭕️ <b>اختر خياراً:</b> 👇"
+msgstr "📌 <b>يرجى اختيار خيار:</b> 👇"
 
 #: handlers/admin_settings_handlers.py:38
 msgid "SHOW_ADMINS"
 msgstr ""
-"👥 <b>قائمة مشرفي البوت:</b>\n"
+"👑 <b>قائمة مشرفي البوت:</b>\n"
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
-#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
-#: handlers/users_settings_handlers.py:32
-#: handlers/users_settings_handlers.py:44
-#: handlers/users_settings_handlers.py:56
 msgid "ENTER_USER_ID"
-msgstr "🔢 <b>يرجى إرسال المعرف الرقمي:</b>"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
+
+#: handlers/admin_settings_handlers.py:68
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
 
 #: handlers/admin_settings_handlers.py:85
 msgid "ADMIN_PANEL"
-msgstr "💢 <b>مرحباً بك في لوحة الإدارة</b>"
+msgstr "🎛 <b>مرحباً بك في لوحة التحكم الإدارية.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:122
 msgid "ADDED"
-msgstr "✅ <b>تمت الإضافة بنجاح</b>"
+msgstr "✅ <b>تمت الإضافة بنجاح.</b>"
 
 #: handlers/admin_settings_handlers.py:109
-#: handlers/admin_settings_handlers.py:133
-#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
-#: handlers/users_settings_handlers.py:109
-#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
-msgstr "👤 <b>هذا الشخص غير موجود في القائمة، يرجى التحقق</b>"
+msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129
 msgid "DELETED"
-msgstr "❌ <b>تم الحذف بنجاح</b>"
+msgstr "🗑 <b>تم الحذف بنجاح.</b>"
+
+#: handlers/admin_settings_handlers.py:133
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr "📍 <b>لم يتم إرفاق ملف أو الملف غير صالح</b>"
+msgstr "📁 <b>لم يتم إرفاق ملف صالح. يرجى المحاولة مرة أخرى.</b>"
 
 #: handlers/admin_settings_handlers.py:152
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr "📍 <b>فشل تحميل الملف</b>"
+msgstr "❌ <b>فشل تحميل الملف. يرجى التحقق من المصدر.</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr "📍 <b>نوع الملف غير صالح</b>"
+msgstr "🚫 <b>نوع الملف غير صالح. يرجى رفع تنسيق مدعوم.</b>"
 
-#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
+#: handlers/admin_settings_handlers.py:170
+msgid "ADDED"
+msgstr "✅ <b>تمت الإضافة بنجاح.</b>"
+
+#: handlers/back_handlers.py:20
+msgid "BACKED"
+msgstr "🔙 <b>تم العودة إلى القائمة السابقة.</b>"
+
+#: handlers/back_handlers.py:33
+msgid "BACKED"
+msgstr "🔙 <b>تم العودة إلى القائمة السابقة.</b>"
+
 #: handlers/back_handlers.py:46
 msgid "BACKED"
-msgstr "🔙 <b>تمت العودة</b>"
+msgstr "🔙 <b>تم العودة إلى القائمة السابقة.</b>"
 
 #: handlers/bot_stats_handlers.py:39
 msgid "BOT_STATS"
 msgstr ""
-"📊 <b>إحصائيات البوت الشاملة</b>\n"
+"📈 <b>لوحة إحصائيات البوت</b>\n"
 "\n"
-"🫂 <b>إجمالي المستخدمين:</b> <code>{all_users:,}</code>\n"
-"🔐 <b>القنوات المقفلة:</b> <code>{channels:,}</code>\n"
-"📥 <b>التحميلات اليوم:</b> <code>{downloads_today:,}</code>\n"
-"👤 <b>المستخدمون اليوم:</b> <code>{users_today:,}</code>\n"
-"📅 <b>المستخدمون آخر 7 أيام:</b> <code>{users_7day:,}</code>\n"
-"📆 <b>المستخدمون آخر 30 يوماً:</b> <code>{users_30day:,}</code>\n"
+"👥 <b>إجمالي المستخدمين:</b> <code>{all_users:,}</code>\n"
+"🔗 <b>القنوات المقفلة:</b> <code>{channels:,}</code>\n"
+"⬇️ <b>التحميلات اليوم:</b> <code>{downloads_today:,}</code>\n"
+"🆕 <b>المستخدمون الجدد اليوم:</b> <code>{users_today:,}</code>\n"
+"📅 <b>المستخدمون (آخر 7 أيام):</b> <code>{users_7day:,}</code>\n"
+"🗓 <b>المستخدمون (آخر 30 يوماً):</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+#: handlers/cancel_handlers.py:17
 msgid "CANCELED"
-msgstr "❤️ <b>تم إلغاء العملية بنجاح</b>"
+msgstr "🛑 <b>تم إلغاء العملية بنجاح.</b>"
 
-#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
+#: handlers/cancel_handlers.py:19
+msgid "ERROR"
+msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
+
+#: handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "🛑 <b>تم إلغاء العملية بنجاح.</b>"
+
+#: handlers/cancel_handlers.py:33
+msgid "ERROR"
+msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
+
+#: handlers/channels_settings.py:28
+msgid "SELECT"
+msgstr "📌 <b>يرجى اختيار خيار:</b> 👇"
+
+#: handlers/channels_settings.py:42
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>اختر لغتك:</b> 👇"
+msgstr "🌐 <b>يرجى اختيار اللغة المفضلة لديك:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:127
+#: handlers/channels_settings.py:63
 msgid "ADD_CHANNEL"
-msgstr ""
-"📌 <b>أولاً اجعل البوت مشرفاً على القناة، ثم أعد توجيه رسالة من القناة</b>"
+msgstr "📌 <b>الخطوة 1:</b> اجعل البوت مشرفاً في قناتك.\n<b>الخطوة 2:</b> أعد توجيه أي رسالة من تلك القناة إلى هنا."
+
+#: handlers/channels_settings.py:82
+msgid "DELETED"
+msgstr "🗑 <b>تم الحذف بنجاح.</b>"
+
+#: handlers/channels_settings.py:84
+msgid "ERROR"
+msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
+
+#: handlers/channels_settings.py:103
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>الخطوة 1:</b> اجعل البوت مشرفاً في قناتك.\n<b>الخطوة 2:</b> أعد توجيه أي رسالة من تلك القناة إلى هنا."
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>البوت ليس مشرفاً في القناة</b>"
+msgstr "🤖 <b>البوت ليس مشرفاً في هذه القناة. يرجى منحه صلاحيات المشرف أولاً.</b>"
+
+#: handlers/channels_settings.py:122
+msgid "ADDED"
+msgstr "✅ <b>تمت الإضافة بنجاح.</b>"
 
 #: handlers/channels_settings.py:124
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr "⚠ <b>هذه القناة مسجلة بالفعل</b>"
+msgstr "⚠️ <b>هذه القناة مسجلة بالفعل في النظام.</b>"
+
+#: handlers/channels_settings.py:127
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>الخطوة 1:</b> اجعل البوت مشرفاً في قناتك.\n<b>الخطوة 2:</b> أعد توجيه أي رسالة من تلك القناة إلى هنا."
+
+#: handlers/channels_settings.py:128
+msgid "ERROR"
+msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
 
 #: handlers/channels_settings.py:158
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr "⚠ <b>لقد تركت القناة: {channel_name}</b>"
+msgstr "🚪 <b>لقد تركت القناة:</b> <code>{channel_name}</code>"
 
 #: handlers/check_user_handler.py:36
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ تم اختيار اللغة"
+msgstr "✅ <b>تم حفظ تفضيل اللغة بنجاح!</b>"
 
-#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
-#: handlers/check_user_handler.py:80
+#: handlers/check_user_handler.py:40
 msgid "START_MENU"
 msgstr ""
-"<b>مرحباً، فقط انسخ رابط ما تريد تحميله وأرسله هنا ❤️</b>\n"
+"👋 <b>مرحباً، عزيزي المستخدم!</b> ❤️\n"
 "\n"
-"<b>المنصات المدعومة:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"ببساطة <b>انسخ وأرسل</b> رابط المحتوى الذي تريده، وسأقوم بتحميله لك!\n"
+"\n"
+"<b>📢 المنصات المدعومة:</b>\n"
+"• 📷 إنستجرام\n"
+"• 🎵 ساوندكلاود\n"
+"• 🎬 تيك توك\n"
+"• 📌 بنترست\n"
+"• 🐦 تويتر / إكس\n"
+"• ▶️ يوتيوب\n"
+"\n"
+"<i>ابدأ بإرسال رابط...</i>"
+
+#: handlers/check_user_handler.py:48
+msgid "START_MENU"
+msgstr ""
+"👋 <b>مرحباً، عزيزي المستخدم!</b> ❤️\n"
+"\n"
+"ببساطة <b>انسخ وأرسل</b> رابط المحتوى الذي تريده، وسأقوم بتحميله لك!\n"
+"\n"
+"<b>📢 المنصات المدعومة:</b>\n"
+"• 📷 إنستجرام\n"
+"• 🎵 ساوندكلاود\n"
+"• 🎬 تيك توك\n"
+"• 📌 بنترست\n"
+"• 🐦 تويتر / إكس\n"
+"• ▶️ يوتيوب\n"
+"\n"
+"<i>ابدأ بإرسال رابط...</i>"
 
 #: handlers/check_user_handler.py:69
 msgid "SETTINGS"
-msgstr "⚙️ <b>الإعدادات</b>"
+msgstr "⚙️ <b>لوحة إعدادات المستخدم</b>"
+
+#: handlers/check_user_handler.py:80
+msgid "START_MENU"
+msgstr ""
+"👋 <b>مرحباً، عزيزي المستخدم!</b> ❤️\n"
+"\n"
+"ببساطة <b>انسخ وأرسل</b> رابط المحتوى الذي تريده، وسأقوم بتحميله لك!\n"
+"\n"
+"<b>📢 المنصات المدعومة:</b>\n"
+"• 📷 إنستجرام\n"
+"• 🎵 ساوندكلاود\n"
+"• 🎬 تيك توك\n"
+"• 📌 بنترست\n"
+"• 🐦 تويتر / إكس\n"
+"• ▶️ يوتيوب\n"
+"\n"
+"<i>ابدأ بإرسال رابط...</i>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
 msgstr ""
-"🔗 <b>يرجى إرسال رابط المنصة</b>\n"
+"🔗 <b>يرجى إرسال رابط صالح من إحدى المنصات المدعومة.</b>\n"
 "\n"
-"<b>المنصات المدعومة:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"<b>✅ المنصات المدعومة:</b>\n"
+"• 📷 إنستجرام\n"
+"• 🎵 ساوندكلاود\n"
+"• 🎬 تيك توك\n"
+"• 📌 بنترست\n"
+"• 🐦 تويتر / إكس\n"
+"• ▶️ يوتيوب\n"
+"\n"
+"<i>ما عليك سوى لصق الرابط هنا...</i>"
 
 #: handlers/download_media_handlers.py:58
-#: handlers/download_media_handlers.py:100
 msgid "PLEASE_START_BOT"
-msgstr "⚠ <b>يجب على المستخدم بدء البوت أولاً</b>"
+msgstr "🤖 <b>يجب على هذا المستخدم بدء البوت أولاً لاستخدام هذه الميزة.</b>"
 
 #: handlers/download_media_handlers.py:88
 msgid "PLEASE_WAIT"
-msgstr "⏳ <b>يرجى الانتظار...</b>"
+msgstr "⏳ <b>جاري معالجة طلبك... يرجى الانتظار قليلاً.</b>"
+
+#: handlers/download_media_handlers.py:100
+msgid "PLEASE_START_BOT"
+msgstr "🤖 <b>يجب على هذا المستخدم بدء البوت أولاً لاستخدام هذه الميزة.</b>"
+
+#: handlers/main_menu_handlers.py:19
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "🌐 إعدادات اللغة"
+
+#: handlers/main_menu_handlers.py:22
+msgid "SHOW_REGION"
+msgstr "🌐 <b>يرجى اختيار اللغة المفضلة لديك:</b> 👇"
+
+#: handlers/main_menu_handlers.py:36
+msgid "ADD_BOT_TO_GROUP"
+msgstr "🤖 إضافة البوت للمجموعة"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr "📌 <b>لإضافة البوت للمجموعة، اضغط على الزر أدناه:</b>"
+msgstr "📌 <b>لإضافة هذا البوت إلى مجموعتك، ما عليك سوى النقر على الزر أدناه:</b>"
 
-#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+#: handlers/send_message_settings.py:24
+msgid "SELECT"
+msgstr "📌 <b>يرجى اختيار خيار:</b> 👇"
+
+#: handlers/send_message_settings.py:35
 msgid "ENTER_MESSAGE"
-msgstr "💎 <b>يرجى إرسال رسالتك</b>"
+msgstr "💬 <b>يرجى كتابة رسالتك:</b>"
+
+#: handlers/send_message_settings.py:47
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
+
+#: handlers/send_message_settings.py:59
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
+
+#: handlers/send_message_settings.py:71
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
-msgstr "📌 <b>جاري الإرسال...</b>"
+msgstr "📨 <b>جاري إرسال رسالتك... يرجى الانتظار.</b>"
 
-#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
+#: handlers/send_message_settings.py:111
 msgid "MESSAGE_SENDED"
-msgstr ""
-"✅ <b>تم إرسال رسالتك بنجاح إلى</b> <code>{success_num:,}</code> <b>مستخدم</b>."
+msgstr "✅ <b>تم تسليم رسالتك بنجاح إلى <code>{success_num:,}</code> مستخدم.</b>"
+
+#: handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💬 <b>يرجى كتابة رسالتك:</b>"
+
+#: handlers/send_message_settings.py:141
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"
+
+#: handlers/send_message_settings.py:167
+msgid "MESSAGE_SENDED"
+msgstr "✅ <b>تم تسليم رسالتك بنجاح إلى <code>{success_num:,}</code> مستخدم.</b>"
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
-msgstr "🧶 <b>لم يتم إرسال الرسالة، ربما قام المستخدم بحظر البوت</b>"
+msgstr "⚠️ <b>لم يتم تسليم الرسالة (قد يكون المستخدم قد حظر البوت).</b>"
+
+#: handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "📌 <b>يرجى اختيار خيار:</b> 👇"
+
+#: handlers/users_settings_handlers.py:32
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
+
+#: handlers/users_settings_handlers.py:44
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
+
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>يرجى إدخال المعرف الرقمي للمستخدم:</b>"
 
 #: handlers/users_settings_handlers.py:81
+msgid "UPDATED"
+msgstr "✅ <b>تم التحديث بنجاح.</b>"
+
+#: handlers/users_settings_handlers.py:85
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"
+
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
-msgstr "💥 <b>تم التحديث</b>"
+msgstr "✅ <b>تم التحديث بنجاح.</b>"
+
+#: handlers/users_settings_handlers.py:109
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
 msgstr ""
-"ℹ <b>معلومات المستخدم:</b>\n"
+"📋 <b>ملف معلومات المستخدم</b>\n"
 "\n"
-"🆔 <b>المعرف الرقمي:</b> <code>{user_id}</code>\n"
+"🆔 <b>معرف المستخدم:</b> <code>{user_id}</code>\n"
 "💰 <b>الرصيد:</b> <code>{balance:,} تومان</code>\n"
-"⛓ <b>عدد الإحالات:</b> <code>{referrals_count}</code>\n"
+"🤝 <b>الإحالات:</b> <code>{referrals_count}</code>"
 
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"

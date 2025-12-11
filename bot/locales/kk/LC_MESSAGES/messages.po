@@ -1,14 +1,15 @@
+```po
 # Kazakh translations for PROJECT.
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 17:06+0330\n"
-"PO-Revision-Date: 2025-11-29 12:29+0330\n"
+"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: kk\n"
 "Language-Team: kk <LL@li.org>\n"
@@ -18,37 +19,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
+# --- 🎛 Ішкі Түймелер (Inline Buttons) ---
 #: buttons/inline_buttons.py:62
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr "➖ Арна жою"
+msgstr "🗑 Арнаны Жою"
 
 #: buttons/inline_buttons.py:69
 msgid "ADD_CHANNEL_BUTTON"
-msgstr "➕ Арна қосу"
+msgstr "➕ Арна Қосу"
 
 #: buttons/inline_buttons.py:107
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr "Мүшелікті растау ✅"
+msgstr "✅ Мүшелікті Растау"
 
 #: buttons/inline_buttons.py:115
 msgid "BOT_STATS_BUTTON"
-msgstr "👥 Бот статистикасы"
+msgstr "📊 Бот Статистикасы"
 
 #: buttons/inline_buttons.py:118
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr "👨🏻‍💻 Администратор басқаруы"
+msgstr "👑 Админ Панелі"
 
 #: buttons/inline_buttons.py:119
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr "👀 Пайдаланушы басқаруы"
+msgstr "👤 Пайдаланушы Панелі"
 
 #: buttons/inline_buttons.py:122
 msgid "SEND_PANEL_BUTTON"
-msgstr "📨 Жіберу бөлімі"
+msgstr "📢 Жалпы Жіберу Панелі"
 
 #: buttons/inline_buttons.py:123
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr "🔐 Арна басқаруы"
+msgstr "🔗 Арналар Панелі"
 
 #: buttons/inline_buttons.py:126
 msgid "CHANGE_CONFIGS_BUTTON"
@@ -56,362 +58,453 @@ msgstr "⚙️ Баптаулар"
 
 #: buttons/inline_buttons.py:135
 msgid "ADD_ADMIN_BUTTON"
-msgstr "➕ Администратор қосу"
+msgstr "👑 Админ Қосу"
 
 #: buttons/inline_buttons.py:136
 msgid "DELETE_ADMIN_BUTTON"
-msgstr "➖ Администратор жою"
+msgstr "🗑 Админ Жою"
 
 #: buttons/inline_buttons.py:139
 msgid "SHOW_ADMINS_BUTTON"
-msgstr "👁 Администраторларды көрсету"
+msgstr "📋 Админдерді Көру"
 
 #: buttons/inline_buttons.py:151
 msgid "BAN_USER_BUTTON"
-msgstr "❌ Пайдаланушыны бұғаттау"
+msgstr "⛔️ Пайдаланушыны Бандау"
 
 #: buttons/inline_buttons.py:152
 msgid "UNBAN_USER_BUTTON"
-msgstr "✅ Пайдаланушы бұғатын ашу"
+msgstr "✅ Пайдаланушыны Ашу"
 
 #: buttons/inline_buttons.py:155
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr "👀 Пайдаланушы ақпараты"
+msgstr "📄 Пайдаланушы Деректері"
 
 #: buttons/inline_buttons.py:158
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr "🔋 Пайдаланушы балансын арттыру"
+msgstr "💎 Балансты Көбейту"
 
 #: buttons/inline_buttons.py:159
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr "🪫 Пайдаланушы балансын азайту"
+msgstr "📉 Балансты Азайту"
 
 #: buttons/inline_buttons.py:171
 msgid "SEND_TO_USER_BUTTON"
-msgstr "📩 Пайдаланушыға хабарлама"
+msgstr "📤 Пайдаланушыға Жіберу"
 
 #: buttons/inline_buttons.py:172
 msgid "SEND_TO_USERS_BUTTON"
-msgstr "📩 Пайдаланушыларға хабарлама"
+msgstr "🌍 Барлық Пайдаланушыларға Жіберу"
 
 #: buttons/inline_buttons.py:175
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr "⏩ Пайдаланушыға жіберу"
+msgstr "↪️ Пайдаланушыға Жалғау"
 
 #: buttons/inline_buttons.py:176
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr "⏩ Пайдаланушыларға жіберу"
+msgstr "🔄 Барлық Пайдаланушыларға Жалғау"
 
-#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
+#: buttons/inline_buttons.py:187
 msgid "BACK_BUTTON"
-msgstr "📍 Артқа"
+msgstr "🔙 Артқа"
+
+#: buttons/inline_buttons.py:194
+msgid "BACK_BUTTON"
+msgstr "🔙 Артқа"
 
 #: buttons/inline_buttons.py:200
 msgid "I_UNDERSTAND_BUTTON"
-msgstr "⁉ Түсіндім"
+msgstr "🤔 Түсіндім"
 
-#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
+# --- 📝 Мәтін Түймелері (Text Buttons) ---
+#: buttons/text_buttons.py:10
 msgid "ADD_BOT_TO_GROUP"
-msgstr "➕ Ботты топқа қосу"
+msgstr "🤖 Ботты Топқа Қосу"
 
-#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
+#: buttons/text_buttons.py:13
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ Тіл баптауларын өзгерту"
+msgstr "🌐 Тіл Баптаулары"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
-msgstr "➕ Топқа қосу"
+msgstr "➕ Топқа Қосу"
 
+# --- 🔧 Функциялар мен Қабылдағыштар Хабарлары ---
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
 msgstr ""
-"🗑 <b>Келесі арна жүйеден жойылды, өйткені бот әкімшілерден жойылды:</b>\n"
+"🗑 <b>Бот әкімшілер тізімінен шығарылғандықтан, арна жүйеден жойылды.</b>\n"
 "\n"
-"🆔 <b>ID:</b> <code>{channel_id}</code>\n"
+"🆔 <b>Арна ID:</b> <code>{channel_id}</code>\n"
 "📛 <b>Атауы:</b> <code>{channel_name}</code>\n"
-"🔗 <b>Сілтеме:</b> <a href='{channel_url}'>Арнаға кіру</a>\n"
+"🔗 <b>Сілтеме:</b> <a href='{channel_url}'>Арнаға Кіру</a>\n"
 
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
-msgstr "⚠ <b>Ботты пайдалану үшін сіз келесі арналарға қосылуыңыз керек:</b>"
+msgstr "⚠️ <b>Ботты пайдалануды жалғастыру үшін, ресми арналарымызға қосылыңыз:</b>"
 
-#: functions/download_task.py:188 functions/download_task.py:193
+#: functions/download_task.py:188
 msgid "MEDIA_NOT_FOUND"
-msgstr "✨ <b>Жүктеу үшін медиа табылмады</b> 👀"
+msgstr "🔍 <b>Жүктеу үшін медиа табылмады. Сілтемені тексеріп, қайталап көріңіз.</b>"
 
-#: functions/download_task.py:200 functions/download_task.py:300
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:128
+#: functions/download_task.py:193
+msgid "MEDIA_NOT_FOUND"
+msgstr "🔍 <b>Жүктеу үшін медиа табылмады. Сілтемені тексеріп, қайталап көріңіз.</b>"
+
+#: functions/download_task.py:200
 msgid "ERROR"
-msgstr "📍 <b>Қате орын алды, өтінемін кейінірек қайталаңыз</b>"
+msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
 
 #: functions/download_task.py:210
 msgid "UPLOADING"
-msgstr "📤 <b>Жүктелуде...</b>"
+msgstr "📤 <b>Медиаңыз жүктелуде... Өтінеміз, күтіңіз.</b>"
 
 #: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}{description}🚀 <i>Жүктелді</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+"{title}\n"
+"{description}\n"
+"✨ <i>Жүктелді</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:300
+msgid "ERROR"
+msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
 
 #: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"🚫 <b>Қолайсыз медиа болғандықтан, жіберілген медиа "
-"<code>{DELETE_MEDIA_TIME_LIMIT}</code> секундтан кейін жойылады, өтінемін"
-" оларды бір жерде сақтаңыз</b>"
+"⚠️ <b>Мазмұн саясатына байланысты, бұл медиа <code>{DELETE_MEDIA_TIME_LIMIT}</code> секундтан кейін жойылады. Қажет болса, оны басқа жерде сақтаңыз.</b>"
 
-#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
-#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+#: handlers/admin_settings_handlers.py:24
 msgid "SELECT"
-msgstr "⭕️ <b>Опция таңдаңыз:</b> 👇"
+msgstr "📌 <b>Өтінеміз, опция таңдаңыз:</b> 👇"
 
 #: handlers/admin_settings_handlers.py:38
 msgid "SHOW_ADMINS"
 msgstr ""
-"👥 <b>Бот әкімшілерінің тізімі:</b>\n"
+"👑 <b>Бот Админдерінің Тізімі:</b>\n"
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
-#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
-#: handlers/users_settings_handlers.py:32
-#: handlers/users_settings_handlers.py:44
-#: handlers/users_settings_handlers.py:56
 msgid "ENTER_USER_ID"
-msgstr "🔢 <b>Өтінемін сандық ID жіберіңіз:</b>"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
+
+#: handlers/admin_settings_handlers.py:68
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
 
 #: handlers/admin_settings_handlers.py:85
 msgid "ADMIN_PANEL"
-msgstr "💢 <b>Әкімші панеліне қош келдіңіз</b>"
+msgstr "🎛 <b>Админ Басқару Панеліне қош келдіңіз.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:122
 msgid "ADDED"
-msgstr "✅ <b>Сәтті қосылды</b>"
+msgstr "✅ <b>Сәтті қосылды.</b>"
 
 #: handlers/admin_settings_handlers.py:109
-#: handlers/admin_settings_handlers.py:133
-#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
-#: handlers/users_settings_handlers.py:109
-#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
-msgstr "👤 <b>Бұл адам тізімде жоқ, өтінемін тексеріңіз</b>"
+msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129
 msgid "DELETED"
-msgstr "❌ <b>Сәтті жойылды</b>"
+msgstr "🗑 <b>Сәтті жойылды.</b>"
+
+#: handlers/admin_settings_handlers.py:133
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr "📍 <b>Файл тіркелмеген немесе жарамсыз</b>"
+msgstr "📁 <b>Жарамды файл тіркелмеген. Өтінеміз, қайталап көріңіз.</b>"
 
 #: handlers/admin_settings_handlers.py:152
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr "📍 <b>Файлды жүктеу сәтсіз аяқталды</b>"
+msgstr "❌ <b>Файлды жүктеу сәтсіз аяқталды. Өтінеміз, көзіні тексеріңіз.</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr "📍 <b>Жарамсыз файл түрі</b>"
+msgstr "🚫 <b>Жарамсыз файл түрі. Өтінеміз, қолдау көрсетілетін форматта жүктеңіз.</b>"
 
-#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
+#: handlers/admin_settings_handlers.py:170
+msgid "ADDED"
+msgstr "✅ <b>Сәтті қосылды.</b>"
+
+#: handlers/back_handlers.py:20
+msgid "BACKED"
+msgstr "🔙 <b>Алдыңғы мәзірге қайттыңыз.</b>"
+
+#: handlers/back_handlers.py:33
+msgid "BACKED"
+msgstr "🔙 <b>Алдыңғы мәзірге қайттыңыз.</b>"
+
 #: handlers/back_handlers.py:46
 msgid "BACKED"
-msgstr "🔙 <b>Қайту аяқталды</b>"
+msgstr "🔙 <b>Алдыңғы мәзірге қайттыңыз.</b>"
 
 #: handlers/bot_stats_handlers.py:39
 msgid "BOT_STATS"
 msgstr ""
-"📊 <b>Боттың жалпы статистикасы</b>\n"
+"📈 <b>Бот Статистикасы Жинақтау тақтасы</b>\n"
 "\n"
-"🫂 <b>Барлық пайдаланушылар:</b> <code>{all_users:,}</code>\n"
-"🔐 <b>Құлыпталған арналар:</b> <code>{channels:,}</code>\n"
-"📥 <b>Бүгінгі жүктемелер:</b> <code>{downloads_today:,}</code>\n"
-"👤 <b>Бүгінгі пайдаланушылар:</b> <code>{users_today:,}</code>\n"
-"📅 <b>Соңғы 7 күндегі пайдаланушылар:</b> <code>{users_7day:,}</code>\n"
-"📆 <b>Соңғы 30 күндегі пайдаланушылар:</b> <code>{users_30day:,}</code>\n"
+"👥 <b>Барлық Пайдаланушылар:</b> <code>{all_users:,}</code>\n"
+"🔗 <b>Құлыпталған Арналар:</b> <code>{channels:,}</code>\n"
+"⬇️ <b>Бүгінгі Жүктемелер:</b> <code>{downloads_today:,}</code>\n"
+"🆕 <b>Бүгінгі Жаңа Пайдаланушылар:</b> <code>{users_today:,}</code>\n"
+"📅 <b>Пайдаланушылар (Соңғы 7 Күн):</b> <code>{users_7day:,}</code>\n"
+"🗓 <b>Пайдаланушылар (Соңғы 30 Күн):</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+#: handlers/cancel_handlers.py:17
 msgid "CANCELED"
-msgstr "❤️ <b>Операция сәтті тоқтатылды</b>"
+msgstr "🛑 <b>Операция сәтті тоқтатылды.</b>"
 
-#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
+#: handlers/cancel_handlers.py:19
+msgid "ERROR"
+msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
+
+#: handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "🛑 <b>Операция сәтті тоқтатылды.</b>"
+
+#: handlers/cancel_handlers.py:33
+msgid "ERROR"
+msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
+
+#: handlers/channels_settings.py:28
+msgid "SELECT"
+msgstr "📌 <b>Өтінеміз, опция таңдаңыз:</b> 👇"
+
+#: handlers/channels_settings.py:42
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>Тіліңізді таңдаңыз:</b> 👇"
+msgstr "🌐 <b>Өтінеміз, қалаған тіліңізді таңдаңыз:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:127
+#: handlers/channels_settings.py:63
 msgid "ADD_CHANNEL"
-msgstr ""
-"📌 <b>Алдымен ботты арна әкімшісі етіңіз, содан кейін арнадан хабарламаны "
-"жіберіңіз</b>"
+msgstr "📌 <b>1-қадам:</b> Ботты арнаңызда админ етіңіз.\n<b>2-қадам:</b> Сол арнадан кез келген хабарламаны осы жерге жалғаңыз."
+
+#: handlers/channels_settings.py:82
+msgid "DELETED"
+msgstr "🗑 <b>Сәтті жойылды.</b>"
+
+#: handlers/channels_settings.py:84
+msgid "ERROR"
+msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
+
+#: handlers/channels_settings.py:103
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>1-қадам:</b> Ботты арнаңызда админ етіңіз.\n<b>2-қадам:</b> Сол арнадан кез келген хабарламаны осы жерге жалғаңыз."
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>Бот арнада әкімші емес</b>"
+msgstr "🤖 <b>Бот бұл арнада админ емес. Өтінеміз, алдымен админ рұқсаттарын беріңіз.</b>"
+
+#: handlers/channels_settings.py:122
+msgid "ADDED"
+msgstr "✅ <b>Сәтті қосылды.</b>"
 
 #: handlers/channels_settings.py:124
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr "⚠ <b>Бұл арна бұрыннан тіркелген</b>"
+msgstr "⚠️ <b>Бұл арна жүйеде бұрыннан тіркелген.</b>"
+
+#: handlers/channels_settings.py:127
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>1-қадам:</b> Ботты арнаңызда админ етіңіз.\n<b>2-қадам:</b> Сол арнадан кез келген хабарламаны осы жерге жалғаңыз."
+
+#: handlers/channels_settings.py:128
+msgid "ERROR"
+msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
 
 #: handlers/channels_settings.py:158
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr "⚠ <b>Сіз арнаны тастадыңыз: {channel_name}</b>"
+msgstr "🚪 <b>Сіз арнаны тастадыңыз:</b> <code>{channel_name}</code>"
 
 #: handlers/check_user_handler.py:36
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ Тіл таңдалды"
+msgstr "✅ <b>Тіл таңдауы сәтті сақталды!</b>"
 
-#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
-#: handlers/check_user_handler.py:80
+#: handlers/check_user_handler.py:40
 msgid "START_MENU"
 msgstr ""
-"<b>Сәлем, жүктегіңіз келетін нәрсенің сілтемесін көшіріп, осы жерге "
-"жіберіңіз ❤️</b>\n"
+"👋 <b>Сәлем, құрметті пайдаланушы!</b> ❤️\n"
 "\n"
-"<b>Қолдау көрсетілетін платформалар:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"Жай ғана <b>қалаған мазмұныңыздың сілтемесін көшіріңіз және жіберіңіз</b>, мен оны сіз үшін жүктеймін!\n"
+"\n"
+"<b>📢 Қолдау Көрсетілетін Платформалар:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Сілтеме жіберу арқылы бастаңыз...</i>"
+
+#: handlers/check_user_handler.py:48
+msgid "START_MENU"
+msgstr ""
+"👋 <b>Сәлем, құрметті пайдаланушы!</b> ❤️\n"
+"\n"
+"Жай ғана <b>қалаған мазмұныңыздың сілтемесін көшіріңіз және жіберіңіз</b>, мен оны сіз үшін жүктеймін!\n"
+"\n"
+"<b>📢 Қолдау Көрсетілетін Платформалар:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Сілтеме жіберу арқылы бастаңыз...</i>"
 
 #: handlers/check_user_handler.py:69
 msgid "SETTINGS"
-msgstr "⚙️ <b>Баптаулар</b>"
+msgstr "⚙️ <b>Пайдаланушы Баптаулар Панелі</b>"
+
+#: handlers/check_user_handler.py:80
+msgid "START_MENU"
+msgstr ""
+"👋 <b>Сәлем, құрметті пайдаланушы!</b> ❤️\n"
+"\n"
+"Жай ғана <b>қалаған мазмұныңыздың сілтемесін көшіріңіз және жіберіңіз</b>, мен оны сіз үшін жүктеймін!\n"
+"\n"
+"<b>📢 Қолдау Көрсетілетін Платформалар:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Сілтеме жіберу арқылы бастаңыз...</i>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
 msgstr ""
-"🔗 <b>Өтінемін платформа URL мекенжайын жіберіңіз</b>\n"
+"🔗 <b>Өтінеміз, қолдау көрсетілетін платформалардың бірінен жарамды URL жіберіңіз.</b>\n"
 "\n"
-"<b>Қолдау көрсетілетін платформалар:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"<b>✅ Қолдау Көрсетілетін Платформалар:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>Сілтемені осы жерге қойыңыз...</i>"
 
 #: handlers/download_media_handlers.py:58
-#: handlers/download_media_handlers.py:100
 msgid "PLEASE_START_BOT"
-msgstr "⚠ <b>Пайдаланушы алдымен ботты іске қосуы керек</b>"
+msgstr "🤖 <b>Бұл пайдаланушы бұл мүмкіндікті пайдалану үшін алдымен ботты іске қосуы керек.</b>"
 
 #: handlers/download_media_handlers.py:88
 msgid "PLEASE_WAIT"
-msgstr "⏳ <b>Өтінемін күтіңіз...</b>"
+msgstr "⏳ <b>Сұрауыңыз өңделуде... Өтінеміз, күте тұрыңыз.</b>"
+
+#: handlers/download_media_handlers.py:100
+msgid "PLEASE_START_BOT"
+msgstr "🤖 <b>Бұл пайдаланушы бұл мүмкіндікті пайдалану үшін алдымен ботты іске қосуы керек.</b>"
+
+#: handlers/main_menu_handlers.py:19
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "🌐 Тіл Баптаулары"
+
+#: handlers/main_menu_handlers.py:22
+msgid "SHOW_REGION"
+msgstr "🌐 <b>Өтінеміз, қалаған тіліңізді таңдаңыз:</b> 👇"
+
+#: handlers/main_menu_handlers.py:36
+msgid "ADD_BOT_TO_GROUP"
+msgstr "🤖 Ботты Топқа Қосу"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr "📌 <b>Ботты топқа қосу үшін төмендегі батырманы басыңыз:</b>"
+msgstr "📌 <b>Бұл ботты топқа қосу үшін, төмендегі батырманы басыңыз:</b>"
 
-#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+#: handlers/send_message_settings.py:24
+msgid "SELECT"
+msgstr "📌 <b>Өтінеміз, опция таңдаңыз:</b> 👇"
+
+#: handlers/send_message_settings.py:35
 msgid "ENTER_MESSAGE"
-msgstr "💎 <b>Өтінемін хабарламаңызды жіберіңіз</b>"
+msgstr "💬 <b>Өтінеміз, хабарламаңызды жазыңыз:</b>"
+
+#: handlers/send_message_settings.py:47
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
+
+#: handlers/send_message_settings.py:59
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
+
+#: handlers/send_message_settings.py:71
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
-msgstr "📌 <b>Жіберілуде...</b>"
+msgstr "📨 <b>Хабарламаңыз жіберілуде... Өтінеміз, күтіңіз.</b>"
 
-#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
+#: handlers/send_message_settings.py:111
 msgid "MESSAGE_SENDED"
-msgstr ""
-"✅ <b>Сіздің хабарламаңыз сәтті</b> <code>{success_num:,}</code> "
-"<b>пайдаланушыға жіберілді</b>."
+msgstr "✅ <b>Хабарламаңыз сәтті <code>{success_num:,}</code> пайдаланушыға жеткізілді.</b>"
+
+#: handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💬 <b>Өтінеміз, хабарламаңызды жазыңыз:</b>"
+
+#: handlers/send_message_settings.py:141
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
+
+#: handlers/send_message_settings.py:167
+msgid "MESSAGE_SENDED"
+msgstr "✅ <b>Хабарламаңыз сәтті <code>{success_num:,}</code> пайдаланушыға жеткізілді.</b>"
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
-msgstr "🧶 <b>Хабарлама жіберілмеді, мүмкін пайдаланушы ботты бұғаттаған</b>"
+msgstr "⚠️ <b>Хабарлама жеткізілмеді (пайдаланушы ботты бұғаттаған болуы мүмкін).</b>"
+
+#: handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "📌 <b>Өтінеміз, опция таңдаңыз:</b> 👇"
+
+#: handlers/users_settings_handlers.py:32
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
+
+#: handlers/users_settings_handlers.py:44
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
+
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>Өтінеміз, пайдаланушының сандық ID-ін енгізіңіз:</b>"
 
 #: handlers/users_settings_handlers.py:81
+msgid "UPDATED"
+msgstr "✅ <b>Жаңарту сәтті аяқталды.</b>"
+
+#: handlers/users_settings_handlers.py:85
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
+
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
-msgstr "💥 <b>Жаңарту аяқталды</b>"
+msgstr "✅ <b>Жаңарту сәтті аяқталды.</b>"
+
+#: handlers/users_settings_handlers.py:109
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
 msgstr ""
-"ℹ <b>Пайдаланушы ақпараты:</b>\n"
+"📋 <b>Пайдаланушы Ақпараты Профілі</b>\n"
 "\n"
-"🆔 <b>Сандық ID:</b> <code>{user_id}</code>\n"
+"🆔 <b>Пайдаланушы ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Баланс:</b> <code>{balance:,} Томан</code>\n"
-"⛓ <b>Рефералдар саны:</b> <code>{referrals_count}</code>\n"
+"🤝 <b>Рефералдар:</b> <code>{referrals_count}</code>"
 
-#~ msgid "CHANGE_RULES_TEXT_BUTTON"
-#~ msgstr "📌 Мәтін баптаулары"
-
-#~ msgid "CHANGE_HELP_TEXT_BUTTON"
-#~ msgstr "📌 Мәтін баптаулары"
-
-#~ msgid "CHANGE_SUPPORT_CHANNEL_BUTTON"
-#~ msgstr "➕ Арна қосу"
-
-#~ msgid "CHANGE_START_MENU_TEXT_BUTTON"
-#~ msgstr "📌 Бот ақпарат баптаулары"
-
-#~ msgid "CHANGE_MESSAGE_TO_SUPPORT_TEXT_BUTTON"
-#~ msgstr ""
-
-#~ msgid "ACC_BUTTON"
-#~ msgstr "📍 Артқа"
-
-#~ msgid "REJECT_BUTTON"
-#~ msgstr "📍 Артқа"
-
-#~ msgid "SUPPORT_CHANNEL_URL_BUTTON"
-#~ msgstr "🔐 Арна басқаруы"
-
-#~ msgid "CONTACT_US"
-#~ msgstr ""
-
-#~ msgid "NEW_UPDATE"
-#~ msgstr "💥 <b>Жаңарту аяқталды</b>"
-
-#~ msgid "NO_YOU"
-#~ msgstr ""
-
-#~ msgid "IS_CREATOR"
-#~ msgstr ""
-
-#~ msgid "USER_EXIST"
-#~ msgstr "👤 <b>Бұл адам тізімде жоқ, өтінемін тексеріңіз</b>"
-
-#~ msgid "ENTER_TEXT"
-#~ msgstr "🔢 <b>Өтінемін сандық ID жіберіңіз:</b>"
-
-#~ msgid "ENTER_VALUE"
-#~ msgstr "🔢 <b>Өтінемін сандық ID жіберіңіз:</b>"
-
-#~ msgid "ENTER_URL"
-#~ msgstr "🔑 <b>Өтінемін сілтемені жіберіңіз:</b>"
-
-#~ msgid "ENTER_NUMBER"
-#~ msgstr "🔢 <b>Өтінемін сандық ID жіберіңіз:</b>"
-
-#~ msgid "TEXT_IS_LONG"
-#~ msgstr ""
-
-#~ msgid "SEND_AMOUNT"
-#~ msgstr ""
-
-#~ msgid "SENDED"
-#~ msgstr "📌 <b>Жіберілуде...</b>"
-
-#~ msgid "RULES"
-#~ msgstr ""
-
-#~ msgid "HELP"
-#~ msgstr ""
-
-#~ msgid "MESSAGE_TO_SUPPORT_TEXT"
-#~ msgstr ""
-
-#~ msgid "CHANGE_BOT_INFO_SETTINGS_BUTTON"
-#~ msgstr "📌 Бот ақпарат баптаулары"
-
-#~ msgid "CHANGE_TEXTS_SETTINGS_BUTTON"
-#~ msgstr "📌 Мәтін баптаулары"
-
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
+```
