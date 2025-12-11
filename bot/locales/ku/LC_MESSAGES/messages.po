@@ -2,13 +2,13 @@
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-#
+
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-06 17:06+0330\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ku\n"
 "Language-Team: ku <LL@li.org>\n"
@@ -18,9 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
+# --- 🎛 دوگمە ناوهێڵەکان (Inline Buttons) ---
 #: buttons/inline_buttons.py:62
 msgid "DELETE_CHANNEL_BUTTON"
-msgstr "➖ کانال بسڕەوە"
+msgstr "🗑 کانال بسڕەوە"
 
 #: buttons/inline_buttons.py:69
 msgid "ADD_CHANNEL_BUTTON"
@@ -28,27 +29,27 @@ msgstr "➕ کانال زیاد بکە"
 
 #: buttons/inline_buttons.py:107
 msgid "JOINED_IN_CHANNEL_BUTTON"
-msgstr "ئەندامبوون پشتڕاست بکەوە ✅"
+msgstr "✅ ئەندامبوون پشتڕاست بکەوە"
 
 #: buttons/inline_buttons.py:115
 msgid "BOT_STATS_BUTTON"
-msgstr "👥 ئامارەکانی بۆت"
+msgstr "📊 ئامارەکانی بۆت"
 
 #: buttons/inline_buttons.py:118
 msgid "ADMIN_SETTING_PANEL_BUTTON"
-msgstr "👨🏻‍💻 بەڕێوەبردن بە بەڕێوەبەر"
+msgstr "👑 پانێلی ئەدمین"
 
 #: buttons/inline_buttons.py:119
 msgid "USER_SETTING_PANEL_BUTTON"
-msgstr "👀 بەڕێوەبردن بە بەکارهێنەر"
+msgstr "👤 پانێلی بەکارهێنەر"
 
 #: buttons/inline_buttons.py:122
 msgid "SEND_PANEL_BUTTON"
-msgstr "📨 بەشی پەخشکردن"
+msgstr "📢 پانێلی پەخشی گشتی"
 
 #: buttons/inline_buttons.py:123
 msgid "CHANNEL_PANEL_BUTTON"
-msgstr "🔐 بەڕێوەبردن بە کانال"
+msgstr "🔗 پانێلی کانالەکان"
 
 #: buttons/inline_buttons.py:126
 msgid "CHANGE_CONFIGS_BUTTON"
@@ -56,283 +57,452 @@ msgstr "⚙️ ڕێکخستنەکان"
 
 #: buttons/inline_buttons.py:135
 msgid "ADD_ADMIN_BUTTON"
-msgstr "➕ بەڕێوەبەر زیاد بکە"
+msgstr "👑 ئەدمین زیاد بکە"
 
 #: buttons/inline_buttons.py:136
 msgid "DELETE_ADMIN_BUTTON"
-msgstr "➖ بەڕێوەبەر بسڕەوە"
+msgstr "🗑 ئەدمین بسڕەوە"
 
 #: buttons/inline_buttons.py:139
 msgid "SHOW_ADMINS_BUTTON"
-msgstr "👁 بەڕێوەبەرەکان پیشان بدە"
+msgstr "📋 ئەدمینەکان پیشان بدە"
 
 #: buttons/inline_buttons.py:151
 msgid "BAN_USER_BUTTON"
-msgstr "❌ بەکارهێنەر قەدەغە بکە"
+msgstr "⛔️ بەکارهێنەر باند بکە"
 
 #: buttons/inline_buttons.py:152
 msgid "UNBAN_USER_BUTTON"
-msgstr "✅ قەدەغەی بەکارهێنەر لابەرە"
+msgstr "✅ بەکارهێنەر لە باند درا بکە"
 
 #: buttons/inline_buttons.py:155
 msgid "SHOW_USER_INFO_BUTTON"
-msgstr "👀 زانیاری بەکارهێنەر"
+msgstr "📄 زانیاری وردی بەکارهێنەر"
 
 #: buttons/inline_buttons.py:158
 msgid "INCREASE_USER_BALANCE_BUTTON"
-msgstr "🔋 باڵانسی بەکارهێنەر زیاد بکە"
+msgstr "💎 باڵانس زیاد بکە"
 
 #: buttons/inline_buttons.py:159
 msgid "REDUCE_USER_BALANCE_BUTTON"
-msgstr "🪫 باڵانسی بەکارهێنەر کەم بکەوە"
+msgstr "📉 باڵانس کەم بکەوە"
 
 #: buttons/inline_buttons.py:171
 msgid "SEND_TO_USER_BUTTON"
-msgstr "📩 پەیام بۆ بەکارهێنەر"
+msgstr "📤 بۆ بەکارهێنەر بنێرە"
 
 #: buttons/inline_buttons.py:172
 msgid "SEND_TO_USERS_BUTTON"
-msgstr "📩 پەیام بۆ بەکارهێنەران"
+msgstr "🌍 بۆ هەموو بەکارهێنەران بنێرە"
 
 #: buttons/inline_buttons.py:175
 msgid "FORWARD_TO_USER_BUTTON"
-msgstr "⏩ ناردن بۆ بەکارهێنەر"
+msgstr "↪️ بۆ بەکارهێنەر ڕەوانە بکە"
 
 #: buttons/inline_buttons.py:176
 msgid "FORWARD_TO_USERS_BUTTON"
-msgstr "⏩ ناردن بۆ بەکارهێنەران"
+msgstr "🔄 بۆ هەموو بەکارهێنەران ڕەوانە بکە"
 
-#: buttons/inline_buttons.py:187 buttons/inline_buttons.py:194
+#: buttons/inline_buttons.py:187
 msgid "BACK_BUTTON"
-msgstr "📍 گەڕانەوە"
+msgstr "🔙 گەڕانەوە"
+
+#: buttons/inline_buttons.py:194
+msgid "BACK_BUTTON"
+msgstr "🔙 گەڕانەوە"
 
 #: buttons/inline_buttons.py:200
 msgid "I_UNDERSTAND_BUTTON"
-msgstr "⁉ تێگەیشتم"
+msgstr "🤔 تێگەیشتم"
 
-#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
+# --- 📝 دوگمە دەقەکان (Text Buttons) ---
+#: buttons/text_buttons.py:10
 msgid "ADD_BOT_TO_GROUP"
-msgstr "➕ بۆت زیاد بکە بۆ گروپ"
+msgstr "🤖 بۆت زیاد بکە بۆ گروپ"
 
-#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
+#: buttons/text_buttons.py:13
 msgid "CHANGE_COUNTRY_SETTING"
-msgstr "⚙️ گۆڕینی ڕێکخستنی زمان"
+msgstr "🌐 ڕێکخستنی زمان"
 
 #: buttons/url_buttons.py:36
 msgid "ADD_TO_GROUP_BUTTON_TEXT"
 msgstr "➕ زیاد بکە بۆ گروپ"
 
+# --- 🔧 پەیامەکانی فەنکشن و چاودێرەکان ---
 #: functions/check_user.py:43
 msgid "CHANNEL_DELETED"
 msgstr ""
-"🗑 <b>کانالی خوارەوە لە سیستەمەکە لابرا چونکە بۆت لە بەڕێوەبەران لابرا:</b>\n"
+"🗑 <b>کانالێک لە سیستەمەکە سڕایەوە چونکە بۆت لە لیستی ئەدمینەکان سڕایەوە.</b>\n"
 "\n"
-"🆔 <b>ناسنامە:</b> <code>{channel_id}</code>\n"
+"🆔 <b>ناسنامەی کانال:</b> <code>{channel_id}</code>\n"
 "📛 <b>ناونیشان:</b> <code>{channel_name}</code>\n"
 "🔗 <b>بەستەر:</b> <a href='{channel_url}'>چوونە ناو کانال</a>\n"
 
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
-msgstr "⚠ <b>بۆ بەکارهێنانی بۆت، دەبێت بچیتە ناو کانالەکانی خوارەوە:</b>"
+msgstr "⚠️ <b>بۆ بەردەوامبوون لە بەکارهێنانی بۆت، تکایە بچنە ناو کانالە فەرمییەکانی ئێمە:</b>"
 
-#: functions/download_task.py:188 functions/download_task.py:193
+#: functions/download_task.py:188
 msgid "MEDIA_NOT_FOUND"
-msgstr "✨ <b>هیچ میدیایەک بۆ داونلۆدکردن نەدۆزرایەوە</b> 👀"
+msgstr "🔍 <b>هیچ میدیایەک بۆ داگرتن نەدۆزرایەوە. تکایە بەستەرەکە پشکنین بکە و دووبارە هەوڵبدەوە.</b>"
 
-#: functions/download_task.py:200 functions/download_task.py:300
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:128
+#: functions/download_task.py:193
+msgid "MEDIA_NOT_FOUND"
+msgstr "🔍 <b>هیچ میدیایەک بۆ داگرتن نەدۆزرایەوە. تکایە بەستەرەکە پشکنین بکە و دووبارە هەوڵبدەوە.</b>"
+
+#: functions/download_task.py:200
 msgid "ERROR"
-msgstr "📍 <b>هەڵەیەک ڕوویدا، تکایە دواتر هەوڵ بدەوە</b>"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
 
 #: functions/download_task.py:210
 msgid "UPLOADING"
-msgstr "📤 <b>بارکردن...</b>"
+msgstr "📤 <b>میدیاکەت بار دەکرێت... تکایە چاوەڕێ بکە.</b>"
 
 #: functions/download_task.py:214
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}{description}🚀 <i>داونلۆد کرا لەلایەن</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+"{title}\n"
+"{description}\n"
+"✨ <i>داگرتنی لەلایەن</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:300
+msgid "ERROR"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
 
 #: functions/download_task.py:321
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"🚫 <b>بەهۆی بوونی میدیای ناگونجاو، میدیاکانی نێردراو لە "
-"<code>{DELETE_MEDIA_TIME_LIMIT}</code> چرکەدا دەسڕێنرێن، تکایە لە شوێنێک هەڵیانگرە</b>"
+"⚠️ <b>بەهۆی سیاسەتی ناوەڕۆک، ئەم میدیایە لە <code>{DELETE_MEDIA_TIME_LIMIT}</code> چرکەدا دەسڕێتەوە. تکایە لە شوێنێکی تر هەڵیبگرە ئەگەر پێویستت بێت.</b>"
 
-#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
-#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
+#: handlers/admin_settings_handlers.py:24
 msgid "SELECT"
-msgstr "⭕️ <b>هەڵبژاردەیەک هەڵبژێرە:</b> 👇"
+msgstr "📌 <b>تکایە هەڵبژاردەیەک هەڵبژێرە:</b> 👇"
 
 #: handlers/admin_settings_handlers.py:38
 msgid "SHOW_ADMINS"
 msgstr ""
-"👥 <b>لیستی بەڕێوەبەرانی بۆت:</b>\n"
+"👑 <b>لیستی ئەدمینەکانی بۆت:</b>\n"
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
-#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
-#: handlers/users_settings_handlers.py:32
-#: handlers/users_settings_handlers.py:44
-#: handlers/users_settings_handlers.py:56
 msgid "ENTER_USER_ID"
-msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بنێرە:</b>"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
+
+#: handlers/admin_settings_handlers.py:68
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
 
 #: handlers/admin_settings_handlers.py:85
 msgid "ADMIN_PANEL"
-msgstr "💢 <b>بەخێربێیت بۆ پانێلی بەڕێوەبەر</b>"
+msgstr "🎛 <b>بەخێربێیت بۆ پانێلی کۆنتڕۆڵی ئەدمین.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:122
 msgid "ADDED"
-msgstr "✅ <b>بە سەرکەوتوویی زیاد کرا</b>"
+msgstr "✅ <b>بە سەرکەوتوویی زیاد کرا.</b>"
 
 #: handlers/admin_settings_handlers.py:109
-#: handlers/admin_settings_handlers.py:133
-#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
-#: handlers/users_settings_handlers.py:109
-#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
-msgstr "👤 <b>ئەم کەسە لە لیستەکەدا نییە، تکایە پشکنین بکە</b>"
+msgstr "👤 <b>ئەم بەکارهێنەرە بوونی نییە. تکایە ناسنامەکە پشکنین بکە.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129
 msgid "DELETED"
-msgstr "❌ <b>بە سەرکەوتوویی سڕایەوە</b>"
+msgstr "🗑 <b>بە سەرکەوتوویی سڕایەوە.</b>"
+
+#: handlers/admin_settings_handlers.py:133
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>ئەم بەکارهێنەرە بوونی نییە. تکایە ناسنامەکە پشکنین بکە.</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
-msgstr "📍 <b>هیچ فایلێک نەبەسترا یان نادروستە</b>"
+msgstr "📁 <b>هیچ فایلێکی درووست بەسترا نەبوو. تکایە دووبارە هەوڵبدەوە.</b>"
 
 #: handlers/admin_settings_handlers.py:152
 msgid "FAILED_TO_DOWNLOAD_FILE"
-msgstr "📍 <b>سەرکەوتوو نەبوو لە داونلۆدکردنی فایل</b>"
+msgstr "❌ <b>سەرکەوتوو نەبوو لە داگرتنی فایل. تکایە سەرچاوەکە پشکنین بکە.</b>"
 
 #: handlers/admin_settings_handlers.py:156
 msgid "INVALID_FILE_TYPE"
-msgstr "📍 <b>جۆری فایل نادروستە</b>"
+msgstr "🚫 <b>جۆری فایل نادروستە. تکایە فایلێک بە فۆرماتێکی پشتگیریکراو باربکە.</b>"
 
-#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
+#: handlers/admin_settings_handlers.py:170
+msgid "ADDED"
+msgstr "✅ <b>بە سەرکەوتوویی زیاد کرا.</b>"
+
+#: handlers/back_handlers.py:20
+msgid "BACKED"
+msgstr "🔙 <b>گەڕایەوە بۆ مێنیوی پێشوو.</b>"
+
+#: handlers/back_handlers.py:33
+msgid "BACKED"
+msgstr "🔙 <b>گەڕایەوە بۆ مێنیوی پێشوو.</b>"
+
 #: handlers/back_handlers.py:46
 msgid "BACKED"
-msgstr "🔙 <b>گەڕانەوە تەواو بوو</b>"
+msgstr "🔙 <b>گەڕایەوە بۆ مێنیوی پێشوو.</b>"
 
 #: handlers/bot_stats_handlers.py:39
 msgid "BOT_STATS"
 msgstr ""
-"📊 <b>ئامارە گشتییەکانی بۆت</b>\n"
+"📈 <b>تەختەی ئاماری بۆت</b>\n"
 "\n"
-"🫂 <b>کۆی بەکارهێنەران:</b> <code>{all_users:,}</code>\n"
-"🔐 <b>کانالە داخراوەکان:</b> <code>{channels:,}</code>\n"
-"📥 <b>داونلۆدەکانی ئەمڕۆ:</b> <code>{downloads_today:,}</code>\n"
-"👤 <b>بەکارهێنەرانی ئەمڕۆ:</b> <code>{users_today:,}</code>\n"
-"📅 <b>بەکارهێنەرانی ٧ ڕۆژی ڕابردوو:</b> <code>{users_7day:,}</code>\n"
-"📆 <b>بەکارهێنەرانی ٣٠ ڕۆژی ڕابردوو:</b> <code>{users_30day:,}</code>\n"
+"👥 <b>کۆی گشتی بەکارهێنەران:</b> <code>{all_users:,}</code>\n"
+"🔗 <b>کانالە داخراوەکان:</b> <code>{channels:,}</code>\n"
+"⬇️ <b>داگرتنەکانی ئەمڕۆ:</b> <code>{downloads_today:,}</code>\n"
+"🆕 <b>بەکارهێنەرە نوێیەکانی ئەمڕۆ:</b> <code>{users_today:,}</code>\n"
+"📅 <b>بەکارهێنەران (۷ ڕۆژی ڕابردوو):</b> <code>{users_7day:,}</code>\n"
+"🗓 <b>بەکارهێنەران (۳۰ ڕۆژی ڕابردوو):</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
+#: handlers/cancel_handlers.py:17
 msgid "CANCELED"
-msgstr "❤️ <b>کارەکە بە سەرکەوتوویی هەڵوەشێنرایەوە</b>"
+msgstr "🛑 <b>کردارەکە بە سەرکەوتوویی هەڵوەشێنرایەوە.</b>"
 
-#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
+#: handlers/cancel_handlers.py:19
+msgid "ERROR"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
+
+#: handlers/cancel_handlers.py:30
+msgid "CANCELED"
+msgstr "🛑 <b>کردارەکە بە سەرکەوتوویی هەڵوەشێنرایەوە.</b>"
+
+#: handlers/cancel_handlers.py:33
+msgid "ERROR"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
+
+#: handlers/channels_settings.py:28
+msgid "SELECT"
+msgstr "📌 <b>تکایە هەڵبژاردەیەک هەڵبژێرە:</b> 👇"
+
+#: handlers/channels_settings.py:42
 msgid "SHOW_REGION"
-msgstr "⭕️ <b>زمانی خۆت هەڵبژێرە:</b> 👇"
+msgstr "🌐 <b>تکایە زمانی ئارەزوومەندت هەڵبژێرە:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:127
+#: handlers/channels_settings.py:63
 msgid "ADD_CHANNEL"
-msgstr ""
-"📌 <b>یەکەم بۆت بکە بە بەڕێوەبەری کانال، پاشان پەیامێک لە کانالەکە نێردە</b>"
+msgstr "📌 <b>ھەنگاوی ۱:</b> بۆت بکە بە ئەدمین لە کاناڵەکەتدا.\n<b>ھەنگاوی ۲:</b> هەر پەیامێک لەو کانالە بۆ ئێرە ڕەوانە بکە."
+
+#: handlers/channels_settings.py:82
+msgid "DELETED"
+msgstr "🗑 <b>بە سەرکەوتوویی سڕایەوە.</b>"
+
+#: handlers/channels_settings.py:84
+msgid "ERROR"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
+
+#: handlers/channels_settings.py:103
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>ھەنگاوی ۱:</b> بۆت بکە بە ئەدمین لە کاناڵەکەتدا.\n<b>ھەنگاوی ۲:</b> هەر پەیامێک لەو کانالە بۆ ئێرە ڕەوانە بکە."
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>بۆت بەڕێوەبەر نییە لە کانالەکەدا</b>"
+msgstr "🤖 <b>بۆت ئەدمین نییە لەم کانالەدا. تکایە یەکەم مۆڵەتەکانی ئەدمین بدەرێ.</b>"
+
+#: handlers/channels_settings.py:122
+msgid "ADDED"
+msgstr "✅ <b>بە سەرکەوتوویی زیاد کرا.</b>"
 
 #: handlers/channels_settings.py:124
 msgid "CHANNEL_ALREADY_EXIST"
-msgstr "⚠ <b>ئەم کانالە پێشتر تۆمار کراوە</b>"
+msgstr "⚠️ <b>ئەم کانالە پێشتر لە سیستەمەکەدا تۆمار کراوە.</b>"
+
+#: handlers/channels_settings.py:127
+msgid "ADD_CHANNEL"
+msgstr "📌 <b>ھەنگاوی ۱:</b> بۆت بکە بە ئەدمین لە کاناڵەکەتدا.\n<b>ھەنگاوی ۲:</b> هەر پەیامێک لەو کانالە بۆ ئێرە ڕەوانە بکە."
+
+#: handlers/channels_settings.py:128
+msgid "ERROR"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
 
 #: handlers/channels_settings.py:158
 msgid "YOU_LEFT_FROM_CHANNEL"
-msgstr "⚠ <b>تۆ کانالەکەت جێهێشت: {channel_name}</b>"
+msgstr "🚪 <b>تۆ کانالەکەت جێهێشت:</b> <code>{channel_name}</code>"
 
 #: handlers/check_user_handler.py:36
 msgid "LANGUAGE_SELECTED"
-msgstr "✅ زمان هەڵبژێردرا"
+msgstr "✅ <b>هەڵبژاردنی زمان بە سەرکەوتوویی هەڵگیرا!</b>"
 
-#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
-#: handlers/check_user_handler.py:80
+#: handlers/check_user_handler.py:40
 msgid "START_MENU"
 msgstr ""
-"<b>سڵاو، تەنها بەستەری ئەوەی دەتەوێت داونلۆد بکەیت کۆپی بکە و لێرە بنێرە ❤️</b>\n"
+"👋 <b>سڵاو، بەکارهێنەری ڕێزدار!</b> ❤️\n"
 "\n"
-"<b>پلاتفۆرمە پشتگیری کراوەکان:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"تەنها <b>بەستەری ناوەڕۆکەکەت کۆپی بکە و بنێرە</b>، و من بۆت دادەگرم!\n"
+"\n"
+"<b>📢 پلاتفۆرمە پشتگیریکراوەکان:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>بە ناردنی بەستەرێک دەستپێبکە...</i>"
+
+#: handlers/check_user_handler.py:48
+msgid "START_MENU"
+msgstr ""
+"👋 <b>سڵاو، بەکارهێنەری ڕێزدار!</b> ❤️\n"
+"\n"
+"تەنها <b>بەستەری ناوەڕۆکەکەت کۆپی بکە و بنێرە</b>، و من بۆت دادەگرم!\n"
+"\n"
+"<b>📢 پلاتفۆرمە پشتگیریکراوەکان:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>بە ناردنی بەستەرێک دەستپێبکە...</i>"
 
 #: handlers/check_user_handler.py:69
 msgid "SETTINGS"
-msgstr "⚙️ <b>ڕێکخستنەکان</b>"
+msgstr "⚙️ <b>پانێلی ڕێکخستنی بەکارهێنەر</b>"
+
+#: handlers/check_user_handler.py:80
+msgid "START_MENU"
+msgstr ""
+"👋 <b>سڵاو، بەکارهێنەری ڕێزدار!</b> ❤️\n"
+"\n"
+"تەنها <b>بەستەری ناوەڕۆکەکەت کۆپی بکە و بنێرە</b>، و من بۆت دادەگرم!\n"
+"\n"
+"<b>📢 پلاتفۆرمە پشتگیریکراوەکان:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>بە ناردنی بەستەرێک دەستپێبکە...</i>"
 
 #: handlers/download_media_handlers.py:47
 msgid "SEND_PLATFORM_URL"
 msgstr ""
-"🔗 <b>تکایە بەستەری پلاتفۆرمەکە بنێرە</b>\n"
+"🔗 <b>تکایە بەستەرێکی درووست لە یەکێک لە پلاتفۆرمە پشتگیریکراوەکان بنێرە.</b>\n"
 "\n"
-"<b>پلاتفۆرمە پشتگیری کراوەکان:</b>\n"
-"📷 Instagram\n"
-"🎵 SoundCloud\n"
-"🎬 TikTok\n"
-"📌 Pinterest\n"
-"🐦 Twitter/X\n"
-"▶️ YouTube"
+"<b>✅ پلاتفۆرمە پشتگیریکراوەکان:</b>\n"
+"• 📷 Instagram\n"
+"• 🎵 SoundCloud\n"
+"• 🎬 TikTok\n"
+"• 📌 Pinterest\n"
+"• 🐦 Twitter / X\n"
+"• ▶️ YouTube\n"
+"\n"
+"<i>تەنها بەستەرەکە لێرە بچەسپێنە...</i>"
 
 #: handlers/download_media_handlers.py:58
-#: handlers/download_media_handlers.py:100
 msgid "PLEASE_START_BOT"
-msgstr "⚠ <b>بەکارهێنەر دەبێت یەکەم بۆت دەستپێبکات</b>"
+msgstr "🤖 <b>ئەم بەکارهێنەرە پێویستە یەکەم بۆت دەستپێبکات بۆ بەکارهێنانی ئەم تایبەتمەندییە.</b>"
 
 #: handlers/download_media_handlers.py:88
 msgid "PLEASE_WAIT"
-msgstr "⏳ <b>تکایە چاوەڕێ بکە...</b>"
+msgstr "⏳ <b>داواکاریەکەت چاودێری دەکرێت... تکایە کەمێک چاوەڕێ بکە.</b>"
+
+#: handlers/download_media_handlers.py:100
+msgid "PLEASE_START_BOT"
+msgstr "🤖 <b>ئەم بەکارهێنەرە پێویستە یەکەم بۆت دەستپێبکات بۆ بەکارهێنانی ئەم تایبەتمەندییە.</b>"
+
+#: handlers/main_menu_handlers.py:19
+msgid "CHANGE_COUNTRY_SETTING"
+msgstr "🌐 ڕێکخستنی زمان"
+
+#: handlers/main_menu_handlers.py:22
+msgid "SHOW_REGION"
+msgstr "🌐 <b>تکایە زمانی ئارەزوومەندت هەڵبژێرە:</b> 👇"
+
+#: handlers/main_menu_handlers.py:36
+msgid "ADD_BOT_TO_GROUP"
+msgstr "🤖 بۆت زیاد بکە بۆ گروپ"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
-msgstr "📌 <b>بۆ زیادکردنی بۆت بۆ گروپ، دوگمەی خوارەوە کلیک بکە:</b>"
+msgstr "📌 <b>بۆ زیادکردنی ئەم بۆتە بۆ گروپەکەت، تەنها دوگمەی خوارەوە کلیک بکە:</b>"
 
-#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
+#: handlers/send_message_settings.py:24
+msgid "SELECT"
+msgstr "📌 <b>تکایە هەڵبژاردەیەک هەڵبژێرە:</b> 👇"
+
+#: handlers/send_message_settings.py:35
 msgid "ENTER_MESSAGE"
-msgstr "💎 <b>تکایە پەیامەکەت بنێرە</b>"
+msgstr "💬 <b>تکایە پەیامەکەت بنووسە:</b>"
+
+#: handlers/send_message_settings.py:47
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
+
+#: handlers/send_message_settings.py:59
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
+
+#: handlers/send_message_settings.py:71
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
-msgstr "📌 <b>نێردرێت...</b>"
+msgstr "📨 <b>پەیامەکەت نێردرێت... تکایە چاوەڕێ بکە.</b>"
 
-#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
+#: handlers/send_message_settings.py:111
 msgid "MESSAGE_SENDED"
-msgstr ""
-"✅ <b>پەیامەکەت بە سەرکەوتوویی نێردرا بۆ</b> <code>{success_num:,}</code> <b>بەکارهێنەر</b>."
+msgstr "✅ <b>پەیامەکەت بە سەرکەوتوویی گەیشت بە <code>{success_num:,}</code> بەکارهێنەر.</b>"
+
+#: handlers/send_message_settings.py:138
+msgid "ENTER_MESSAGE"
+msgstr "💬 <b>تکایە پەیامەکەت بنووسە:</b>"
+
+#: handlers/send_message_settings.py:141
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>ئەم بەکارهێنەرە بوونی نییە. تکایە ناسنامەکە پشکنین بکە.</b>"
+
+#: handlers/send_message_settings.py:167
+msgid "MESSAGE_SENDED"
+msgstr "✅ <b>پەیامەکەت بە سەرکەوتوویی گەیشت بە <code>{success_num:,}</code> بەکارهێنەر.</b>"
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
-msgstr "🧶 <b>پەیام نێردرا، لەوانەیە بەکارهێنەر بۆتەکەی بلاک کردبێت</b>"
+msgstr "⚠️ <b>پەیام گەیشتنە ئامانج نەبوو (لەوانەیە بەکارهێنەر بۆتەکەی بلاک کردبێت).</b>"
+
+#: handlers/users_settings_handlers.py:21
+msgid "SELECT"
+msgstr "📌 <b>تکایە هەڵبژاردەیەک هەڵبژێرە:</b> 👇"
+
+#: handlers/users_settings_handlers.py:32
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
+
+#: handlers/users_settings_handlers.py:44
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
+
+#: handlers/users_settings_handlers.py:56
+msgid "ENTER_USER_ID"
+msgstr "🔢 <b>تکایە ناسنامەی ژمارەیی بەکارهێنەر بنووسە:</b>"
 
 #: handlers/users_settings_handlers.py:81
+msgid "UPDATED"
+msgstr "✅ <b>نوێکردنەوە بە سەرکەوتوویی تەواو بوو.</b>"
+
+#: handlers/users_settings_handlers.py:85
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>ئەم بەکارهێنەرە بوونی نییە. تکایە ناسنامەکە پشکنین بکە.</b>"
+
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
-msgstr "💥 <b>نوێکردنەوە تەواو بوو</b>"
+msgstr "✅ <b>نوێکردنەوە بە سەرکەوتوویی تەواو بوو.</b>"
+
+#: handlers/users_settings_handlers.py:109
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>ئەم بەکارهێنەرە بوونی نییە. تکایە ناسنامەکە پشکنین بکە.</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
 msgstr ""
-"ℹ <b>زانیاری بەکارهێنەر:</b>\n"
+"📋 <b>پرۆفایلی زانیاری بەکارهێنەر</b>\n"
 "\n"
-"🆔 <b>ناسنامەی ژمارەیی:</b> <code>{user_id}</code>\n"
+"🆔 <b>ناسنامەی بەکارهێنەر:</b> <code>{user_id}</code>\n"
 "💰 <b>باڵانس:</b> <code>{balance:,} تومان</code>\n"
-"⛓ <b>ژمارەی ڕێنمایی:</b> <code>{referrals_count}</code>\n"
+"🤝 <b>ڕێنماییەکان:</b> <code>{referrals_count}</code>"
 
+#: handlers/users_settings_handlers.py:137
+msgid "USER_NOT_EXIST"
+msgstr "👤 <b>ئەم بەکارهێنەرە بوونی نییە. تکایە ناسنامەکە پشکنین بکە.</b>"
