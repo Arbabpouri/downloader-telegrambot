@@ -178,7 +178,7 @@ async def _download_task(
 
         logger.info("Fetching medias from source...")
 
-        for _ in range(2):
+        for _ in range(3):
             medias = await downloader.get_medias()
             if medias and medias.STATUS:
                 break
