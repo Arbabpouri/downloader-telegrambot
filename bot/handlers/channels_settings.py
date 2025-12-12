@@ -105,9 +105,10 @@ async def new_channel(event: Message) -> None:
                 if not channel.admin_rights:
                     await event.reply(_("BOT_NOT_ADMIN"), buttons=InlineButtons.cancel_admin())
                     return
-                check_channel = session.query(ChannelModel).filter_by(channel_id=channel.id).first()
+                user_step = get_user_step(event.sender_id)
+                check_channel = session.query(ChannelModel).filter_by(channel_id=channel.id, channel_region=user_step.language).first()
                 if not check_channel:
-                    user_step = get_user_step(event.sender_id)
+                    
                     channel_info = await client(GetFullChannelRequest(PeerChannel(int(channel.id))))
                     channel_add = ChannelModel(
                         channel_id=channel.id,
