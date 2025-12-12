@@ -166,8 +166,8 @@ msgstr "📤 <b>Завантаження...</b>"
 #: functions/download_task.py:228
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
-"{title}\n"
-"{description}\n"
+"{title}\n\n"
+"{description}\n\n"
 "🚀 <i>Завантажено через</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
 #: functions/download_task.py:314
