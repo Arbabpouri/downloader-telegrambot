@@ -178,7 +178,7 @@ async def _download_task(
 
         logger.info("Fetching medias from source...")
 
-        for i in range(2):
+        for i in range(3):
             medias = await downloader.get_medias()
             if medias and medias.STATUS:
                 break
@@ -231,20 +231,6 @@ async def _download_task(
                         BOT_USERNAME=BOT_USERNAME or "",
                         BOT_NAME=BOT_NAME or ""
                     )
-
-                    if isinstance(downloader, TwitterDownloader):
-                        if not media.media_path:
-                            media = await downloader.download_media(index=index)
-                        media_sended = await auto_upload_media(
-                            client=client,
-                            chat_id=chat_id,
-                            media=media,
-                            media_path=media.media_path,
-                            caption=caption,
-                            reply_to_message_id=reply_to_message_id,
-                            send_as_document=True
-                        )
-                        continue
 
                     # Try uploading via URL
                     media_sended = await auto_upload_media(
