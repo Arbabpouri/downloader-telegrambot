@@ -121,7 +121,7 @@ class InstagramDownloaderV2(BaseDownloaders):
 
                         if p:
                             text = p.get_text(separator="\n").strip()
-                            text = re.sub(r'\n+', '\n', text)
+                            text = re.sub(r'\n{3, }', '\n', text)
                             text = re.sub(r'@\S+', '', text)
                             text = re.sub(r'\s+', ' ', text).strip()
                             self.medias.DESCRIPTION = text
