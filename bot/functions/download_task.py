@@ -2,6 +2,9 @@ import ffmpeg
 import re
 import os
 import asyncio
+from typing import Optional
+from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
+from aiogram.types.inline_keyboard_button import InlineKeyboardButton
 from aiogram import Bot
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
@@ -12,6 +15,7 @@ from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL
 from models.medias_model import MediaModel
 from models.user_model import UserModel
+from buttons.inline_buttons import InlineButtonsData
 from downloaders.instagram import InstagramDownloaderV2
 from downloaders.soundcloud import SoundCloudDownloader
 from downloaders.tiktok import TikTokDownloader
@@ -19,7 +23,7 @@ from downloaders.pinterest import PinterestDownloader
 from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
-from functions.translator import _, with_language
+from functions.translator import _, with_language, with_user_language
 
 # LOGGER
 from settings.logger import setup_logger
@@ -56,9 +60,10 @@ async def auto_upload_media(
     media_path: str,
     caption: str,
     reply_to_message_id: int,
-    send_as_document: bool = False
+    send_as_document: bool = False,
 ):
     try:
+
         logger.debug("Uploading media")
 
         if media_path and (media_path.startswith("http://") or media_path.startswith("https://")):
@@ -90,7 +95,7 @@ async def auto_upload_media(
                 supports_streaming=True,                
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML
+                parse_mode=ParseMode.HTML,
             )
 
         elif ext in ['mp3', 'm4a', 'wav', 'flac', 'aac', 'ogg']:
@@ -101,7 +106,8 @@ async def auto_upload_media(
                 duration=media.duration,
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML)
+                parse_mode=ParseMode.HTML,
+            )
 
         elif ext in ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tiff']:
             logger.info(f"Sending photo: {media_path}")
@@ -110,7 +116,8 @@ async def auto_upload_media(
                 photo=input_file,
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML)
+                parse_mode=ParseMode.HTML,
+            )
 
         if send_as_document:
             logger.info(f"Sending as document: {media_path}")
@@ -119,7 +126,8 @@ async def auto_upload_media(
                 document=input_file,
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML)
+                parse_mode=ParseMode.HTML,
+            )
 
         return None
 
@@ -144,6 +152,7 @@ async def _download_task(
     is_delete = False
     media_sended = None
     medias = None
+    uploading_message = None
 
     try:
         # Detect downloader
@@ -189,6 +198,7 @@ async def _download_task(
         client = Bot(token=BOT_TOKEN, session=tg_api_session)
 
         with with_language(language_code):
+
             if not medias:
                 logger.warning("No media found")
                 await client.send_message(chat_id, _("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
@@ -204,33 +214,32 @@ async def _download_task(
 
             elif medias.STATUS is None:
                 logger.warning("Downloader returned STATUS=None")
-                await client.send_message(chat_id, _("MEDIA_NOT_FOUND"),
-                                          reply_to_message_id=reply_to_message_id,
-                                          parse_mode=ParseMode.HTML)
+                await client.send_message(chat_id, _("MEDIA_NOT_FOUND"),reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
                 return
 
             elif medias.STATUS is False:
                 logger.error("Downloader returned STATUS=False")
-                await client.send_message(chat_id, _("ERROR"),
-                                          reply_to_message_id=reply_to_message_id,
-                                          parse_mode=ParseMode.HTML)
+                await client.send_message(chat_id, _("ERROR"),reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
                 return
 
             # Upload medias
+
+            caption = _("MEDIA_DOWNLOADED").format(
+                title=medias.TITLE or "",
+                description=(medias.DESCRIPTION or "")[:500],
+                BOT_USERNAME=BOT_USERNAME or "",
+                BOT_NAME=BOT_NAME or ""
+            )
+            media_id_for_caption_button = None
+
+            uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
+            channel_id = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith("-100") else int(f"-100{MEDIA_CHANNEL}")
+
             for index, media in enumerate(medias.MEDIAS):
+
                 logger.info(f"Processing media #{index} → {media.media_path or 'media url'}")
 
-                uploading_message = await client.send_message(
-                    chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML
-                )
-
                 try:
-                    caption = _("MEDIA_DOWNLOADED").format(
-                        title=medias.TITLE or "",
-                        description=(medias.DESCRIPTION or "")[:500],
-                        BOT_USERNAME=BOT_USERNAME or "",
-                        BOT_NAME=BOT_NAME or ""
-                    )
 
                     # Try uploading via URL
                     media_sended = await auto_upload_media(
@@ -257,14 +266,9 @@ async def _download_task(
                                 reply_to_message_id=reply_to_message_id,
                                 send_as_document=True
                             )
-                finally:
-                    if uploading_message:
-                        await uploading_message.delete()
 
-                # Save in media channel
-                if media_sended:
-                    try:
-                        channel_id = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith("-100") else int(f"-100{MEDIA_CHANNEL}")
+                    # Save in media channel
+                    if media_sended:
 
                         saved_media = await client.copy_message(
                             chat_id=channel_id,
@@ -274,7 +278,9 @@ async def _download_task(
                             parse_mode=ParseMode.HTML
                         )
 
+                        # Save media info in database
                         if saved_media:
+
                             with SessionLocal() as session:
                                 media_model = MediaModel(
                                     url=url,
@@ -284,10 +290,38 @@ async def _download_task(
                                 session.add(media_model)
                                 session.commit()
 
-                        logger.info(f"Media saved to channel: {saved_media.message_id}")
+                                if index == 0 and len(medias.DESCRIPTION) > 500:
+                                    session.refresh(media_model)
+                                    media_model.media_title = medias.TITLE
+                                    media_model.media_caption = medias.DESCRIPTION
+                                    media_id_for_caption_button = media_model.id
+                                    session.commit()
 
-                    except Exception as e:
-                        logger.exception(f"Failed saving media to channel: {e}")
+                            logger.info(f"Media saved to channel: {saved_media.message_id}")
+
+                except Exception as e:
+
+                    logger.exception(f"Failed upload and save: {e}")
+
+            if media_id_for_caption_button:
+
+                button = InlineKeyboardMarkup(
+                    inline_keyboard=[
+                        [
+                            InlineKeyboardButton(
+                                text=_("GET_MEDIA_CAPTION_BUTTON"), 
+                                callback_data=InlineButtonsData.get_media_caption(media_id_for_caption_button)
+                            ),
+                        ],
+                    ],
+                )
+                await client.send_message(
+                    chat_id=chat_id,
+                    text=_("GET_MEDIA_CAPTION"),
+                    reply_markup=button,
+                    reply_to_message_id=reply_to_message_id,
+                    parse_mode=ParseMode.HTML
+                )
 
     except Exception as e:
         logger.exception(f"Task failed: {e}")
@@ -295,17 +329,15 @@ async def _download_task(
         if client:
             try:
                 with with_language(language_code):
-                    await client.send_message(
-                        chat_id,
-                        _("ERROR"),
-                        reply_to_message_id=reply_to_message_id,
-                        parse_mode=ParseMode.HTML
-                    )
+                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
             except:
                 pass
 
     finally:
         delete_step(sender_id)
+
+        if uploading_message:
+            await uploading_message.delete()
 
         if client and wait_message_id:
             try:
@@ -348,8 +380,14 @@ async def _download_task(
                 pass
 
 
-def download_task(sender_id: int, chat_id: int, language_code: str, url: str,
-                  reply_to_message_id: int, wait_message_id: int) -> None:
+def download_task(
+    sender_id: int, 
+    chat_id: int, 
+    language_code: str, 
+    url: str,
+    reply_to_message_id: int,
+    wait_message_id: int
+) -> None:
 
     logger.info(f"RQ Worker: Running task on URL: {url}")
 

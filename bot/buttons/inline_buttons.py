@@ -35,13 +35,12 @@ class InlineButtonsData:
     MESSAGE_TO_SUPPORT_CONFIRM_RULES = b"MESSAGE_TO_SUPPORT_CONFIRM_RULES"
     SELECT_LANGUAGE = b"SELECT_LANGUAGE_"
     SELECT_CHANNEL_REGION = b"SELECT_CHANNEL_REGION_"
+    GET_MEDIA_CAPTION = b"GET_MEDIA_CAPTION_"
 
-    select_channel_region = lambda lang: f"{InlineButtonsData.SELECT_CHANNEL_REGION.decode()}{lang}".encode(
-    )
-    select_language = lambda lang: f"{InlineButtonsData.SELECT_LANGUAGE.decode()}{lang}".encode(
-    )
-    delete_channel = lambda channel_id: f"{InlineButtonsData.DELETE_CHANNEL.decode()}{channel_id}".encode(
-    )
+    get_media_caption = lambda media_id: f"{InlineButtonsData.GET_MEDIA_CAPTION.decode()}{media_id}"
+    select_channel_region = lambda lang: f"{InlineButtonsData.SELECT_CHANNEL_REGION.decode()}{lang}".encode()
+    select_language = lambda lang: f"{InlineButtonsData.SELECT_LANGUAGE.decode()}{lang}".encode()
+    delete_channel = lambda channel_id: f"{InlineButtonsData.DELETE_CHANNEL.decode()}{channel_id}".encode()
 
 
 # all backs enum, using for InlineButtons.back_to
@@ -191,3 +190,11 @@ class InlineButtons:
         buttons = [items[i:i + 2] for i in range(0, len(items), 2)]
 
         return buttons
+
+    @staticmethod
+    def get_media_caption(media_id: int):
+        return (
+            (
+                Button.inline(text=_("GET_MEDIA_CAPTION_BUTTON"), data=InlineButtonsData.get_media_caption(media_id=media_id).encode()),
+            ),
+        )
