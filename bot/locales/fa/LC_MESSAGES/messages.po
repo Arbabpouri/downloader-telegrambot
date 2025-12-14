@@ -2,12 +2,11 @@
 # Copyright (C) 2025 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
-
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-11 13:19+0330\n"
+"POT-Creation-Date: 2025-12-14 11:46+0330\n"
 "PO-Revision-Date: 2025-11-29 17:51+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -19,108 +18,110 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 # --- 🎛 دکمه‌های شیشه‌ای (Inline Buttons) ---
-#: buttons/inline_buttons.py:64
+#: buttons/inline_buttons.py:63
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "🗑 حذف کانال"
 
-#: buttons/inline_buttons.py:70
+#: buttons/inline_buttons.py:69
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ افزودن کانال"
 
-#: buttons/inline_buttons.py:101
+#: buttons/inline_buttons.py:100
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "✅ تأیید عضویت"
 
-#: buttons/inline_buttons.py:108
+#: buttons/inline_buttons.py:107
 msgid "BOT_STATS_BUTTON"
 msgstr "📊 آمار ربات"
 
-#: buttons/inline_buttons.py:110
+#: buttons/inline_buttons.py:109
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👑 پنل ادمین"
 
-#: buttons/inline_buttons.py:112
+#: buttons/inline_buttons.py:111
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👤 پنل کاربر"
 
-#: buttons/inline_buttons.py:114
+#: buttons/inline_buttons.py:113
 msgid "SEND_PANEL_BUTTON"
 msgstr "📢 پنل ارسال همگانی"
 
-#: buttons/inline_buttons.py:116
+#: buttons/inline_buttons.py:115
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔗 پنل کانال‌ها"
 
-#: buttons/inline_buttons.py:118
+#: buttons/inline_buttons.py:117
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ تنظیمات"
 
-#: buttons/inline_buttons.py:125
+#: buttons/inline_buttons.py:124
 msgid "ADD_ADMIN_BUTTON"
 msgstr "👑 افزودن ادمین"
 
-#: buttons/inline_buttons.py:127
+#: buttons/inline_buttons.py:126
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "🗑 حذف ادمین"
 
-#: buttons/inline_buttons.py:129
+#: buttons/inline_buttons.py:128
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "📋 مشاهده ادمین‌ها"
 
-#: buttons/inline_buttons.py:137
+#: buttons/inline_buttons.py:136
 msgid "BAN_USER_BUTTON"
 msgstr "⛔️ بن کاربر"
 
-#: buttons/inline_buttons.py:139
+#: buttons/inline_buttons.py:138
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ آزادسازی کاربر"
 
-#: buttons/inline_buttons.py:142
+#: buttons/inline_buttons.py:141
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "📄 جزئیات کاربر"
 
-#: buttons/inline_buttons.py:144
+#: buttons/inline_buttons.py:143
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "💎 افزایش موجودی"
 
-#: buttons/inline_buttons.py:146
+#: buttons/inline_buttons.py:145
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "📉 کاهش موجودی"
 
-#: buttons/inline_buttons.py:153
+#: buttons/inline_buttons.py:152
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📤 ارسال به کاربر"
 
-#: buttons/inline_buttons.py:155
+#: buttons/inline_buttons.py:154
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "🌍 ارسال به همه کاربران"
 
-#: buttons/inline_buttons.py:157
+#: buttons/inline_buttons.py:156
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "↪️ فوروارد به کاربر"
 
-#: buttons/inline_buttons.py:159
+#: buttons/inline_buttons.py:158
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "🔄 فوروارد به همه کاربران"
 
-#: buttons/inline_buttons.py:167
+#: buttons/inline_buttons.py:166 buttons/inline_buttons.py:173
 msgid "BACK_BUTTON"
 msgstr "🔙 بازگشت"
 
-#: buttons/inline_buttons.py:174
-msgid "BACK_BUTTON"
-msgstr "🔙 بازگشت"
-
-#: buttons/inline_buttons.py:180
+#: buttons/inline_buttons.py:179
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 متوجه شدم"
 
+#: buttons/inline_buttons.py:198 functions/download_task.py:320
+#: handlers/download_media_handlers.py:138
+
+msgid "GET_MEDIA_CAPTION"
+msgstr "📄 برای دریافت <b>کپشن کامل</b>، روی دکمه زیر کلیک کنید 👇"
+
 # --- 📝 دکمه‌های متنی (Text Buttons) ---
-#: buttons/text_buttons.py:10
+#: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
 msgid "ADD_BOT_TO_GROUP"
 msgstr "🤖 افزودن ربات به گروه"
 
-#: buttons/text_buttons.py:13
+#: buttons/text_buttons.py:13 handlers/main_menu_handlers.py:19
 msgid "CHANGE_COUNTRY_SETTING"
 msgstr "🌐 تنظیمات زبان"
 
@@ -142,43 +143,50 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠️ <b>برای ادامه استفاده از ربات، لطفاً در کانال‌های رسمی ما عضو شوید:</b>"
 
-#: functions/download_task.py:194
+#: functions/download_task.py:204 functions/download_task.py:217
 msgid "MEDIA_NOT_FOUND"
-msgstr "🔍 <b>رسانه‌ای برای دانلود یافت نشد. لطفاً لینک را بررسی و مجدداً تلاش کنید.</b>"
-
-#: functions/download_task.py:202
-msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr ""
+"🔍 <b>رسانه‌ای برای دانلود یافت نشد. لطفاً لینک را بررسی و مجدداً تلاش "
+"کنید.</b>"
 
-#: functions/download_task.py:207
-msgid "MEDIA_NOT_FOUND"
-msgstr "🔍 <b>رسانه‌ای برای دانلود یافت نشد. لطفاً لینک را بررسی و مجدداً تلاش کنید.</b>"
+#: functions/download_task.py:212
+msgid "YOUTUBE_COOKIE_EXPIRED"
+msgstr "⭕️ <b>کوکی یوتیوب</b> منقضی شده است، لطفاً آن را جایگزین کنید."
 
-#: functions/download_task.py:214
+#: functions/download_task.py:222 functions/download_task.py:331
+#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
+#: handlers/channels_settings.py:84 handlers/channels_settings.py:129
 msgid "ERROR"
 msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
 
-#: functions/download_task.py:224
+#: functions/download_task.py:227 handlers/download_media_handlers.py:55
+msgid "MEDIA_DOWNLOADED"
+msgstr ""
+"{title}\n"
+"\n"
+"{description}\n"
+"\n"
+"✨ <i>دانلود شده توسط</i> <a "
+"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: functions/download_task.py:235
 msgid "UPLOADING"
 msgstr "📤 <b>در حال آپلود رسانه شما... لطفاً صبر کنید.</b>"
 
-#: functions/download_task.py:228
-msgid "MEDIA_DOWNLOADED"
-msgstr ""
-"{title}\n\n"
-"{description}\n\n"
-"✨ <i>دانلود شده توسط</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+#: functions/download_task.py:312
 
-#: functions/download_task.py:314
-msgid "ERROR"
-msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
+msgid "GET_MEDIA_CAPTION_BUTTON"
+msgstr "🔍 دریافت کپشن"
 
-#: functions/download_task.py:335
+#: functions/download_task.py:352
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
-"⚠️ <b>به دلیل سیاست محتوا، این رسانه پس از <code>{DELETE_MEDIA_TIME_LIMIT}</code> ثانیه حذف خواهد شد. در صورت نیاز، آن را در جای دیگری ذخیره کنید.</b>"
+"⚠️ <b>به دلیل سیاست محتوا، این رسانه پس از "
+"<code>{DELETE_MEDIA_TIME_LIMIT}</code> ثانیه حذف خواهد شد. در صورت نیاز، "
+"آن را در جای دیگری ذخیره کنید.</b>"
 
-#: handlers/admin_settings_handlers.py:24
+#: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
+#: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
 msgid "SELECT"
 msgstr "📌 <b>لطفاً یک گزینه انتخاب کنید:</b> 👇"
 
@@ -189,10 +197,11 @@ msgstr ""
 "\n"
 
 #: handlers/admin_settings_handlers.py:56
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
-
-#: handlers/admin_settings_handlers.py:68
+#: handlers/admin_settings_handlers.py:68 handlers/send_message_settings.py:47
+#: handlers/send_message_settings.py:59 handlers/send_message_settings.py:71
+#: handlers/users_settings_handlers.py:32
+#: handlers/users_settings_handlers.py:44
+#: handlers/users_settings_handlers.py:56
 msgid "ENTER_USER_ID"
 msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
 
@@ -201,20 +210,21 @@ msgid "ADMIN_PANEL"
 msgstr "🎛 <b>به پنل کنترل ادمین خوش آمدید.</b>"
 
 #: handlers/admin_settings_handlers.py:105
+#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:123
 msgid "ADDED"
 msgstr "✅ <b>با موفقیت افزوده شد.</b>"
 
 #: handlers/admin_settings_handlers.py:109
+#: handlers/admin_settings_handlers.py:133
+#: handlers/send_message_settings.py:141 handlers/users_settings_handlers.py:85
+#: handlers/users_settings_handlers.py:109
+#: handlers/users_settings_handlers.py:137
 msgid "USER_NOT_EXIST"
 msgstr "👤 <b>این کاربر وجود ندارد. لطفاً شناسه را تأیید کنید.</b>"
 
-#: handlers/admin_settings_handlers.py:129
+#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
 msgid "DELETED"
 msgstr "🗑 <b>با موفقیت حذف شد.</b>"
-
-#: handlers/admin_settings_handlers.py:133
-msgid "USER_NOT_EXIST"
-msgstr "👤 <b>این کاربر وجود ندارد. لطفاً شناسه را تأیید کنید.</b>"
 
 #: handlers/admin_settings_handlers.py:147
 msgid "NO_FILE_ATTACHED_OR_INVALID"
@@ -228,18 +238,7 @@ msgstr "❌ <b>دانلود فایل ناموفق بود. لطفاً منبع ر
 msgid "INVALID_FILE_TYPE"
 msgstr "🚫 <b>نوع فایل نامعتبر است. لطفاً یک فرمت پشتیبانی‌شده آپلود کنید.</b>"
 
-#: handlers/admin_settings_handlers.py:170
-msgid "ADDED"
-msgstr "✅ <b>با موفقیت افزوده شد.</b>"
-
-#: handlers/back_handlers.py:20
-msgid "BACKED"
-msgstr "🔙 <b>به منوی قبلی بازگشتید.</b>"
-
-#: handlers/back_handlers.py:33
-msgid "BACKED"
-msgstr "🔙 <b>به منوی قبلی بازگشتید.</b>"
-
+#: handlers/back_handlers.py:20 handlers/back_handlers.py:33
 #: handlers/back_handlers.py:46
 msgid "BACKED"
 msgstr "🔙 <b>به منوی قبلی بازگشتید.</b>"
@@ -256,67 +255,32 @@ msgstr ""
 "📅 <b>کاربران (۷ روز گذشته):</b> <code>{users_7day:,}</code>\n"
 "🗓 <b>کاربران (۳۰ روز گذشته):</b> <code>{users_30day:,}</code>\n"
 
-#: handlers/cancel_handlers.py:17
+#: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
 msgid "CANCELED"
 msgstr "🛑 <b>عملیات با موفقیت لغو شد.</b>"
 
-#: handlers/cancel_handlers.py:19
-msgid "ERROR"
-msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
-
-#: handlers/cancel_handlers.py:30
-msgid "CANCELED"
-msgstr "🛑 <b>عملیات با موفقیت لغو شد.</b>"
-
-#: handlers/cancel_handlers.py:33
-msgid "ERROR"
-msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
-
-#: handlers/channels_settings.py:28
-msgid "SELECT"
-msgstr "📌 <b>لطفاً یک گزینه انتخاب کنید:</b> 👇"
-
-#: handlers/channels_settings.py:42
+#: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
 msgstr "🌐 <b>لطفاً زبان مورد نظر خود را انتخاب کنید:</b> 👇"
 
-#: handlers/channels_settings.py:63
+#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
+#: handlers/channels_settings.py:128
 msgid "ADD_CHANNEL"
-msgstr "📌 <b>مرحله ۱:</b> ربات را در کانال خود ادمین کنید.\n<b>مرحله ۲:</b> یک پیام از آن کانال به اینجا فوروارد کنید."
-
-#: handlers/channels_settings.py:82
-msgid "DELETED"
-msgstr "🗑 <b>با موفقیت حذف شد.</b>"
-
-#: handlers/channels_settings.py:84
-msgid "ERROR"
-msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
-
-#: handlers/channels_settings.py:103
-msgid "ADD_CHANNEL"
-msgstr "📌 <b>مرحله ۱:</b> ربات را در کانال خود ادمین کنید.\n<b>مرحله ۲:</b> یک پیام از آن کانال به اینجا فوروارد کنید."
+msgstr ""
+"📌 <b>مرحله ۱:</b> ربات را در کانال خود ادمین کنید.\n"
+"<b>مرحله ۲:</b> یک پیام از آن کانال به اینجا فوروارد کنید."
 
 #: handlers/channels_settings.py:106
 msgid "BOT_NOT_ADMIN"
-msgstr "🤖 <b>ربات در این کانال مدیر نیست. لطفاً ابتدا دسترسی‌های ادمین را به آن بدهید.</b>"
+msgstr ""
+"🤖 <b>ربات در این کانال مدیر نیست. لطفاً ابتدا دسترسی‌های ادمین را به آن "
+"بدهید.</b>"
 
-#: handlers/channels_settings.py:122
-msgid "ADDED"
-msgstr "✅ <b>با موفقیت افزوده شد.</b>"
-
-#: handlers/channels_settings.py:124
+#: handlers/channels_settings.py:125
 msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠️ <b>این کانال قبلاً در سیستم ثبت شده است.</b>"
 
-#: handlers/channels_settings.py:127
-msgid "ADD_CHANNEL"
-msgstr "📌 <b>مرحله ۱:</b> ربات را در کانال خود ادمین کنید.\n<b>مرحله ۲:</b> یک پیام از آن کانال به اینجا فوروارد کنید."
-
-#: handlers/channels_settings.py:128
-msgid "ERROR"
-msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
-
-#: handlers/channels_settings.py:158
+#: handlers/channels_settings.py:159
 msgid "YOU_LEFT_FROM_CHANNEL"
 msgstr "🚪 <b>شما از کانال زیر خارج شدید:</b> <code>{channel_name}</code>"
 
@@ -324,29 +288,14 @@ msgstr "🚪 <b>شما از کانال زیر خارج شدید:</b> <code>{chan
 msgid "LANGUAGE_SELECTED"
 msgstr "✅ <b>ترجیح زبان با موفقیت ذخیره شد!</b>"
 
-#: handlers/check_user_handler.py:40
+#: handlers/check_user_handler.py:40 handlers/check_user_handler.py:48
+#: handlers/check_user_handler.py:80
 msgid "START_MENU"
 msgstr ""
 "👋 <b>سلام، کاربر عزیز!</b> ❤️\n"
 "\n"
-"به سادگی <b>لینک محتوای مورد نظر خود را کپی و ارسال کنید</b>، و من آن را برای شما دانلود می‌کنم!\n"
-"\n"
-"<b>📢 پلتفرم‌های پشتیبانی‌شده:</b>\n"
-"• 📷 اینستاگرام\n"
-"• 🎵 ساوندکلاود\n"
-"• 🎬 تیک‌تاک\n"
-"• 📌 پینترست\n"
-"• 🐦 توییتر / ایکس\n"
-"• ▶️ یوتیوب\n"
-"\n"
-"<i>با ارسال یک لینک شروع کنید...</i>"
-
-#: handlers/check_user_handler.py:48
-msgid "START_MENU"
-msgstr ""
-"👋 <b>سلام، کاربر عزیز!</b> ❤️\n"
-"\n"
-"به سادگی <b>لینک محتوای مورد نظر خود را کپی و ارسال کنید</b>، و من آن را برای شما دانلود می‌کنم!\n"
+"به سادگی <b>لینک محتوای مورد نظر خود را کپی و ارسال کنید</b>، و من آن را "
+"برای شما دانلود می‌کنم!\n"
 "\n"
 "<b>📢 پلتفرم‌های پشتیبانی‌شده:</b>\n"
 "• 📷 اینستاگرام\n"
@@ -362,27 +311,11 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>پنل تنظیمات کاربر</b>"
 
-#: handlers/check_user_handler.py:80
-msgid "START_MENU"
-msgstr ""
-"👋 <b>سلام، کاربر عزیز!</b> ❤️\n"
-"\n"
-"به سادگی <b>لینک محتوای مورد نظر خود را کپی و ارسال کنید</b>، و من آن را برای شما دانلود می‌کنم!\n"
-"\n"
-"<b>📢 پلتفرم‌های پشتیبانی‌شده:</b>\n"
-"• 📷 اینستاگرام\n"
-"• 🎵 ساوندکلاود\n"
-"• 🎬 تیک‌تاک\n"
-"• 📌 پینترست\n"
-"• 🐦 توییتر / ایکس\n"
-"• ▶️ یوتیوب\n"
-"\n"
-"<i>با ارسال یک لینک شروع کنید...</i>"
-
-#: handlers/download_media_handlers.py:45
+#: handlers/download_media_handlers.py:90
 msgid "SEND_PLATFORM_URL"
 msgstr ""
-"🔗 <b>لطفاً یک آدرس معتبر از یکی از پلتفرم‌های پشتیبانی‌شده ارسال کنید.</b>\n"
+"🔗 <b>لطفاً یک آدرس معتبر از یکی از پلتفرم‌های پشتیبانی‌شده ارسال "
+"کنید.</b>\n"
 "\n"
 "<b>✅ پلتفرم‌های پشتیبانی‌شده:</b>\n"
 "• 📷 اینستاگرام\n"
@@ -394,109 +327,43 @@ msgstr ""
 "\n"
 "<i>فقط لینک را اینجا پیست کنید...</i>"
 
-#: handlers/download_media_handlers.py:58
+#: handlers/download_media_handlers.py:101
+#: handlers/download_media_handlers.py:162
 msgid "PLEASE_START_BOT"
-msgstr "🤖 <b>این کاربر باید ابتدا ربات را استارت کند تا بتواند از این قابلیت استفاده نماید.</b>"
+msgstr ""
+"🤖 <b>این کاربر باید ابتدا ربات را استارت کند تا بتواند از این قابلیت "
+"استفاده نماید.</b>"
 
-#: handlers/download_media_handlers.py:92
+#: handlers/download_media_handlers.py:149
 msgid "PLEASE_WAIT"
 msgstr "⏳ <b>در حال پردازش درخواست شما... لطفاً کمی صبر کنید.</b>"
-
-#: handlers/download_media_handlers.py:104
-msgid "PLEASE_START_BOT"
-msgstr "🤖 <b>این کاربر باید ابتدا ربات را استارت کند تا بتواند از این قابلیت استفاده نماید.</b>"
-
-#: handlers/main_menu_handlers.py:19
-msgid "CHANGE_COUNTRY_SETTING"
-msgstr "🌐 تنظیمات زبان"
-
-#: handlers/main_menu_handlers.py:22
-msgid "SHOW_REGION"
-msgstr "🌐 <b>لطفاً زبان مورد نظر خود را انتخاب کنید:</b> 👇"
-
-#: handlers/main_menu_handlers.py:36
-msgid "ADD_BOT_TO_GROUP"
-msgstr "🤖 افزودن ربات به گروه"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
 msgstr "📌 <b>برای افزودن این ربات به گروه خود، کافیست روی دکمه زیر کلیک کنید:</b>"
 
-#: handlers/send_message_settings.py:24
-msgid "SELECT"
-msgstr "📌 <b>لطفاً یک گزینه انتخاب کنید:</b> 👇"
-
-#: handlers/send_message_settings.py:35
+#: handlers/send_message_settings.py:35 handlers/send_message_settings.py:138
 msgid "ENTER_MESSAGE"
 msgstr "💬 <b>لطفاً پیام خود را بنویسید:</b>"
-
-#: handlers/send_message_settings.py:47
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
-
-#: handlers/send_message_settings.py:59
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
-
-#: handlers/send_message_settings.py:71
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
 
 #: handlers/send_message_settings.py:96
 msgid "SENDING"
 msgstr "📨 <b>در حال ارسال پیام شما... لطفاً صبر کنید.</b>"
 
-#: handlers/send_message_settings.py:111
+#: handlers/send_message_settings.py:111 handlers/send_message_settings.py:167
 msgid "MESSAGE_SENDED"
-msgstr "✅ <b>پیام شما با موفقیت به <code>{success_num:,}</code> کاربر تحویل داده شد.</b>"
-
-#: handlers/send_message_settings.py:138
-msgid "ENTER_MESSAGE"
-msgstr "💬 <b>لطفاً پیام خود را بنویسید:</b>"
-
-#: handlers/send_message_settings.py:141
-msgid "USER_NOT_EXIST"
-msgstr "👤 <b>این کاربر وجود ندارد. لطفاً شناسه را تأیید کنید.</b>"
-
-#: handlers/send_message_settings.py:167
-msgid "MESSAGE_SENDED"
-msgstr "✅ <b>پیام شما با موفقیت به <code>{success_num:,}</code> کاربر تحویل داده شد.</b>"
+msgstr ""
+"✅ <b>پیام شما با موفقیت به <code>{success_num:,}</code> کاربر تحویل داده "
+"شد.</b>"
 
 #: handlers/send_message_settings.py:170
 msgid "NOT_SEND"
 msgstr "⚠️ <b>پیام تحویل داده نشد (ممکن است کاربر ربات را مسدود کرده باشد).</b>"
 
-#: handlers/users_settings_handlers.py:21
-msgid "SELECT"
-msgstr "📌 <b>لطفاً یک گزینه انتخاب کنید:</b> 👇"
-
-#: handlers/users_settings_handlers.py:32
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
-
-#: handlers/users_settings_handlers.py:44
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
-
-#: handlers/users_settings_handlers.py:56
-msgid "ENTER_USER_ID"
-msgstr "🔢 <b>لطفاً شناسه عددی کاربر را وارد کنید:</b>"
-
 #: handlers/users_settings_handlers.py:81
-msgid "UPDATED"
-msgstr "✅ <b>بروزرسانی با موفقیت انجام شد.</b>"
-
-#: handlers/users_settings_handlers.py:85
-msgid "USER_NOT_EXIST"
-msgstr "👤 <b>این کاربر وجود ندارد. لطفاً شناسه را تأیید کنید.</b>"
-
 #: handlers/users_settings_handlers.py:105
 msgid "UPDATED"
 msgstr "✅ <b>بروزرسانی با موفقیت انجام شد.</b>"
-
-#: handlers/users_settings_handlers.py:109
-msgid "USER_NOT_EXIST"
-msgstr "👤 <b>این کاربر وجود ندارد. لطفاً شناسه را تأیید کنید.</b>"
 
 #: handlers/users_settings_handlers.py:128
 msgid "USER_INFO"
@@ -507,6 +374,3 @@ msgstr ""
 "💰 <b>موجودی:</b> <code>{balance:,} تومان</code>\n"
 "🤝 <b>معرف‌ها:</b> <code>{referrals_count}</code>"
 
-#: handlers/users_settings_handlers.py:137
-msgid "USER_NOT_EXIST"
-msgstr "👤 <b>این کاربر وجود ندارد. لطفاً شناسه را تأیید کنید.</b>"
