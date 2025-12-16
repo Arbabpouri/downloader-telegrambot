@@ -59,15 +59,15 @@ class InlineButtons:
         buttons = []
 
         for channel in channels:
-            buttons.append((
-                Button.inline(text=_("DELETE_CHANNEL_BUTTON"),
-                              data=InlineButtonsData.delete_channel(
-                                  channel.channel_id)),
-                Button.url(text=channel.channel_name, url=channel.channel_url),
-            ))
+            buttons.append(
+                (
+                    Button.inline(text=_("DELETE_CHANNEL_BUTTON"), data=InlineButtonsData.delete_channel(channel.channel_id)),
+                    Button.inline(text=channel.channel_region),
+                    Button.url(text=channel.channel_name, url=channel.channel_url),
+                )
+            )
 
-        buttons.append((Button.inline(text=_("ADD_CHANNEL_BUTTON"),
-                                      data=InlineButtonsData.ADD_CHANNEL), ))
+        buttons.append((Button.inline(text=_("ADD_CHANNEL_BUTTON"),data=InlineButtonsData.ADD_CHANNEL), ))
 
         buttons.append((InlineButtons.back_to(BackToEnum.ADMIN_PANEL), ))
         return buttons
