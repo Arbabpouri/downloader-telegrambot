@@ -40,7 +40,7 @@ class InlineButtonsData:
     get_media_caption = lambda media_id: f"{InlineButtonsData.GET_MEDIA_CAPTION.decode()}{media_id}"
     select_channel_region = lambda lang: f"{InlineButtonsData.SELECT_CHANNEL_REGION.decode()}{lang}".encode()
     select_language = lambda lang: f"{InlineButtonsData.SELECT_LANGUAGE.decode()}{lang}".encode()
-    delete_channel = lambda channel_id: f"{InlineButtonsData.DELETE_CHANNEL.decode()}{channel_id}".encode()
+    delete_channel = lambda channel_id, channel_region: f"{InlineButtonsData.DELETE_CHANNEL.decode()}{channel_id}_{channel_region}".encode()
 
 
 # all backs enum, using for InlineButtons.back_to
@@ -61,7 +61,10 @@ class InlineButtons:
         for channel in channels:
             buttons.append(
                 (
-                    Button.inline(text=_("DELETE_CHANNEL_BUTTON"), data=InlineButtonsData.delete_channel(channel.channel_id)),
+                    Button.inline(
+                        text=_("DELETE_CHANNEL_BUTTON"), 
+                        data=InlineButtonsData.delete_channel(channel_id=channel.channel_id, channel_region=channel.channel_region)
+                    ),
                     Button.inline(text=channel.channel_region),
                     Button.url(text=channel.channel_name, url=channel.channel_url),
                 )
