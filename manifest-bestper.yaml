@@ -11,7 +11,7 @@ metadata:
 data:
   SESSION_NAME: "DownloaderBot"
   BOT_USERNAME: "BestPerDLBot"
-  BOT_NAME: "BestPer دانلودر"
+  BOT_NAME: "BestPer Downloader"
   SUPPORT_USERNAME: "BestPerDL"
   SUPPORT_CHANNEL_URL: "https://t.me/BestPerDL"
   MEDIA_CHANNEL: "-1003174066624"
