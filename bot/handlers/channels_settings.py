@@ -71,15 +71,30 @@ async def select_channel_region(event: CallbackQuery.Event) -> None:
 async def delete_channel(event: CallbackQuery.Event) -> None:
     try:
         with with_user_language(event.sender_id):
-            channel_id = int(str(event.data.decode()).replace(InlineButtonsData.DELETE_CHANNEL.decode(), ''))
+
+            channel_info = str(event.data.decode()).replace(InlineButtonsData.DELETE_CHANNEL.decode(), '')
+            channel_info = channel_info.split('_')
+            
+            if len(channel_info) != 2:
+                return
+            
+            channel_id, channel_region = channel_info
+
+            if not channel_id.isdigit():
+                return
+
             with SessionLocal() as session:
-                channel = session.query(ChannelModel).filter_by(channel_id=channel_id).first()
+                channel = session.query(ChannelModel).filter_by(channel_id=channel_id, channel_region=channel_region).first()
                 channels = session.query(ChannelModel).all()
+                
                 if channel:
+                
                     session.delete(channel)
                     session.commit()
                     channels.remove(channel)
+                
                     await event.edit(_("DELETED"), buttons=await InlineButtons.channels_panel(channels=channels))
+                
                 else:
                     await event.edit(_("ERROR"), buttons=await InlineButtons.channels_panel(channels=channels))
     except Exception as e:
