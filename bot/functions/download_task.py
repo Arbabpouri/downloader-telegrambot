@@ -225,9 +225,15 @@ async def _download_task(
 
             # Upload medias
 
+            description = medias.DESCRIPTION or ""
+            is_caption_truncated = len(description) > 500
+            visible_description = description[:500]
+            if is_caption_truncated:
+                visible_description = f"{visible_description}…"
+
             caption = _("MEDIA_DOWNLOADED").format(
                 title=medias.TITLE or "",
-                description=(medias.DESCRIPTION or "")[:500],
+                description=visible_description,
                 BOT_USERNAME=BOT_USERNAME or "",
                 BOT_NAME=BOT_NAME or ""
             )
@@ -293,7 +299,7 @@ async def _download_task(
                                 session.add(media_model)
                                 session.commit()
 
-                                if index == 0 and len(medias.DESCRIPTION) > 500:
+                                if index == 0 and is_caption_truncated:
                                     session.refresh(media_model)
                                     media_model.media_title = medias.TITLE
                                     media_model.media_caption = medias.DESCRIPTION
@@ -318,21 +324,12 @@ async def _download_task(
                         ],
                     ],
                 )
-                if isinstance(downloader, TwitterDownloader):
-                    target_message_id = first_media_message_id or (media_sended.message_id if media_sended else None)
-                    if target_message_id:
-                        await client.edit_message_reply_markup(
-                            chat_id=chat_id,
-                            message_id=target_message_id,
-                            reply_markup=button,
-                        )
-                else:
-                    await client.send_message(
+                target_message_id = first_media_message_id or (media_sended.message_id if media_sended else None)
+                if target_message_id:
+                    await client.edit_message_reply_markup(
                         chat_id=chat_id,
-                        text=_("GET_MEDIA_CAPTION"),
+                        message_id=target_message_id,
                         reply_markup=button,
-                        reply_to_message_id=reply_to_message_id,
-                        parse_mode=ParseMode.HTML
                     )
 
     except Exception as e:

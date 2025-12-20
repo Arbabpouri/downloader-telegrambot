@@ -175,7 +175,7 @@ msgstr "📤 <b>Uploading your media... Please wait.</b>"
 #: functions/download_task.py:312
 
 msgid "GET_MEDIA_CAPTION_BUTTON"
-msgstr "🔍 Get caption"
+msgstr "Download caption 📥"
 
 #: functions/download_task.py:352
 msgid "DELETE_MEDIA_WARN"
@@ -369,4 +369,3 @@ msgstr ""
 "🆔 <b>User ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Balance:</b> <code>{balance:,} Toman</code>\n"
 "🤝 <b>Referrals:</b> <code>{referrals_count}</code>"
-
