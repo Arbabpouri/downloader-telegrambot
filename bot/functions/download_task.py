@@ -153,6 +153,7 @@ async def _download_task(
     media_sended = None
     medias = None
     uploading_message = None
+    first_media_message_id: int | None = None
 
     try:
         # Detect downloader
@@ -269,6 +270,8 @@ async def _download_task(
 
                     # Save in media channel
                     if media_sended:
+                        if first_media_message_id is None:
+                            first_media_message_id = media_sended.message_id
 
                         saved_media = await client.copy_message(
                             chat_id=channel_id,
@@ -315,13 +318,22 @@ async def _download_task(
                         ],
                     ],
                 )
-                await client.send_message(
-                    chat_id=chat_id,
-                    text=_("GET_MEDIA_CAPTION"),
-                    reply_markup=button,
-                    reply_to_message_id=reply_to_message_id,
-                    parse_mode=ParseMode.HTML
-                )
+                if isinstance(downloader, TwitterDownloader):
+                    target_message_id = first_media_message_id or (media_sended.message_id if media_sended else None)
+                    if target_message_id:
+                        await client.edit_message_reply_markup(
+                            chat_id=chat_id,
+                            message_id=target_message_id,
+                            reply_markup=button,
+                        )
+                else:
+                    await client.send_message(
+                        chat_id=chat_id,
+                        text=_("GET_MEDIA_CAPTION"),
+                        reply_markup=button,
+                        reply_to_message_id=reply_to_message_id,
+                        parse_mode=ParseMode.HTML
+                    )
 
     except Exception as e:
         logger.exception(f"Task failed: {e}")
