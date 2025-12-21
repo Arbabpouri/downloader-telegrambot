@@ -176,7 +176,7 @@ msgstr "📤 <b>در حال آپلود رسانه شما... لطفاً صبر ک
 #: functions/download_task.py:312
 
 msgid "GET_MEDIA_CAPTION_BUTTON"
-msgstr "🔍 دریافت کپشن"
+msgstr "دانلود کپشن 📥"
 
 #: functions/download_task.py:352
 msgid "DELETE_MEDIA_WARN"
@@ -373,4 +373,3 @@ msgstr ""
 "🆔 <b>شناسه کاربر:</b> <code>{user_id}</code>\n"
 "💰 <b>موجودی:</b> <code>{balance:,} تومان</code>\n"
 "🤝 <b>معرف‌ها:</b> <code>{referrals_count}</code>"
-

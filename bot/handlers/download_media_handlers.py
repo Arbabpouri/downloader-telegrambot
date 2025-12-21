@@ -45,8 +45,6 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
         with SessionLocal() as session:
             media = session.query(MediaModel).filter_by(id=media_id).first()
 
-            await event.delete()
-
             if not (media and (media.media_title or media.media_caption)):
                 return
             
@@ -61,7 +59,7 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
                 )
                 LIMIT_CHAR = 1000
                 for i in range(0, len(caption), LIMIT_CHAR):
-                    await event.respond(caption[i:i+LIMIT_CHAR])
+                    await event.respond(caption[i:i+LIMIT_CHAR], reply_to=event.query.msg_id)
 
     except Exception as e:
         print('error in get_media_caption :', e)
@@ -126,20 +124,14 @@ async def download_media(event: Message) -> None:
                         session.commit()
                         break
 
-                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id)
-                    
-                    if media.media_title or media.media_caption:
+                    buttons = None
+                    if media_id_for_get_caption is None and (media.media_title or media.media_caption):
                         media_id_for_get_caption = media.id
+                        buttons = InlineButtons.get_media_caption(media_id=media_id_for_get_caption)
+
+                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id, buttons=buttons)
             
                 else:
-                    if media_id_for_get_caption:
-                        user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-                        lang = user.language_code if user and user.language_code else DEFAULT_LANGUAGE
-                        with with_language(lang=lang):
-                            await event.reply(
-                                _("GET_MEDIA_CAPTION"), 
-                                buttons=InlineButtons.get_media_caption(media_id=media_id_for_get_caption),
-                            )
                     return
 
         with with_user_language(event.sender_id):
