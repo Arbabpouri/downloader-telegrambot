@@ -83,7 +83,6 @@ def get_downloader(url) -> (
 
         elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
             downloader = TwitterDownloader(url)
-            is_delete = True
             logger.debug("Twitter downloader selected")
 
         elif re.match(r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))", url):
@@ -215,6 +214,7 @@ async def _download_task(
     media_sended = None
     medias = None
     uploading_message = None
+    is_delete = False
 
     try:
         # Detect downloader
@@ -223,6 +223,8 @@ async def _download_task(
         downloader = get_downloader(url=url)
         if not downloader:
             return
+        
+        is_delete = True if isinstance(downloader, TwitterDownloader) else False
 
         for i in range(3):
             medias = await downloader.get_medias()
