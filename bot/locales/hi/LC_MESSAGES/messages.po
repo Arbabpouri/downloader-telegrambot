@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 14:55+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -110,7 +110,7 @@ msgstr "📍 वापस"
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "⁉ मैं समझ गया"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:296
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 कैप्शन प्राप्त करें"
 
@@ -144,26 +144,25 @@ msgstr ""
 "⚠ <b>बॉट का उपयोग करने के लिए, आपको निम्नलिखित चैनलों में शामिल होना "
 "होगा:</b>"
 
-#: functions/download_task.py:132
-#, fuzzy
+#: functions/download_task.py:131
 msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "➖ व्यवस्थापक हटाएं"
+msgstr "🎶 ऑडियो फ़ाइल डाउनलोड करें"
 
-#: functions/download_task.py:241 functions/download_task.py:256
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>डाउनलोड के लिए मीडिया नहीं मिला</b> 👀"
 
-#: functions/download_task.py:249
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>YouTube कुकी</b> की अवधि समाप्त हो गई है, कृपया इसे बदलें।"
 
-#: functions/download_task.py:256 functions/download_task.py:357
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "📍 <b>एक त्रुटि हुई, कृपया बाद में पुनः प्रयास करें</b>"
 
-#: functions/download_task.py:270 handlers/download_media_handlers.py:50
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -173,11 +172,11 @@ msgstr ""
 "🚀 <i>द्वारा डाउनलोड किया गया</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:277
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>अपलोड हो रहा है...</b>"
 
-#: functions/download_task.py:379
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>अनुचित मीडिया की उपस्थिति के कारण, भेजे गए मीडिया "
@@ -306,7 +305,7 @@ msgstr "⚙️ <b>सेटिंग्स</b>"
 
 #: handlers/download_media_handlers.py:81
 msgid "AUDIO_EXTRACTION_STARTED"
-msgstr ""
+msgstr "♻️ ऑडियो फ़ाइल निकाली जा रही है, कृपया प्रतीक्षा करें..."
 
 #: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"

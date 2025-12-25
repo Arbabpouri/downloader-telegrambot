@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 14:55+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -111,7 +111,7 @@ msgstr "📍 Назад"
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "⁉ Зрозуміло"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:296
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 Отримати підпис"
 
@@ -145,26 +145,25 @@ msgstr ""
 "⚠ <b>Для використання бота ви повинні приєднатися до наступних "
 "каналів:</b>"
 
-#: functions/download_task.py:132
-#, fuzzy
+#: functions/download_task.py:131
 msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "➖ Видалити адміністратора"
+msgstr "🎶 Завантажити аудіофайл"
 
-#: functions/download_task.py:241 functions/download_task.py:256
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>Медіа для завантаження не знайдено</b> 👀"
 
-#: functions/download_task.py:249
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>Файл cookie YouTube</b> закінчився, будь ласка, замініть його."
 
-#: functions/download_task.py:256 functions/download_task.py:357
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "📍 <b>Сталася помилка, будь ласка, спробуйте пізніше</b>"
 
-#: functions/download_task.py:270 handlers/download_media_handlers.py:50
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -174,11 +173,11 @@ msgstr ""
 "🚀 <i>Завантажено через</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:277
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>Завантаження...</b>"
 
-#: functions/download_task.py:379
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>Через наявність неприйнятного контенту відправлені медіа будуть "
@@ -307,7 +306,7 @@ msgstr "⚙️ <b>Налаштування</b>"
 
 #: handlers/download_media_handlers.py:81
 msgid "AUDIO_EXTRACTION_STARTED"
-msgstr ""
+msgstr "♻️ Триває вилучення аудіофайлу, будь ласка, зачекайте..."
 
 #: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"

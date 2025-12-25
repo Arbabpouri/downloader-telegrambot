@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 14:55+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: be\n"
@@ -111,7 +111,7 @@ msgstr "🔙 Назад"
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 Зразумела"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:296
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 Атрымаць подпіс"
 
@@ -145,28 +145,27 @@ msgstr ""
 "⚠️ <b>Для працягу выкарыстання бота, калі ласка, далучайцеся да нашых "
 "афіцыйных каналаў:</b>"
 
-#: functions/download_task.py:132
-#, fuzzy
+#: functions/download_task.py:131
 msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "🗑 Выдаліць адміністратара"
+msgstr "🎶 Спампаваць аўдыяфайл"
 
-#: functions/download_task.py:241 functions/download_task.py:256
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr ""
 "🔍 <b>Медіа для загрузкі не знойдзена. Калі ласка, праверце спасылку і "
 "паспрабуйце зноў.</b>"
 
-#: functions/download_task.py:249
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>Cookie YouTube</b> скончыўся, калі ласка, замяніце яго."
 
-#: functions/download_task.py:256 functions/download_task.py:357
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "❌ <b>Адбылася нечаканая памылка. Калі ласка, паспрабуйце пазней.</b>"
 
-#: functions/download_task.py:270 handlers/download_media_handlers.py:50
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -176,11 +175,11 @@ msgstr ""
 "✨ <i>Загружана праз</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:277
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>Загружаем ваша медіа... Калі ласка, пачакайце.</b>"
 
-#: functions/download_task.py:379
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "⚠️ <b>З-за палітыкі кантэнту, гэта медіа будзе выдалена праз "
@@ -319,7 +318,7 @@ msgstr "⚙️ <b>Панэль Налад Карыстальніка</b>"
 
 #: handlers/download_media_handlers.py:81
 msgid "AUDIO_EXTRACTION_STARTED"
-msgstr ""
+msgstr "♻️ Ідзе выманне аўдыяфайла, калі ласка, пачакайце..."
 
 #: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"

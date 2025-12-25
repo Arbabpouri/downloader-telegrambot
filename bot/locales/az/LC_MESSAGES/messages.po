@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 14:55+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: az\n"
@@ -110,7 +110,7 @@ msgstr "🔙 Geri"
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 Başa Düşdüm"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:296
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 Başlığı al"
 
@@ -142,24 +142,23 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠️ <b>Botu istifadə etmək üçün, rəsmi kanallarımıza qoşulun:</b>"
 
-#: functions/download_task.py:132
-#, fuzzy
+#: functions/download_task.py:131
 msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "🗑 Admini Sil"
+msgstr "🎶 Səs faylını yüklə"
 
-#: functions/download_task.py:241 functions/download_task.py:256
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr ""
 "🔍 <b>Yükləmə üçün media tapılmadı. Linki yoxlayın və yenidən cəhd "
 "edin.</b>"
 
-#: functions/download_task.py:249
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr ""
 "⭕️ <b>YouTube kukisi</b>nin vaxtı bitib, zəhmət olmasa yenisi ilə əvəz "
 "edin."
 
-#: functions/download_task.py:256 functions/download_task.py:357
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
@@ -167,7 +166,7 @@ msgstr ""
 "❌ <b>Gözlənilməz xəta baş verdi. Zəhmət olmasa daha sonra yenidən cəhd "
 "edin.</b>"
 
-#: functions/download_task.py:270 handlers/download_media_handlers.py:50
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -177,11 +176,11 @@ msgstr ""
 "✨ <i>Tərəfindən yükləndi</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:277
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>Medianız yüklənir... Zəhmət olmasa gözləyin.</b>"
 
-#: functions/download_task.py:379
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "⚠️ <b>Məzmun siyasətinə görə, bu media "
@@ -318,7 +317,7 @@ msgstr "⚙️ <b>İstifadəçi Parametrləri Paneli</b>"
 
 #: handlers/download_media_handlers.py:81
 msgid "AUDIO_EXTRACTION_STARTED"
-msgstr ""
+msgstr "♻️ Səs faylı çıxarılır, zəhmət olmasa gözləyin..."
 
 #: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"

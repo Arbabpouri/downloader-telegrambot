@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 14:55+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uz\n"
@@ -110,7 +110,7 @@ msgstr "📍 Orqaga"
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "⁉ Tushundim"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:296
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 Tavsifni olish"
 
@@ -144,26 +144,25 @@ msgstr ""
 "⚠ <b>Botdan foydalanish uchun quyidagi kanallarga qo'shilishingiz "
 "kerak:</b>"
 
-#: functions/download_task.py:132
-#, fuzzy
+#: functions/download_task.py:131
 msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "➖ Administrator O'chirish"
+msgstr "🎶 Audio faylni yuklab olish"
 
-#: functions/download_task.py:241 functions/download_task.py:256
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr "✨ <b>Yuklash uchun media topilmadi</b> 👀"
 
-#: functions/download_task.py:249
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>YouTube cookie</b> muddati tugadi, iltimos, almashtiring."
 
-#: functions/download_task.py:256 functions/download_task.py:357
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "📍 <b>Xatolik yuz berdi, iltimos keyinroq qayta urinib ko'ring</b>"
 
-#: functions/download_task.py:270 handlers/download_media_handlers.py:50
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -172,11 +171,11 @@ msgstr ""
 "\n"
 "🚀 <i>Yuklandi</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:277
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>Yuklanmoqda...</b>"
 
-#: functions/download_task.py:379
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "🚫 <b>Nojo'ya media mavjud bo'lgani uchun yuborilgan media "
@@ -305,7 +304,7 @@ msgstr "⚙️ <b>Sozlamalar</b>"
 
 #: handlers/download_media_handlers.py:81
 msgid "AUDIO_EXTRACTION_STARTED"
-msgstr ""
+msgstr "♻️ Audio fayl ajratib olinmoqda, iltimos kuting..."
 
 #: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"

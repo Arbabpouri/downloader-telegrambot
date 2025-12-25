@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 14:55+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-11-29 17:51+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -110,7 +110,7 @@ msgstr "🔙 بازگشت"
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 متوجه شدم"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:296
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "دانلود کپشن 📥"
 
@@ -141,28 +141,27 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠️ <b>برای ادامه استفاده از ربات، لطفاً در کانال‌های رسمی ما عضو شوید:</b>"
 
-#: functions/download_task.py:132
-#, fuzzy
+#: functions/download_task.py:131
 msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "🗑 حذف ادمین"
+msgstr "🎶 دانلود فایل صوتی"
 
-#: functions/download_task.py:241 functions/download_task.py:256
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr ""
 "🔍 <b>رسانه‌ای برای دانلود یافت نشد. لطفاً لینک را بررسی و مجدداً تلاش "
 "کنید.</b>"
 
-#: functions/download_task.py:249
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>کوکی یوتیوب</b> منقضی شده است، لطفاً آن را جایگزین کنید."
 
-#: functions/download_task.py:256 functions/download_task.py:357
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
 #: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "❌ <b>یک خطای غیرمنتظره رخ داد. لطفاً بعداً تلاش کنید.</b>"
 
-#: functions/download_task.py:270 handlers/download_media_handlers.py:50
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -172,11 +171,11 @@ msgstr ""
 "✨ <i>دانلود شده توسط</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:277
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>در حال آپلود رسانه شما... لطفاً صبر کنید.</b>"
 
-#: functions/download_task.py:379
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "⚠️ <b>به دلیل سیاست محتوا، این رسانه پس از "
@@ -311,7 +310,7 @@ msgstr "⚙️ <b>پنل تنظیمات کاربر</b>"
 
 #: handlers/download_media_handlers.py:81
 msgid "AUDIO_EXTRACTION_STARTED"
-msgstr ""
+msgstr "♻️ درحال استخراج فایل صوتی، لطفاً صبر کنید..."
 
 #: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"
