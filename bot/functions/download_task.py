@@ -312,39 +312,39 @@ async def _download_task(
                             buttons=buttons
                         )
                     
-                    if not media_sended:
-                        continue
+                        if not media_sended:
+                            continue
 
-                    saved_media = await client.copy_message(
-                        chat_id=channel_id,
-                        from_chat_id=chat_id,
-                        message_id=media_sended.message_id,
-                        caption=caption,
-                        parse_mode=ParseMode.HTML,
-                        reply_markup=media_sended.reply_markup
-                    )
-
-                    if not saved_media:
-                        continue
-
-                    # Save media info in database
-                    with SessionLocal() as session:
-                        media_model = MediaModel(
-                            url=url,
-                            channel_id=MEDIA_CHANNEL,
-                            post_id=saved_media.message_id
+                        saved_media = await client.copy_message(
+                            chat_id=channel_id,
+                            from_chat_id=chat_id,
+                            message_id=media_sended.message_id,
+                            caption=caption,
+                            parse_mode=ParseMode.HTML,
+                            reply_markup=media_sended.reply_markup
                         )
-                        session.add(media_model)
-                        session.commit()
 
-                        if index == 0 and is_caption_truncated:
-                            session.refresh(media_model)
-                            media_model.media_title = medias.TITLE
-                            media_model.media_caption = medias.DESCRIPTION
-                            media_model.media_code = media_code
+                        if not saved_media:
+                            continue
+
+                        # Save media info in database
+                        with SessionLocal() as session:
+                            media_model = MediaModel(
+                                url=url,
+                                channel_id=MEDIA_CHANNEL,
+                                post_id=saved_media.message_id
+                            )
+                            session.add(media_model)
                             session.commit()
 
-                        logger.info(f"Media saved to channel: {saved_media.message_id}")
+                            if index == 0 and is_caption_truncated:
+                                session.refresh(media_model)
+                                media_model.media_title = medias.TITLE
+                                media_model.media_caption = medias.DESCRIPTION
+                                media_model.media_code = media_code
+                                session.commit()
+
+                            logger.info(f"Media saved to channel: {saved_media.message_id}")
 
                 except Exception as e:
 
