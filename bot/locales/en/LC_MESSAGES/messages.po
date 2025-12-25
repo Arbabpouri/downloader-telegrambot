@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-14 11:46+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-11-29 15:42+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,103 +18,101 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 # --- 🎛 Inline Buttons ---
-#: buttons/inline_buttons.py:63
+#: buttons/inline_buttons.py:66
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "🗑 Remove Channel"
 
-#: buttons/inline_buttons.py:69
+#: buttons/inline_buttons.py:74
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ Add Channel"
 
-#: buttons/inline_buttons.py:100
+#: buttons/inline_buttons.py:104
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "✅ Verify Membership"
 
-#: buttons/inline_buttons.py:107
+#: buttons/inline_buttons.py:111
 msgid "BOT_STATS_BUTTON"
 msgstr "📊 Bot Statistics"
 
-#: buttons/inline_buttons.py:109
+#: buttons/inline_buttons.py:113
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👑 Admin Panel"
 
-#: buttons/inline_buttons.py:111
+#: buttons/inline_buttons.py:115
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👤 User Panel"
 
-#: buttons/inline_buttons.py:113
+#: buttons/inline_buttons.py:117
 msgid "SEND_PANEL_BUTTON"
 msgstr "📢 Broadcast Panel"
 
-#: buttons/inline_buttons.py:115
+#: buttons/inline_buttons.py:119
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔗 Channel Panel"
 
-#: buttons/inline_buttons.py:117
+#: buttons/inline_buttons.py:121
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ Settings"
 
-#: buttons/inline_buttons.py:124
+#: buttons/inline_buttons.py:128
 msgid "ADD_ADMIN_BUTTON"
 msgstr "👑 Add Admin"
 
-#: buttons/inline_buttons.py:126
+#: buttons/inline_buttons.py:130
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "🗑 Remove Admin"
 
-#: buttons/inline_buttons.py:128
+#: buttons/inline_buttons.py:132
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "📋 View Admins"
 
-#: buttons/inline_buttons.py:136
+#: buttons/inline_buttons.py:140
 msgid "BAN_USER_BUTTON"
 msgstr "⛔️ Ban User"
 
-#: buttons/inline_buttons.py:138
+#: buttons/inline_buttons.py:142
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ Unban User"
 
-#: buttons/inline_buttons.py:141
+#: buttons/inline_buttons.py:145
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "📄 User Details"
 
-#: buttons/inline_buttons.py:143
+#: buttons/inline_buttons.py:147
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "💎 Increase Balance"
 
-#: buttons/inline_buttons.py:145
+#: buttons/inline_buttons.py:149
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "📉 Decrease Balance"
 
-#: buttons/inline_buttons.py:152
+#: buttons/inline_buttons.py:156
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📤 Send to User"
 
-#: buttons/inline_buttons.py:154
+#: buttons/inline_buttons.py:158
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "🌍 Send to All Users"
 
-#: buttons/inline_buttons.py:156
+#: buttons/inline_buttons.py:160
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "↪️ Forward to User"
 
-#: buttons/inline_buttons.py:158
+#: buttons/inline_buttons.py:162
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "🔄 Forward to All Users"
 
-#: buttons/inline_buttons.py:166 buttons/inline_buttons.py:173
+#: buttons/inline_buttons.py:170 buttons/inline_buttons.py:177
 msgid "BACK_BUTTON"
 msgstr "🔙 Back"
 
-#: buttons/inline_buttons.py:179
+#: buttons/inline_buttons.py:183
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 I Understand"
 
-#: buttons/inline_buttons.py:198 functions/download_task.py:320
-#: handlers/download_media_handlers.py:138
-
-msgid "GET_MEDIA_CAPTION"
-msgstr "📄 To receive the <b>full caption</b>, click the button below 👇"
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
+msgid "GET_MEDIA_CAPTION_BUTTON"
+msgstr "Download caption 📥"
 
 # --- 📝 Text Buttons ---
 #: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
@@ -144,21 +142,25 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠️ <b>To continue using the bot, please join our official channels:</b>"
 
-#: functions/download_task.py:204 functions/download_task.py:217
+#: functions/download_task.py:131
+msgid "EXTRACT_AUDIO_BUTTON"
+msgstr "🎶 Download audio file"
+
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr "🔍 <b>No media found for download. Please check the link and try again.</b>"
 
-#: functions/download_task.py:212
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>YouTube cookie</b> has expired. Please replace it."
 
-#: functions/download_task.py:222 functions/download_task.py:331
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:129
+#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "❌ <b>An unexpected error occurred. Please try again later.</b>"
 
-#: functions/download_task.py:227 handlers/download_media_handlers.py:55
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -168,16 +170,11 @@ msgstr ""
 "✨ <i>Downloaded by</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:235
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>Uploading your media... Please wait.</b>"
 
-#: functions/download_task.py:312
-
-msgid "GET_MEDIA_CAPTION_BUTTON"
-msgstr "Download caption 📥"
-
-#: functions/download_task.py:352
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "⚠️ <b>Due to content policy, this media will be deleted in "
@@ -209,7 +206,7 @@ msgid "ADMIN_PANEL"
 msgstr "🎛 <b>Welcome to the Admin Control Panel.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:123
+#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:138
 msgid "ADDED"
 msgstr "✅ <b>Successfully added.</b>"
 
@@ -221,7 +218,7 @@ msgstr "✅ <b>Successfully added.</b>"
 msgid "USER_NOT_EXIST"
 msgstr "👤 <b>This user does not exist. Please verify the ID.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:96
 msgid "DELETED"
 msgstr "🗑 <b>Successfully removed.</b>"
 
@@ -242,7 +239,7 @@ msgstr "🚫 <b>Invalid file type. Please upload a supported format.</b>"
 msgid "BACKED"
 msgstr "🔙 <b>Returned to the previous menu.</b>"
 
-#: handlers/bot_stats_handlers.py:39
+#: handlers/bot_stats_handlers.py:33 handlers/bot_stats_handlers.py:67
 msgid "BOT_STATS"
 msgstr ""
 "📈 <b>Bot Statistics Dashboard</b>\n"
@@ -262,24 +259,24 @@ msgstr "🛑 <b>Operation cancelled successfully.</b>"
 msgid "SHOW_REGION"
 msgstr "🌐 <b>Please select your preferred language:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:128
+#: handlers/channels_settings.py:63 handlers/channels_settings.py:118
+#: handlers/channels_settings.py:143
 msgid "ADD_CHANNEL"
 msgstr ""
 "📌 <b>Step 1:</b> Make the bot an admin in your channel.\n"
 "<b>Step 2:</b> Forward any message from that channel here."
 
-#: handlers/channels_settings.py:106
+#: handlers/channels_settings.py:121
 msgid "BOT_NOT_ADMIN"
 msgstr ""
 "🤖 <b>The bot is not an administrator in this channel. Please grant admin "
 "permissions first.</b>"
 
-#: handlers/channels_settings.py:125
+#: handlers/channels_settings.py:140
 msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠️ <b>This channel is already registered in the system.</b>"
 
-#: handlers/channels_settings.py:159
+#: handlers/channels_settings.py:174
 msgid "YOU_LEFT_FROM_CHANNEL"
 msgstr "🚪 <b>You have left the channel:</b> <code>{channel_name}</code>"
 
@@ -310,7 +307,11 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>User Settings Panel</b>"
 
-#: handlers/download_media_handlers.py:90
+#: handlers/download_media_handlers.py:81
+msgid "AUDIO_EXTRACTION_STARTED"
+msgstr "♻️ Extracting audio file, please wait..."
+
+#: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"
 msgstr ""
 "🔗 <b>Please send a valid URL from one of the supported platforms.</b>\n"
@@ -325,12 +326,12 @@ msgstr ""
 "\n"
 "<i>Just paste the link here...</i>"
 
-#: handlers/download_media_handlers.py:101
-#: handlers/download_media_handlers.py:162
+#: handlers/download_media_handlers.py:125
+#: handlers/download_media_handlers.py:174
 msgid "PLEASE_START_BOT"
 msgstr "🤖 <b>This user must start the bot first to use this feature.</b>"
 
-#: handlers/download_media_handlers.py:149
+#: handlers/download_media_handlers.py:160
 msgid "PLEASE_WAIT"
 msgstr "⏳ <b>Processing your request... Please wait a moment.</b>"
 
@@ -369,3 +370,7 @@ msgstr ""
 "🆔 <b>User ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Balance:</b> <code>{balance:,} Toman</code>\n"
 "🤝 <b>Referrals:</b> <code>{referrals_count}</code>"
+
+#~ msgid "GET_MEDIA_CAPTION"
+#~ msgstr "📄 To receive the <b>full caption</b>, click the button below 👇"
+

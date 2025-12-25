@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-14 11:46+0330\n"
+"POT-Creation-Date: 2025-12-25 22:54+0330\n"
 "PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: kk\n"
@@ -18,103 +18,101 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 # --- 🎛 Ішкі Түймелер (Inline Buttons) ---
-#: buttons/inline_buttons.py:63
+#: buttons/inline_buttons.py:66
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "🗑 Арнаны Жою"
 
-#: buttons/inline_buttons.py:69
+#: buttons/inline_buttons.py:74
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ Арна Қосу"
 
-#: buttons/inline_buttons.py:100
+#: buttons/inline_buttons.py:104
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "✅ Мүшелікті Растау"
 
-#: buttons/inline_buttons.py:107
+#: buttons/inline_buttons.py:111
 msgid "BOT_STATS_BUTTON"
 msgstr "📊 Бот Статистикасы"
 
-#: buttons/inline_buttons.py:109
+#: buttons/inline_buttons.py:113
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👑 Админ Панелі"
 
-#: buttons/inline_buttons.py:111
+#: buttons/inline_buttons.py:115
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👤 Пайдаланушы Панелі"
 
-#: buttons/inline_buttons.py:113
+#: buttons/inline_buttons.py:117
 msgid "SEND_PANEL_BUTTON"
 msgstr "📢 Жалпы Жіберу Панелі"
 
-#: buttons/inline_buttons.py:115
+#: buttons/inline_buttons.py:119
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔗 Арналар Панелі"
 
-#: buttons/inline_buttons.py:117
+#: buttons/inline_buttons.py:121
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ Баптаулар"
 
-#: buttons/inline_buttons.py:124
+#: buttons/inline_buttons.py:128
 msgid "ADD_ADMIN_BUTTON"
 msgstr "👑 Админ Қосу"
 
-#: buttons/inline_buttons.py:126
+#: buttons/inline_buttons.py:130
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "🗑 Админ Жою"
 
-#: buttons/inline_buttons.py:128
+#: buttons/inline_buttons.py:132
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "📋 Админдерді Көру"
 
-#: buttons/inline_buttons.py:136
+#: buttons/inline_buttons.py:140
 msgid "BAN_USER_BUTTON"
 msgstr "⛔️ Пайдаланушыны Бандау"
 
-#: buttons/inline_buttons.py:138
+#: buttons/inline_buttons.py:142
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ Пайдаланушыны Ашу"
 
-#: buttons/inline_buttons.py:141
+#: buttons/inline_buttons.py:145
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "📄 Пайдаланушы Деректері"
 
-#: buttons/inline_buttons.py:143
+#: buttons/inline_buttons.py:147
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "💎 Балансты Көбейту"
 
-#: buttons/inline_buttons.py:145
+#: buttons/inline_buttons.py:149
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "📉 Балансты Азайту"
 
-#: buttons/inline_buttons.py:152
+#: buttons/inline_buttons.py:156
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📤 Пайдаланушыға Жіберу"
 
-#: buttons/inline_buttons.py:154
+#: buttons/inline_buttons.py:158
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "🌍 Барлық Пайдаланушыларға Жіберу"
 
-#: buttons/inline_buttons.py:156
+#: buttons/inline_buttons.py:160
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "↪️ Пайдаланушыға Жалғау"
 
-#: buttons/inline_buttons.py:158
+#: buttons/inline_buttons.py:162
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "🔄 Барлық Пайдаланушыларға Жалғау"
 
-#: buttons/inline_buttons.py:166 buttons/inline_buttons.py:173
+#: buttons/inline_buttons.py:170 buttons/inline_buttons.py:177
 msgid "BACK_BUTTON"
 msgstr "🔙 Артқа"
 
-#: buttons/inline_buttons.py:179
+#: buttons/inline_buttons.py:183
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 Түсіндім"
 
-#: buttons/inline_buttons.py:198 functions/download_task.py:320
-#: handlers/download_media_handlers.py:138
-
-msgid "GET_MEDIA_CAPTION"
-msgstr "📄 <b>Толық сипаттаманы</b> алу үшін төмендегі батырманы басыңыз 👇"
+#: buttons/inline_buttons.py:202 functions/download_task.py:298
+msgid "GET_MEDIA_CAPTION_BUTTON"
+msgstr "🔍 Сипаттаманы алу"
 
 # --- 📝 Мәтін Түймелері (Text Buttons) ---
 #: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
@@ -145,23 +143,27 @@ msgstr ""
 "⚠️ <b>Ботты пайдалануды жалғастыру үшін, ресми арналарымызға "
 "қосылыңыз:</b>"
 
-#: functions/download_task.py:204 functions/download_task.py:217
+#: functions/download_task.py:131
+msgid "EXTRACT_AUDIO_BUTTON"
+msgstr "🎶 Аудио файлды жүктеу"
+
+#: functions/download_task.py:243 functions/download_task.py:258
 msgid "MEDIA_NOT_FOUND"
 msgstr ""
 "🔍 <b>Жүктеу үшін медиа табылмады. Сілтемені тексеріп, қайталап "
 "көріңіз.</b>"
 
-#: functions/download_task.py:212
+#: functions/download_task.py:251
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ <b>YouTube cookie</b> мерзімі аяқталды, ауыстыруыңызды сұраймыз."
 
-#: functions/download_task.py:222 functions/download_task.py:331
+#: functions/download_task.py:258 functions/download_task.py:359
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:129
+#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "❌ <b>Күтпеген қате орын алды. Өтінеміз, кейінірек қайталап көріңіз.</b>"
 
-#: functions/download_task.py:227 handlers/download_media_handlers.py:55
+#: functions/download_task.py:272 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -170,16 +172,11 @@ msgstr ""
 "\n"
 "✨ <i>Жүктелді</i> <a href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:235
+#: functions/download_task.py:279
 msgid "UPLOADING"
 msgstr "📤 <b>Медиаңыз жүктелуде... Өтінеміз, күтіңіз.</b>"
 
-#: functions/download_task.py:312
-
-msgid "GET_MEDIA_CAPTION_BUTTON"
-msgstr "🔍 Сипаттаманы алу"
-
-#: functions/download_task.py:352
+#: functions/download_task.py:381
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "⚠️ <b>Мазмұн саясатына байланысты, бұл медиа "
@@ -211,7 +208,7 @@ msgid "ADMIN_PANEL"
 msgstr "🎛 <b>Админ Басқару Панеліне қош келдіңіз.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:123
+#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:138
 msgid "ADDED"
 msgstr "✅ <b>Сәтті қосылды.</b>"
 
@@ -223,7 +220,7 @@ msgstr "✅ <b>Сәтті қосылды.</b>"
 msgid "USER_NOT_EXIST"
 msgstr "👤 <b>Бұл пайдаланушы жоқ. Өтінеміз, ID-ді тексеріңіз.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:96
 msgid "DELETED"
 msgstr "🗑 <b>Сәтті жойылды.</b>"
 
@@ -246,7 +243,7 @@ msgstr ""
 msgid "BACKED"
 msgstr "🔙 <b>Алдыңғы мәзірге қайттыңыз.</b>"
 
-#: handlers/bot_stats_handlers.py:39
+#: handlers/bot_stats_handlers.py:33 handlers/bot_stats_handlers.py:67
 msgid "BOT_STATS"
 msgstr ""
 "📈 <b>Бот Статистикасы Жинақтау тақтасы</b>\n"
@@ -266,24 +263,24 @@ msgstr "🛑 <b>Операция сәтті тоқтатылды.</b>"
 msgid "SHOW_REGION"
 msgstr "🌐 <b>Өтінеміз, қалаған тіліңізді таңдаңыз:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:128
+#: handlers/channels_settings.py:63 handlers/channels_settings.py:118
+#: handlers/channels_settings.py:143
 msgid "ADD_CHANNEL"
 msgstr ""
 "📌 <b>1-қадам:</b> Ботты арнаңызда админ етіңіз.\n"
 "<b>2-қадам:</b> Сол арнадан кез келген хабарламаны осы жерге жалғаңыз."
 
-#: handlers/channels_settings.py:106
+#: handlers/channels_settings.py:121
 msgid "BOT_NOT_ADMIN"
 msgstr ""
 "🤖 <b>Бот бұл арнада админ емес. Өтінеміз, алдымен админ рұқсаттарын "
 "беріңіз.</b>"
 
-#: handlers/channels_settings.py:125
+#: handlers/channels_settings.py:140
 msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠️ <b>Бұл арна жүйеде бұрыннан тіркелген.</b>"
 
-#: handlers/channels_settings.py:159
+#: handlers/channels_settings.py:174
 msgid "YOU_LEFT_FROM_CHANNEL"
 msgstr "🚪 <b>Сіз арнаны тастадыңыз:</b> <code>{channel_name}</code>"
 
@@ -314,7 +311,11 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>Пайдаланушы Баптаулар Панелі</b>"
 
-#: handlers/download_media_handlers.py:90
+#: handlers/download_media_handlers.py:81
+msgid "AUDIO_EXTRACTION_STARTED"
+msgstr "♻️ Аудио файл шығарылуда, күте тұрыңыз..."
+
+#: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"
 msgstr ""
 "🔗 <b>Өтінеміз, қолдау көрсетілетін платформалардың бірінен жарамды URL "
@@ -330,14 +331,14 @@ msgstr ""
 "\n"
 "<i>Сілтемені осы жерге қойыңыз...</i>"
 
-#: handlers/download_media_handlers.py:101
-#: handlers/download_media_handlers.py:162
+#: handlers/download_media_handlers.py:125
+#: handlers/download_media_handlers.py:174
 msgid "PLEASE_START_BOT"
 msgstr ""
 "🤖 <b>Бұл пайдаланушы бұл мүмкіндікті пайдалану үшін алдымен ботты іске "
 "қосуы керек.</b>"
 
-#: handlers/download_media_handlers.py:149
+#: handlers/download_media_handlers.py:160
 msgid "PLEASE_WAIT"
 msgstr "⏳ <b>Сұрауыңыз өңделуде... Өтінеміз, күте тұрыңыз.</b>"
 
@@ -378,4 +379,7 @@ msgstr ""
 "🆔 <b>Пайдаланушы ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Баланс:</b> <code>{balance:,} Томан</code>\n"
 "🤝 <b>Рефералдар:</b> <code>{referrals_count}</code>"
+
+#~ msgid "GET_MEDIA_CAPTION"
+#~ msgstr "📄 <b>Толық сипаттаманы</b> алу үшін төмендегі батырманы басыңыз 👇"
 
