@@ -39,7 +39,11 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
         media_code: str = data.split('_')[-1]
                 
         with SessionLocal() as session:
-            media = session.query(MediaModel).filter_by(media_code=media_code).first()
+            
+            media = (
+                session.query(MediaModel).filter_by(media_id=int(media_code)).first() if media_code.isnumeric() 
+                else session.query(MediaModel).filter_by(media_code=media_code).first()
+            )
 
             if not (media and (media.media_title or media.media_caption)):
                 return
@@ -78,7 +82,8 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
             user_lang = user.language_code if user and user.language_code else DEFAULT_LANGUAGE
         
-        wait_message = await event.reply(_("AUDIO_EXTRACTION_STARTED"))
+        with with_language(lang=user_lang):
+            wait_message = await event.reply(_("AUDIO_EXTRACTION_STARTED"))
 
         download_tasks_queue.enqueue(
             extract_audio,
