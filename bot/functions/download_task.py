@@ -95,7 +95,7 @@ def get_downloader(url) -> (
         return downloader
     
     except Exception as e:
-        logger.error('error in ')
+        logger.exception(f'error in get_downloader: {e}')
 
 
 async def auto_upload_media(
