@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-14 11:46+0330\n"
+"POT-Creation-Date: 2025-12-25 14:55+0330\n"
 "PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ar\n"
@@ -19,103 +19,101 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 # --- 🎛 أزرار داخل السطر (Inline Buttons) ---
-#: buttons/inline_buttons.py:63
+#: buttons/inline_buttons.py:66
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "🗑 حذف القناة"
 
-#: buttons/inline_buttons.py:69
+#: buttons/inline_buttons.py:74
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ إضافة قناة"
 
-#: buttons/inline_buttons.py:100
+#: buttons/inline_buttons.py:104
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "✅ تأكيد العضوية"
 
-#: buttons/inline_buttons.py:107
+#: buttons/inline_buttons.py:111
 msgid "BOT_STATS_BUTTON"
 msgstr "📊 إحصائيات البوت"
 
-#: buttons/inline_buttons.py:109
+#: buttons/inline_buttons.py:113
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👑 لوحة المشرفين"
 
-#: buttons/inline_buttons.py:111
+#: buttons/inline_buttons.py:115
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👤 لوحة المستخدم"
 
-#: buttons/inline_buttons.py:113
+#: buttons/inline_buttons.py:117
 msgid "SEND_PANEL_BUTTON"
 msgstr "📢 لوحة البث العام"
 
-#: buttons/inline_buttons.py:115
+#: buttons/inline_buttons.py:119
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔗 لوحة القنوات"
 
-#: buttons/inline_buttons.py:117
+#: buttons/inline_buttons.py:121
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ الإعدادات"
 
-#: buttons/inline_buttons.py:124
+#: buttons/inline_buttons.py:128
 msgid "ADD_ADMIN_BUTTON"
 msgstr "👑 إضافة مشرف"
 
-#: buttons/inline_buttons.py:126
+#: buttons/inline_buttons.py:130
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "🗑 حذف مشرف"
 
-#: buttons/inline_buttons.py:128
+#: buttons/inline_buttons.py:132
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "📋 عرض المشرفين"
 
-#: buttons/inline_buttons.py:136
+#: buttons/inline_buttons.py:140
 msgid "BAN_USER_BUTTON"
 msgstr "⛔️ حظر مستخدم"
 
-#: buttons/inline_buttons.py:138
+#: buttons/inline_buttons.py:142
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ إلغاء حظر مستخدم"
 
-#: buttons/inline_buttons.py:141
+#: buttons/inline_buttons.py:145
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "📄 تفاصيل المستخدم"
 
-#: buttons/inline_buttons.py:143
+#: buttons/inline_buttons.py:147
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "💎 زيادة الرصيد"
 
-#: buttons/inline_buttons.py:145
+#: buttons/inline_buttons.py:149
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "📉 تقليل الرصيد"
 
-#: buttons/inline_buttons.py:152
+#: buttons/inline_buttons.py:156
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📤 إرسال لمستخدم"
 
-#: buttons/inline_buttons.py:154
+#: buttons/inline_buttons.py:158
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "🌍 إرسال لجميع المستخدمين"
 
-#: buttons/inline_buttons.py:156
+#: buttons/inline_buttons.py:160
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "↪️ إعادة توجيه لمستخدم"
 
-#: buttons/inline_buttons.py:158
+#: buttons/inline_buttons.py:162
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "🔄 إعادة توجيه لجميع المستخدمين"
 
-#: buttons/inline_buttons.py:166 buttons/inline_buttons.py:173
+#: buttons/inline_buttons.py:170 buttons/inline_buttons.py:177
 msgid "BACK_BUTTON"
 msgstr "🔙 رجوع"
 
-#: buttons/inline_buttons.py:179
+#: buttons/inline_buttons.py:183
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 فهمت"
 
-#: buttons/inline_buttons.py:198 functions/download_task.py:320
-#: handlers/download_media_handlers.py:138
-
-msgid "GET_MEDIA_CAPTION"
-msgstr "📄 للحصول على <b>الوصف الكامل</b>، اضغط على الزر أدناه 👇"
+#: buttons/inline_buttons.py:202 functions/download_task.py:296
+msgid "GET_MEDIA_CAPTION_BUTTON"
+msgstr "🔍 الحصول على الوصف"
 
 # --- 📝 أزرار نصية (Text Buttons) ---
 #: buttons/text_buttons.py:10 handlers/main_menu_handlers.py:36
@@ -144,23 +142,28 @@ msgstr ""
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠️ <b>لمواصلة استخدام البوت، يرجى الانضمام إلى قنواتنا الرسمية:</b>"
 
-#: functions/download_task.py:204 functions/download_task.py:217
+#: functions/download_task.py:132
+#, fuzzy
+msgid "EXTRACT_AUDIO_BUTTON"
+msgstr "🗑 حذف مشرف"
+
+#: functions/download_task.py:241 functions/download_task.py:256
 msgid "MEDIA_NOT_FOUND"
 msgstr ""
 "🔍 <b>لم يتم العثور على وسائط للتحميل. يرجى التحقق من الرابط والمحاولة مرة"
 " أخرى.</b>"
 
-#: functions/download_task.py:212
+#: functions/download_task.py:249
 msgid "YOUTUBE_COOKIE_EXPIRED"
 msgstr "⭕️ انتهت صلاحية <b>ملف تعريف ارتباط يوتيوب</b>، يرجى استبداله."
 
-#: functions/download_task.py:222 functions/download_task.py:331
+#: functions/download_task.py:256 functions/download_task.py:357
 #: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:84 handlers/channels_settings.py:129
+#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
 msgid "ERROR"
 msgstr "❌ <b>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</b>"
 
-#: functions/download_task.py:227 handlers/download_media_handlers.py:55
+#: functions/download_task.py:270 handlers/download_media_handlers.py:50
 msgid "MEDIA_DOWNLOADED"
 msgstr ""
 "{title}\n"
@@ -170,16 +173,11 @@ msgstr ""
 "✨ <i>تم التحميل بواسطة</i> <a "
 "href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
 
-#: functions/download_task.py:235
+#: functions/download_task.py:277
 msgid "UPLOADING"
 msgstr "📤 <b>جاري رفع الوسائط الخاصة بك... يرجى الانتظار.</b>"
 
-#: functions/download_task.py:312
-
-msgid "GET_MEDIA_CAPTION_BUTTON"
-msgstr "🔍 الحصول على الوصف"
-
-#: functions/download_task.py:352
+#: functions/download_task.py:379
 msgid "DELETE_MEDIA_WARN"
 msgstr ""
 "⚠️ <b>بسبب سياسة المحتوى، سيتم حذف هذه الوسائط خلال "
@@ -211,7 +209,7 @@ msgid "ADMIN_PANEL"
 msgstr "🎛 <b>مرحباً بك في لوحة التحكم الإدارية.</b>"
 
 #: handlers/admin_settings_handlers.py:105
-#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:123
+#: handlers/admin_settings_handlers.py:170 handlers/channels_settings.py:138
 msgid "ADDED"
 msgstr "✅ <b>تمت الإضافة بنجاح.</b>"
 
@@ -223,7 +221,7 @@ msgstr "✅ <b>تمت الإضافة بنجاح.</b>"
 msgid "USER_NOT_EXIST"
 msgstr "👤 <b>هذا المستخدم غير موجود. يرجى التحقق من المعرف.</b>"
 
-#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:82
+#: handlers/admin_settings_handlers.py:129 handlers/channels_settings.py:96
 msgid "DELETED"
 msgstr "🗑 <b>تم الحذف بنجاح.</b>"
 
@@ -244,7 +242,7 @@ msgstr "🚫 <b>نوع الملف غير صالح. يرجى رفع تنسيق م
 msgid "BACKED"
 msgstr "🔙 <b>تم العودة إلى القائمة السابقة.</b>"
 
-#: handlers/bot_stats_handlers.py:39
+#: handlers/bot_stats_handlers.py:33 handlers/bot_stats_handlers.py:67
 msgid "BOT_STATS"
 msgstr ""
 "📈 <b>لوحة إحصائيات البوت</b>\n"
@@ -264,22 +262,22 @@ msgstr "🛑 <b>تم إلغاء العملية بنجاح.</b>"
 msgid "SHOW_REGION"
 msgstr "🌐 <b>يرجى اختيار اللغة المفضلة لديك:</b> 👇"
 
-#: handlers/channels_settings.py:63 handlers/channels_settings.py:103
-#: handlers/channels_settings.py:128
+#: handlers/channels_settings.py:63 handlers/channels_settings.py:118
+#: handlers/channels_settings.py:143
 msgid "ADD_CHANNEL"
 msgstr ""
 "📌 <b>الخطوة 1:</b> اجعل البوت مشرفاً في قناتك.\n"
 "<b>الخطوة 2:</b> أعد توجيه أي رسالة من تلك القناة إلى هنا."
 
-#: handlers/channels_settings.py:106
+#: handlers/channels_settings.py:121
 msgid "BOT_NOT_ADMIN"
 msgstr "🤖 <b>البوت ليس مشرفاً في هذه القناة. يرجى منحه صلاحيات المشرف أولاً.</b>"
 
-#: handlers/channels_settings.py:125
+#: handlers/channels_settings.py:140
 msgid "CHANNEL_ALREADY_EXIST"
 msgstr "⚠️ <b>هذه القناة مسجلة بالفعل في النظام.</b>"
 
-#: handlers/channels_settings.py:159
+#: handlers/channels_settings.py:174
 msgid "YOU_LEFT_FROM_CHANNEL"
 msgstr "🚪 <b>لقد تركت القناة:</b> <code>{channel_name}</code>"
 
@@ -309,7 +307,11 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>لوحة إعدادات المستخدم</b>"
 
-#: handlers/download_media_handlers.py:90
+#: handlers/download_media_handlers.py:81
+msgid "AUDIO_EXTRACTION_STARTED"
+msgstr ""
+
+#: handlers/download_media_handlers.py:114
 msgid "SEND_PLATFORM_URL"
 msgstr ""
 "🔗 <b>يرجى إرسال رابط صالح من إحدى المنصات المدعومة.</b>\n"
@@ -324,12 +326,12 @@ msgstr ""
 "\n"
 "<i>ما عليك سوى لصق الرابط هنا...</i>"
 
-#: handlers/download_media_handlers.py:101
-#: handlers/download_media_handlers.py:162
+#: handlers/download_media_handlers.py:125
+#: handlers/download_media_handlers.py:174
 msgid "PLEASE_START_BOT"
 msgstr "🤖 <b>يجب على هذا المستخدم بدء البوت أولاً لاستخدام هذه الميزة.</b>"
 
-#: handlers/download_media_handlers.py:149
+#: handlers/download_media_handlers.py:160
 msgid "PLEASE_WAIT"
 msgstr "⏳ <b>جاري معالجة طلبك... يرجى الانتظار قليلاً.</b>"
 
@@ -366,4 +368,7 @@ msgstr ""
 "🆔 <b>معرف المستخدم:</b> <code>{user_id}</code>\n"
 "💰 <b>الرصيد:</b> <code>{balance:,} تومان</code>\n"
 "🤝 <b>الإحالات:</b> <code>{referrals_count}</code>"
+
+#~ msgid "GET_MEDIA_CAPTION"
+#~ msgstr "📄 للحصول على <b>الوصف الكامل</b>، اضغط على الزر أدناه 👇"
 
