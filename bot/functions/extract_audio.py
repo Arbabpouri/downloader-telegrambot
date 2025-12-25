@@ -73,7 +73,7 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
                 chat_id=chat_id,
                 audio=audio_file,
                 duration=audio_duration,
-                caption="",
+                caption=message.caption,
                 parse_mode=ParseMode.HTML,
                 reply_to_message_id=message_id
             )
