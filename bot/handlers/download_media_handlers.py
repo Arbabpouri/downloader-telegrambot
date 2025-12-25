@@ -1,15 +1,16 @@
-import re
 from rq import Queue
 from redis import Redis
 from telethon.events import NewMessage, StopPropagation, CallbackQuery
 from telethon.custom import Message
 from telethon.errors import UserBlockedError, UserIsBlockedError
 from telethon.tl.functions.messages import SendReactionRequest
-from telethon.tl.types import ReactionEmoji, PeerChannel
+from telethon.tl.types import ReactionEmoji, PeerChannel, MessageMediaDocument
 from functions.filters_functions import set_filter
+from functions.step_functions import set_step, Parts
 from functions.check_user import check_join
-from functions.download_task import download_task
-from buttons.inline_buttons import InlineButtons, InlineButtonsData
+from functions.download_task import download_task, get_downloader
+from functions.extract_audio import extract_audio
+from buttons.inline_buttons import InlineButtonsData
 from models.medias_model import MediaModel
 from settings.client import client
 from settings.database import SessionLocal, UserModel
@@ -35,15 +36,10 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
     try:
         
         data = event.data.decode()
-        media_id: str = data.split('_')[-1]
-
-        if not media_id.isdigit():
-            return
-        
-        media_id = int(media_id)
-        
+        media_code: str = data.split('_')[-1]
+                
         with SessionLocal() as session:
-            media = session.query(MediaModel).filter_by(id=media_id).first()
+            media = session.query(MediaModel).filter_by(media_code=media_code).first()
 
             if not (media and (media.media_title or media.media_caption)):
                 return
@@ -59,7 +55,7 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
                 )
                 LIMIT_CHAR = 1000
                 for i in range(0, len(caption), LIMIT_CHAR):
-                    await event.respond(caption[i:i+LIMIT_CHAR], reply_to=event.query.msg_id)
+                    await event.reply(caption[i:i+LIMIT_CHAR], reply_to=event.query.msg_id)
 
     except Exception as e:
         print('error in get_media_caption :', e)
@@ -67,6 +63,38 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
     finally:
         raise StopPropagation()
 
+
+@client.on(CallbackQuery(func=lambda e: set_filter(e, is_group_chat=True, data_or_text=e.data.decode(), startswith=InlineButtonsData.EXTRACT_AUDIO.decode())))
+async def extract_audio_callback(event: CallbackQuery.Event) -> None:
+
+    try:
+
+        message = await event.get_message()
+
+        if not (message.media and isinstance(message.media, MessageMediaDocument)):
+            return
+
+        with SessionLocal() as session:
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            user_lang = user.language_code if user and user.language_code else DEFAULT_LANGUAGE
+        
+        wait_message = await event.reply(_("AUDIO_EXTRACTION_STARTED"))
+
+        download_tasks_queue.enqueue(
+            extract_audio,
+            sender_id=event.sender_id,
+            chat_id=event.chat_id,
+            language_code=user_lang,
+            message_id=event.message_id,
+            wait_message_id=wait_message.id
+        )
+                        
+
+    except Exception as e:
+        print('error in extract_audio_callback :', e)
+    
+    finally:
+        raise StopPropagation()
 
 # endregion
 
@@ -79,10 +107,7 @@ async def download_media(event: Message) -> None:
 
         wait_message = None
 
-        if not re.match(
-            r"^(https?:\/\/)?(www\.)?(instagram\.com\/.+|((m|on)\.)?soundcloud\.com\/[^\s]+|(vm|vt)\.tiktok\.com\/.*|tiktok\.com\/.*|pinterest\.com\/[^\s]+|pin\.it\/[\w]+|(twitter\.com|x\.com)\/[A-Za-z0-9_\/]+|youtu\.be\/.+|youtube\.com\/.+)",
-            event.message.message
-        ):
+        if not get_downloader(event.message.message):
 
             if event.is_private:
                 with with_user_language(event.sender_id):
@@ -100,8 +125,7 @@ async def download_media(event: Message) -> None:
                         await event.reply(_("PLEASE_START_BOT"))
                         return
 
-        await client(
-            SendReactionRequest(peer=event.chat_id, msg_id=event.id, big=True, reaction=[ReactionEmoji('🫡')]))
+        await client(SendReactionRequest(peer=event.chat_id, msg_id=event.id, big=True, reaction=[ReactionEmoji('🫡')]))
 
         url = event.message.message
 
@@ -110,8 +134,6 @@ async def download_media(event: Message) -> None:
             medias_saved = session.query(MediaModel).filter_by(url=url).all()
             
             if medias_saved:
-
-                media_id_for_get_caption = None
             
                 for media in medias_saved:
                     get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
@@ -124,12 +146,7 @@ async def download_media(event: Message) -> None:
                         session.commit()
                         break
 
-                    buttons = None
-                    if media_id_for_get_caption is None and (media.media_title or media.media_caption):
-                        media_id_for_get_caption = media.id
-                        buttons = InlineButtons.get_media_caption(media_id=media_id_for_get_caption)
-
-                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id, buttons=buttons)
+                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id)
             
                 else:
                     return
@@ -150,6 +167,7 @@ async def download_media(event: Message) -> None:
                     wait_message_id=wait_message.id,
                     language_code=language_code
                 )
+                set_step(event.sender_id, Parts.DOWNLOADING)
 
     except (UserBlockedError, UserIsBlockedError):
         with with_user_language(event.sender_id):
