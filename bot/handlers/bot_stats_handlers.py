@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta
 from sqlalchemy import func
 from telethon.events import CallbackQuery, StopPropagation, NewMessage
+from telethon.custom import Message
 from buttons.inline_buttons import InlineButtonsData, InlineButtons
 from buttons.commands import Commands
 from functions.filters_functions import set_filter
@@ -49,7 +50,7 @@ async def bot_status(event: CallbackQuery.Event) -> None:
 # region Message Handlers
 
 @client.on(event=NewMessage(pattern=Commands.STATS, func=lambda e: set_filter(e, is_admin=True, is_group_chat=True)))
-async def bot_stats(event: CallbackQuery.Event) -> None:
+async def bot_stats(event: Message) -> None:
     try:
         with with_user_language(event.sender_id):
             with SessionLocal() as session:
