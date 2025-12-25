@@ -2,13 +2,13 @@ import ffmpeg
 import re
 import os
 import asyncio
-from typing import Optional
+import shortuuid
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
 from aiogram.types.inline_keyboard_button import InlineKeyboardButton
 from aiogram import Bot
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
-from aiogram.types import URLInputFile, FSInputFile
+from aiogram.types import FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
@@ -23,7 +23,7 @@ from downloaders.pinterest import PinterestDownloader
 from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
-from functions.translator import _, with_language, with_user_language
+from functions.translator import _, with_language
 
 # LOGGER
 from settings.logger import setup_logger
@@ -53,110 +53,18 @@ def get_video_info(path: str) -> dict | None:
         return None
 
 
-async def auto_upload_media(
-    client: Bot,
-    chat_id: int,
-    media: Media,
-    media_path: str,
-    caption: str,
-    reply_to_message_id: int,
-    send_as_document: bool = False,
+def get_downloader(url) -> (
+    InstagramDownloaderV2 | 
+    SoundCloudDownloader | 
+    TikTokDownloader | 
+    YouTubeDownloader | 
+    PinterestDownloader | 
+    None
 ):
-    try:
-
-        logger.debug("Uploading media")
-
-        if media_path and (media_path.startswith("http://") or media_path.startswith("https://")):
-            input_file = URLInputFile(media_path)
-        
-        else:
-            if not os.path.exists(media_path):
-                raise FileNotFoundError(media_path)
-            input_file = FSInputFile(media_path)
-
-        ext = (media.media_type or media_path.split(".")[-1]).lower()
-
-        if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
-            if not media.duration and media.media_path:
-                media_info = get_video_info(media.media_path)
-                if media_info:
-                    media.duration = int(media_info.get('duration'))
-                    media.width = media_info.get('width', None)
-                    media.height = media_info.get('height', None)
-
-            logger.info(f"Sending video: {media_path}")
-
-            return await client.send_video(
-                chat_id,
-                video=input_file,
-                width=media.width,
-                height=media.height,
-                duration=media.duration,
-                supports_streaming=True,                
-                caption=caption,
-                reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML,
-            )
-
-        elif ext in ['mp3', 'm4a', 'wav', 'flac', 'aac', 'ogg']:
-            logger.info(f"Sending audio: {media_path}")
-            return await client.send_audio(
-                chat_id,
-                audio=input_file,
-                duration=media.duration,
-                caption=caption,
-                reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML,
-            )
-
-        elif ext in ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tiff']:
-            logger.info(f"Sending photo: {media_path}")
-            return await client.send_photo(
-                chat_id,
-                photo=input_file,
-                caption=caption,
-                reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML,
-            )
-
-        if send_as_document:
-            logger.info(f"Sending as document: {media_path}")
-            return await client.send_document(
-                chat_id,
-                document=input_file,
-                caption=caption,
-                reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML,
-            )
-
-        return None
-
-    except Exception as e:
-        logger.exception(f"Error in auto_upload_media ({media_path}): {e}")
-        return None
-
-
-async def _download_task(
-    sender_id: int,
-    chat_id: int,
-    language_code: str,
-    url: str,
-    reply_to_message_id: int,
-    wait_message_id: int
-) -> None:
-
-    logger.info(f"Starting download task | chat={chat_id} url={url}")
-
-    client = None
-    downloader = None
-    is_delete = False
-    media_sended = None
-    medias = None
-    uploading_message = None
-    first_media_message_id: int | None = None
 
     try:
-        # Detect downloader
+        downloader = None
+
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
             downloader = InstagramDownloaderV2(url)
             logger.debug("Instagram downloader selected")
@@ -184,9 +92,137 @@ async def _download_task(
 
         else:
             logger.warning(f"No downloader matched URL: {url}")
-            return
+        
+        return downloader
+    
+    except Exception as e:
+        logger.error('error in ')
 
+
+async def auto_upload_media(
+    client: Bot,
+    chat_id: int,
+    media: Media,
+    media_path: str,
+    caption: str,
+    reply_to_message_id: int,
+    send_as_document: bool = False,
+    buttons: InlineKeyboardMarkup | None = None
+):
+    try:
+
+        logger.debug("Uploading media")
+
+        if not os.path.exists(media_path):
+            raise FileNotFoundError(media_path)
+        input_file = FSInputFile(media_path)
+
+        ext = (media.media_type or media_path.split(".")[-1]).lower()
+
+        if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
+            if not media.duration and media.media_path:
+                media_info = get_video_info(media.media_path)
+                if media_info:
+                    media.duration = int(media_info.get('duration'))
+                    media.width = media_info.get('width', None)
+                    media.height = media_info.get('height', None)
+
+            logger.info(f"Sending video: {media_path}")
+            button = [
+                InlineKeyboardButton(text=_("EXTRACT_AUDIO_BUTTON"), callback_data=InlineButtonsData.EXTRACT_AUDIO.decode()),
+            ]
+
+            if buttons is None:
+
+                buttons = InlineKeyboardMarkup(
+                    inline_keyboard=[
+                        button
+                    ],
+                )
+            
+            else:
+
+                buttons.inline_keyboard.append(button)
+
+            return await client.send_video(
+                chat_id,
+                video=input_file,
+                width=media.width,
+                height=media.height,
+                duration=media.duration,
+                supports_streaming=True,                
+                caption=caption,
+                reply_to_message_id=reply_to_message_id,
+                parse_mode=ParseMode.HTML,
+                reply_markup=buttons
+            )
+
+        elif ext in ['mp3', 'm4a', 'wav', 'flac', 'aac', 'ogg']:
+            logger.info(f"Sending audio: {media_path}")
+            return await client.send_audio(
+                chat_id,
+                audio=input_file,
+                duration=media.duration,
+                caption=caption,
+                reply_to_message_id=reply_to_message_id,
+                parse_mode=ParseMode.HTML,
+                reply_markup=buttons,
+            )
+
+        elif ext in ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tiff']:
+            logger.info(f"Sending photo: {media_path}")
+            return await client.send_photo(
+                chat_id,
+                photo=input_file,
+                caption=caption,
+                reply_to_message_id=reply_to_message_id,
+                parse_mode=ParseMode.HTML,
+                reply_markup=buttons,
+            )
+
+        if send_as_document:
+            logger.info(f"Sending as document: {media_path}")
+            return await client.send_document(
+                chat_id,
+                document=input_file,
+                caption=caption,
+                reply_to_message_id=reply_to_message_id,
+                parse_mode=ParseMode.HTML,
+                reply_markup=buttons,
+            )
+
+        return None
+
+    except Exception as e:
+        logger.exception(f"Error in auto_upload_media ({media_path}): {e}")
+        return None
+
+
+async def _download_task(
+    sender_id: int,
+    chat_id: int,
+    language_code: str,
+    url: str,
+    reply_to_message_id: int,
+    wait_message_id: int
+) -> None:
+
+    logger.info(f"Starting download task | chat={chat_id} url={url}")
+
+    client = None
+    downloader = None
+    is_delete = False
+    media_sended = None
+    medias = None
+    uploading_message = None
+
+    try:
+        # Detect downloader
+        
         logger.info("Fetching medias from source...")
+        downloader = get_downloader(url=url)
+        if not downloader:
+            return
 
         for i in range(3):
             medias = await downloader.get_medias()
@@ -213,14 +249,14 @@ async def _download_task(
                         await client.send_message(get_admin.user_id, _("YOUTUBE_COOKIE_EXPIRED"))
                         return
 
-            elif medias.STATUS is None:
-                logger.warning("Downloader returned STATUS=None")
-                await client.send_message(chat_id, _("MEDIA_NOT_FOUND"),reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
-                return
-
-            elif medias.STATUS is False:
-                logger.error("Downloader returned STATUS=False")
-                await client.send_message(chat_id, _("ERROR"),reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
+            elif not medias.STATUS:
+                logger.warning(f"Downloader returned STATUS={medias.STATUS}")
+                await client.send_message(
+                    chat_id,
+                    _("MEDIA_NOT_FOUND") if medias.STATUS is None else _("ERROR"),
+                    reply_to_message_id=reply_to_message_id, 
+                    parse_mode=ParseMode.HTML
+                )
                 return
 
             # Upload medias
@@ -237,59 +273,58 @@ async def _download_task(
                 BOT_USERNAME=BOT_USERNAME or "",
                 BOT_NAME=BOT_NAME or ""
             )
-            media_id_for_caption_button = None
 
             uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
             channel_id = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith("-100") else int(f"-100{MEDIA_CHANNEL}")
+            total_medias = len(medias.MEDIAS) - 1
 
             for index, media in enumerate(medias.MEDIAS):
 
                 logger.info(f"Processing media #{index} → {media.media_path or 'media url'}")
 
                 try:
+                    
+                    downloaded = await downloader.download_media(index=index)
+                    if downloaded:
 
-                    # Try uploading via URL
-                    media_sended = await auto_upload_media(
-                        client=client,
-                        chat_id=chat_id,
-                        media=media,
-                        media_path=media.download_url,
-                        caption=caption,
-                        reply_to_message_id=reply_to_message_id,
-                        send_as_document=False
-                    )
+                        media_code = shortuuid.uuid()
 
-                    # Fallback: download file then upload
-                    if not media_sended:
-                        logger.debug("URL upload failed, downloading...")
-                        downloaded = await downloader.download_media(index=index)
-                        if downloaded:
-                            media_sended = await auto_upload_media(
-                                client=client,
-                                chat_id=chat_id,
-                                media=media,
-                                media_path=downloaded.media_path,
-                                caption=caption,
-                                reply_to_message_id=reply_to_message_id,
-                                send_as_document=True
-                            )
+                        buttons = None if not (is_caption_truncated and index >= total_medias) else InlineKeyboardMarkup(
+                            inline_keyboard=[
+                                [
+                                    InlineKeyboardButton(
+                                        text=_("GET_MEDIA_CAPTION_BUTTON"), 
+                                        callback_data=InlineButtonsData.get_media_caption(media_code)
+                                    ),
+                                ],
+                            ],
+                        )
 
-                    # Save in media channel
+                        media_sended = await auto_upload_media(
+                            client=client,
+                            chat_id=chat_id,
+                            media=media,
+                            media_path=downloaded.media_path,
+                            caption=caption,
+                            reply_to_message_id=reply_to_message_id,
+                            send_as_document=True,
+                            buttons=buttons
+                        )
+                    
                     if media_sended:
-                        if first_media_message_id is None:
-                            first_media_message_id = media_sended.message_id
 
                         saved_media = await client.copy_message(
                             chat_id=channel_id,
                             from_chat_id=chat_id,
                             message_id=media_sended.message_id,
                             caption=caption,
-                            parse_mode=ParseMode.HTML
+                            parse_mode=ParseMode.HTML,
+                            reply_markup=media_sended.reply_markup
                         )
 
-                        # Save media info in database
                         if saved_media:
 
+                            # Save media info in database
                             with SessionLocal() as session:
                                 media_model = MediaModel(
                                     url=url,
@@ -303,7 +338,7 @@ async def _download_task(
                                     session.refresh(media_model)
                                     media_model.media_title = medias.TITLE
                                     media_model.media_caption = medias.DESCRIPTION
-                                    media_id_for_caption_button = media_model.id
+                                    media_model.media_code = media_code
                                     session.commit()
 
                             logger.info(f"Media saved to channel: {saved_media.message_id}")
@@ -312,25 +347,6 @@ async def _download_task(
 
                     logger.exception(f"Failed upload and save: {e}")
 
-            if media_id_for_caption_button:
-
-                button = InlineKeyboardMarkup(
-                    inline_keyboard=[
-                        [
-                            InlineKeyboardButton(
-                                text=_("GET_MEDIA_CAPTION_BUTTON"), 
-                                callback_data=InlineButtonsData.get_media_caption(media_id_for_caption_button)
-                            ),
-                        ],
-                    ],
-                )
-                target_message_id = first_media_message_id or (media_sended.message_id if media_sended else None)
-                if target_message_id:
-                    await client.edit_message_reply_markup(
-                        chat_id=chat_id,
-                        message_id=target_message_id,
-                        reply_markup=button,
-                    )
 
     except Exception as e:
         logger.exception(f"Task failed: {e}")
@@ -343,6 +359,7 @@ async def _download_task(
                 pass
 
     finally:
+
         delete_step(sender_id)
 
         if uploading_message:
