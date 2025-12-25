@@ -26,7 +26,7 @@ def extract_audio_ffmpeg_python(video_path, output_audio_path) -> int | None:
                 return int(audio.duration)
             
     except Exception as e:
-        logger.exception("moviepy error : {e}")
+        logger.exception(f"moviepy error : {e}")
     
     return None
     
@@ -88,7 +88,10 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
         delete_step(sender_id)
 
         if client and wait_message_id:
-            await client.delete_message(chat_id, wait_message_id)
+            try:
+                await client.delete_message(chat_id, wait_message_id)
+            except Exception as e:
+                logger.exception(f"Error deleting wait message: {e}")
 
         if os.path.exists(video_path):
             os.remove(video_path)
