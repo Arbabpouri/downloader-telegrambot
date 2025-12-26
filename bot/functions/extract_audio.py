@@ -56,7 +56,10 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
         with tempfile.NamedTemporaryFile(dir=MEDIAS_FOLDER, suffix=".mp4", delete=False) as temp_video_file:
             logger.info(f"Downloading video file id {message.video.file_id}.")
             video_path = temp_video_file.name
-            await client.download(message.video.file_id, video_path)
+            file = await client.get_file(message.video.file_id)
+            file_path = file.file_path
+            file_path = file_path.replace("/var/lib/telegram-bot-api/", f"{TELEGRAM_API_URL}/files/")
+            await client.download_file(file_path, video_path)
 
         if not os.path.exists(video_path):
             logger.error(f"Failed to download video file id {message.video.file_id}.")
