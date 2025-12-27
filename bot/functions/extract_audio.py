@@ -45,6 +45,7 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
                 is_local=TELEGRAM_API_URL_IS_LOCAL
             ).from_base(base=TELEGRAM_API_URL)
         )
+
         client = Bot(token=BOT_TOKEN, session=tg_api_session)
 
         channel = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith('-100') else int("-100" + str(MEDIA_CHANNEL))
