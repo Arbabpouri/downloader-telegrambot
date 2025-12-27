@@ -51,5 +51,7 @@ SUPPORT_USERNAME = get_env_str('SUPPORT_USERNAME', "")  # without @, example Jar
 MEDIAS_FOLDER = r"/tmp"
 MEDIA_CHANNEL = get_env_int('MEDIA_CHANNEL')
 DELETE_MEDIA_TIME_LIMIT = get_env_int('DELETE_MEDIA_TIME_LIMIT', 60)  # in seconds, default 60 seconds
-TELEGRAM_API_URL = get_env_str('TELEGRAM_API_URL', 'https://api.telegram.org')
+DEFAULT_TELEGRAM_API_URL = 'https://api.telegram.org'
+TELEGRAM_API_URL = get_env_str('TELEGRAM_API_URL', DEFAULT_TELEGRAM_API_URL)
+TELEGRAM_API_URL_IS_LOCAL = False if TELEGRAM_API_URL == DEFAULT_TELEGRAM_API_URL else True
 QUEUE_NAME = get_env_str('QUEUE_NAME', 'downloads_tasks')

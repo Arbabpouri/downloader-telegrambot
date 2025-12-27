@@ -214,7 +214,6 @@ async def _download_task(
     media_sended = None
     medias = None
     uploading_message = None
-    is_delete = False
 
     try:
         # Detect downloader

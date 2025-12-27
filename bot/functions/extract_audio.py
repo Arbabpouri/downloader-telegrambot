@@ -9,7 +9,7 @@ from aiogram.types import FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.logger import setup_logger
-from settings.config import BOT_TOKEN, TELEGRAM_API_URL, MEDIA_CHANNEL, MEDIAS_FOLDER
+from settings.config import BOT_TOKEN, TELEGRAM_API_URL, MEDIA_CHANNEL, MEDIAS_FOLDER, TELEGRAM_API_URL_IS_LOCAL
 
 logger = setup_logger("Extract Audio")
 
@@ -37,8 +37,20 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
         client = None
         video_path = ""
         audio_path = ""
+        if TELEGRAM_API_URL_IS_LOCAL:
+            tg_api_session = AiohttpSession(
+                api=TelegramAPIServer(
+                    base=TELEGRAM_API_URL,
+                    file=TELEGRAM_API_URL,
+                    is_local=TELEGRAM_API_URL_IS_LOCAL
+                )
+            )
+        else:
+            tg_api_session = AiohttpSession(
+                api=TelegramAPIServer.from_base(TELEGRAM_API_URL)
+            )
 
-        tg_api_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
+
         client = Bot(token=BOT_TOKEN, session=tg_api_session)
 
         channel = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith('-100') else int("-100" + str(MEDIA_CHANNEL))
