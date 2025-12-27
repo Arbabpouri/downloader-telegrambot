@@ -65,6 +65,11 @@ class YouTubeDownloader(BaseDownloaders):
 
                 with SessionLocal() as  session:
                     cookie = session.query(YouTubeCookie).first()
+                    
+                    if not cookie:
+                        cookie = YouTubeCookie()
+                        session.add(cookie)
+                    
                     cookie.youtube_cookie = cookie_file.read()
                     session.commit()
 
