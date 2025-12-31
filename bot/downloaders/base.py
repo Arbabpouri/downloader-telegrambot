@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from pydantic import BaseModel
-from typing import List, Optional, Any
+from typing import List, Optional
 
 # endregion
 

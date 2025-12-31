@@ -1,11 +1,34 @@
+from typing import Optional, List
 import yt_dlp
 import tempfile
 import os
 import random
+from pydantic import BaseModel, HttpUrl
 from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
 from settings.database import SessionLocal
+from settings.logger import setup_logger
 from models.youtube_cookie_model import YouTubeCookie
+
+logger = setup_logger(__name__)
+
+
+class YouTubeVideoFormat(BaseModel):
+    quality: Optional[int]   #  240, 360, 720
+    url: HttpUrl
+
+class YouTubeVideoInfo(BaseModel):
+    title: str
+    description: Optional[str]
+    upload_date: Optional[str]   # YYYYMMDD
+    duration: Optional[int]      # seconds
+    view_count: Optional[int]
+    like_count: Optional[int]
+    comment_count: Optional[int]
+    channel_url: Optional[HttpUrl]
+    thumbnail: Optional[HttpUrl]
+    formats: List[YouTubeVideoFormat]
+
 
 
 class YouTubeDownloader(BaseDownloaders):
@@ -58,6 +81,7 @@ class YouTubeDownloader(BaseDownloaders):
 
         if self.__tmp_cookie and os.path.exists(self.__tmp_cookie):
             os.remove(self.__tmp_cookie)
+            logger.info(f"Temporary cookie file removed: {self.__tmp_cookie}")
 
     def __get_cookies(self) -> str | None:
 
@@ -69,17 +93,59 @@ class YouTubeDownloader(BaseDownloaders):
                 if not cookie or not cookie.youtube_cookie:
                     return None
 
-                with tempfile.NamedTemporaryFile(mode="w",
-                                                 delete=False,
-                                                 suffix=".txt") as tmp:
+                with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".txt") as tmp:
                     tmp.write(cookie.youtube_cookie)
                     self.__tmp_cookie = tmp.name
+                    logger.info(f"Temporary cookie file created at: {self.__tmp_cookie}")
 
                 return self.__tmp_cookie
 
         except Exception as e:
-            print(f"error in YouTubeDownloader.__get_cookies :", e.__repr__())
+            logger.exception(e)
             return None
+
+    async def get_media_qualitys(self) -> YouTubeVideoInfo | None:
+        try:
+            
+            medias = await self.get_medias()
+            if not medias or not medias.STATUS or not medias.MEDIAS or not medias.MEDIAS[0].info:
+                return None
+            
+            info = medias.MEDIAS[0].info
+
+            formats = info.get('formats', [])
+            if not formats:
+                return None
+            
+            video_formats = []
+
+            for fmt in formats:
+                if fmt.get("ext") == "mp4" and fmt.get("vcodec") != "none" and fmt.get("acodec") != "none":
+                    video_formats.append(
+                        YouTubeVideoFormat(
+                            quality=fmt.get('format_note', None),
+                            url=fmt['url']
+                        )
+                    )
+
+            return YouTubeVideoInfo(
+                title=info.get('title', None),
+                description=info.get('description', None),
+                upload_date=info.get('upload_date', None),
+                duration=info.get('duration', None),
+                view_count=info.get('view_count', None),
+                like_count=info.get('like_count', None),
+                comment_count=info.get('comment_count', None),
+                channel_url=info.get('channel_url', None),
+                thumbnail=info.get('thumbnail', None),
+                formats=video_formats
+            )
+
+
+        except Exception as e:
+            logger.exception(e)
+            self.medias.STATUS = False
+            return self.medias
 
     async def get_medias(self) -> Medias:
 
@@ -106,19 +172,22 @@ class YouTubeDownloader(BaseDownloaders):
                     return self.medias
 
                 self.medias.MEDIAS.append(
-                    Media(download_url=media_url,
-                          media_type='mp4',
-                          duration=info.get('duration', None),
-                          width=info.get('width', None),
-                          height=info.get('height', None),
-                          info=info))
+                    Media(
+                        download_url=media_url,
+                        media_type='mp4',
+                        duration=info.get('duration', None),
+                        width=info.get('width', None),
+                        height=info.get('height', None),
+                        info=info
+                    )
+                )
                 self.medias.TITLE = info.get('title', None)
                 self.medias.DESCRIPTION = info.get('description', None)
                 self.medias.STATUS = True
                 return self.medias
 
         except Exception as e:
-            print(f"error in YouTubeDownloader.get_medias :", e)
+            logger.exception(e)
             self.medias.STATUS = False
             return self.medias
 
