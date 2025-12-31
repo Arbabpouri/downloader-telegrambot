@@ -23,7 +23,7 @@ SELECT_LANGUAGE = {
     "be": "Беларуская 🇧🇾",
     "az": "Azərbaycan 🇦🇿",
     "id": "Bahasa Indonesia 🇮🇩",
-    "ku": "کوردی 🇮🇶",
+    "ku": "کوردی ☀️",
     "tr": "Türkçe 🇹🇷",
     "ar": "العربية 🇸🇦"
 }

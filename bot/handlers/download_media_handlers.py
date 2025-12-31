@@ -8,8 +8,11 @@ from telethon.tl.types import ReactionEmoji, PeerChannel, MessageMediaDocument
 from functions.filters_functions import set_filter
 from functions.step_functions import set_step, Parts
 from functions.check_user import check_join
-from functions.download_task import download_task, get_downloader
-from functions.extract_audio import extract_audio
+from downloaders.get_downloaders import get_downloader
+from workers.task.download_task import download_task
+from workers.task.extract_audio import extract_audio
+from workers.task.youtube_media_info_task import youtube_get_media_info_task
+from downloaders.youtube import YouTubeDownloader
 from buttons.inline_buttons import InlineButtonsData
 from models.medias_model import MediaModel
 from settings.client import client
@@ -25,7 +28,6 @@ redis = Redis(
     password=REDIS_PASSWORD
 )
 download_tasks_queue = Queue(name=QUEUE_NAME, connection=redis)
-
 
 
 # region CallBackQuery Handlers
@@ -111,9 +113,9 @@ async def download_media(event: Message) -> None:
     try:
 
         wait_message = None
-
-        if not get_downloader(event.message.message):
-
+        downloader = get_downloader(event.message.message)
+        
+        if not downloader:
             if event.is_private:
                 with with_user_language(event.sender_id):
                     await event.reply(_("SEND_PLATFORM_URL"))
@@ -156,13 +158,27 @@ async def download_media(event: Message) -> None:
                 else:
                     return
 
-        with with_user_language(event.sender_id):
 
             with SessionLocal() as session:
             
                 user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
                 language_code = user.language_code if user else None
-                wait_message = await event.reply(_("PLEASE_WAIT"))
+
+                with with_language(lang=language_code):
+                    wait_message = await event.reply(_("PLEASE_WAIT"))
+                
+                if isinstance(downloader, YouTubeDownloader):
+                    # send list quality
+                    
+                    download_tasks_queue.enqueue(
+                        youtube_get_media_info_task,
+                        url=url,
+                        sender_id=event.sender_id,
+                        lang_code=language_code if language_code else DEFAULT_LANGUAGE
+                    )
+
+                    return
+                
                 download_tasks_queue.enqueue(
                     download_task,
                     sender_id=event.sender_id,
@@ -172,6 +188,7 @@ async def download_media(event: Message) -> None:
                     wait_message_id=wait_message.id,
                     language_code=language_code
                 )
+                
                 set_step(event.sender_id, Parts.DOWNLOADING)
 
     except (UserBlockedError, UserIsBlockedError):

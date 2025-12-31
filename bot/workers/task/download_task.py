@@ -16,10 +16,7 @@ from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, B
 from models.medias_model import MediaModel
 from models.user_model import UserModel
 from buttons.inline_buttons import InlineButtonsData
-from downloaders.instagram import InstagramDownloaderV2
-from downloaders.soundcloud import SoundCloudDownloader
-from downloaders.tiktok import TikTokDownloader
-from downloaders.pinterest import PinterestDownloader
+from downloaders.get_downloaders import get_downloader
 from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
@@ -51,52 +48,6 @@ def get_video_info(path: str) -> dict | None:
     except ffmpeg.Error as e:
         logger.exception(f"FFmpeg error on probe: {e}")
         return None
-
-
-def get_downloader(url) -> (
-    InstagramDownloaderV2 | 
-    SoundCloudDownloader | 
-    TikTokDownloader | 
-    YouTubeDownloader | 
-    PinterestDownloader | 
-    None
-):
-
-    try:
-        downloader = None
-
-        if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
-            downloader = InstagramDownloaderV2(url)
-            logger.debug("Instagram downloader selected")
-
-        elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
-            downloader = SoundCloudDownloader(url)
-            logger.debug("SoundCloud downloader selected")
-
-        elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
-            downloader = TikTokDownloader(url)
-            logger.debug("TikTok downloader selected")
-
-        elif re.match(r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)", url):
-            downloader = PinterestDownloader(url)
-            logger.debug("Pinterest downloader selected")
-
-        elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
-            downloader = TwitterDownloader(url)
-            logger.debug("Twitter downloader selected")
-
-        elif re.match(r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))", url):
-            downloader = YouTubeDownloader(url)
-            logger.debug("YouTube downloader selected")
-
-        else:
-            logger.warning(f"No downloader matched URL: {url}")
-        
-        return downloader
-    
-    except Exception as e:
-        logger.exception(f'error in get_downloader: {e}')
-
 
 async def auto_upload_media(
     client: Bot,
@@ -195,7 +146,6 @@ async def auto_upload_media(
     except Exception as e:
         logger.exception(f"Error in auto_upload_media ({media_path}): {e}")
         return None
-
 
 async def _download_task(
     sender_id: int,
@@ -407,7 +357,6 @@ async def _download_task(
                 await client.close()
             except:
                 pass
-
 
 def download_task(
     sender_id: int, 
