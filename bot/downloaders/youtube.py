@@ -15,7 +15,7 @@ logger = setup_logger(__name__)
 
 class YouTubeVideoFormat(BaseModel):
     quality: Optional[int]   #  240, 360, 720
-    url: HttpUrl
+    filesize: Optional[int]  # in bytes
 
 class YouTubeVideoInfo(BaseModel):
     title: str
@@ -139,13 +139,15 @@ class YouTubeDownloader(BaseDownloaders):
                 return None
             
             video_formats = []
+            duration = info.get('duration', None)
 
             for fmt in formats:
                 if fmt.get("ext") == "mp4" and fmt.get("vcodec") != "none" and fmt.get("acodec") != "none":
+                    tbr = fmt.get('tbr', None)
                     video_formats.append(
                         YouTubeVideoFormat(
-                            quality=fmt.get('format_note', None),
-                            url=fmt['url']
+                            quality=fmt.get('height', None),
+                            filesize=int((tbr * 1000 / 8) * duration) if tbr and duration else None,
                         )
                     )
 
@@ -153,7 +155,7 @@ class YouTubeDownloader(BaseDownloaders):
                 title=info.get('title', None),
                 description=info.get('description', None),
                 upload_date=info.get('upload_date', None),
-                duration=info.get('duration', None),
+                duration=duration,
                 view_count=info.get('view_count', None),
                 like_count=info.get('like_count', None),
                 comment_count=info.get('comment_count', None),
