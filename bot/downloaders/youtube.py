@@ -79,7 +79,28 @@ class YouTubeDownloader(BaseDownloaders):
 
     def remove_cookie(self):
 
-        if self.__tmp_cookie and os.path.exists(self.__tmp_cookie):
+        try:
+
+            if not (self.__tmp_cookie and os.path.exists(self.__tmp_cookie)):
+                return
+
+            with open(self.__tmp_cookie, "r") as cookie_file:
+
+                with SessionLocal() as  session:
+                    cookie = session.query(YouTubeCookie).first()
+                    
+                    if not cookie:
+                        cookie = YouTubeCookie()
+                        session.add(cookie)
+                    
+                    cookie.youtube_cookie = cookie_file.read()
+                    session.commit()
+
+        finally:
+
+            if not (self.__tmp_cookie and os.path.exists(self.__tmp_cookie)):
+                return
+
             os.remove(self.__tmp_cookie)
             logger.info(f"Temporary cookie file removed: {self.__tmp_cookie}")
 
