@@ -1,5 +1,4 @@
 import asyncio
-import math
 from aiogram import Bot
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
@@ -36,7 +35,7 @@ def select_quality_keyboard(formats_list: list[YouTubeVideoFormat]) -> InlineKey
 
         keyboard.button(
             text=f"{item.quality if item.quality else '?'}p · {size_mb}MB",
-            callback_data=InlineButtonsData.select_quality(item.quality).decode()
+            callback_data=InlineButtonsData.select_quality(item.format_id).decode()
         )
     
     keyboard.adjust(2)
@@ -61,7 +60,7 @@ async def _youtube_get_media_info_task(url: str, sender_id: int, wait_message_id
     try:
 
         logger.info(f"Starting youtube_get_media_info_task for URL: {url} and sender_id: {sender_id}")
-
+        bot = None
         tg_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
         bot = Bot(token=BOT_TOKEN, session=tg_session)
         
@@ -107,6 +106,12 @@ async def _youtube_get_media_info_task(url: str, sender_id: int, wait_message_id
             logger.info(f"Deleted wait message {wait_message_id} for user {sender_id}")
         except Exception as e:
             logger.exception(f"Failed to delete wait message {wait_message_id} for user {sender_id}: {e}")
+        
+        try:
+            await bot.session.close()
+            logger.info(f"Closed bot session for user {sender_id}")
+        except Exception as e:
+            logger.exception(f"Failed to close bot session for user {sender_id}: {e}")
 
         logger.info(f"Finished youtube_get_media_info_task for URL: {url} and sender_id: {sender_id}")
 

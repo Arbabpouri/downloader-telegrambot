@@ -106,6 +106,57 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
     finally:
         raise StopPropagation()
 
+
+@client.on(CallbackQuery(func=lambda e: set_filter(e, is_group_chat=True, data_or_text=e.data.decode(), startswith=InlineButtonsData.SEELCT_QUALITY.decode())))
+async def select_quality_callback(event: CallbackQuery.Event) -> None:
+
+    try:
+
+        data = event.data.decode()
+        format_id: str = data.split('_')[-1]
+
+        if not format_id:
+            return
+
+        message = await event.get_message()
+        if  not message.reply_to_msg_id:
+            logger.warning(f"{event.sender_id} with data {data}, No reply_to_msg_id found in the message.")
+            return
+        
+        url_message = await client.get_messages(event.chat_id, ids=message.reply_to_msg_id)
+        
+
+        if not (url_message and url_message and url_message.message.message):
+            logger.warning(f"{event.sender} with data {data}, URL message not found or invalid.")
+            return
+
+        url_text: str = url_message.message.message
+
+        with SessionLocal() as session:
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            user_lang = user.language_code if user and user.language_code else DEFAULT_LANGUAGE
+        
+        with with_language(lang=user_lang):
+            wait_message = await event.reply(_("PLEASE_WAIT"))
+            download_tasks_queue.enqueue(
+                download_task,
+                sender_id=event.sender_id,
+                chat_id=event.chat_id,
+                url=url_text,
+                reply_to_message_id=url_message.id,
+                wait_message_id=wait_message.id,
+                language_code=user_lang,
+                format_id=format_id,
+            )
+        
+    
+    except Exception as e:
+        logger.exception(e)
+    
+    finally:
+        raise StopPropagation()
+
+
 # endregion
 
 # region NewMessage Handlers
