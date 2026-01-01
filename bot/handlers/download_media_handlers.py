@@ -1,5 +1,3 @@
-from rq import Queue
-from redis import Redis
 from typing import Optional
 from telethon.events import NewMessage, StopPropagation, CallbackQuery
 from telethon.custom import Message
@@ -14,7 +12,7 @@ from downloaders.get_downloaders import get_downloader
 from workers.task.download_task import download_task
 from workers.task.extract_audio import extract_audio
 from workers.task.youtube_media_info_task import youtube_get_media_info_task
-from bot.workers.queues import download_tasks_queue
+from workers.queues import download_tasks_queue
 from downloaders.youtube import YouTubeDownloader
 from buttons.inline_buttons import InlineButtonsData
 from models.medias_model import MediaModel
@@ -266,6 +264,7 @@ async def download_media(event: Message) -> None:
                 wait_message_id=wait_message.id,
                 reply_to_message_id=event.id,
                 lang_code=language_code if language_code else DEFAULT_LANGUAGE,
+                job_timeout=600,
             )
             logger.info(f"Enqueuing YouTube media info task for URL: {url} and sender_id: {event.sender_id}")
 
