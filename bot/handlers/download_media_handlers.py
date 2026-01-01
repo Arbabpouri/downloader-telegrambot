@@ -48,7 +48,7 @@ async def search_media_in_db_and_get_from_telegram(url: str, quality: Optional[s
                         for media in medias_in_db:
                             session.delete(media)
 
-                        session.commit
+                        session.commit()
                         break
 
                     medias_geted.append(get_media)
