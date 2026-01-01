@@ -81,7 +81,7 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
 
         if audio_path and os.path.exists(audio_path):
             logger.info(f"Audio extracted to {audio_path}. Sending audio back to chat {chat_id}.")
-            audio_file = FSInputFile(audio_path, filename=os.path.basename(audio_path))
+            audio_file = FSInputFile(audio_path)
             await client.send_audio(
                 chat_id=chat_id,
                 audio=audio_file,
