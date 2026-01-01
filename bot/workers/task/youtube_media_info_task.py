@@ -43,12 +43,13 @@ def select_quality_keyboard(formats_list: list[YouTubeVideoFormat]) -> InlineKey
     return keyboard.as_markup()
 
 
-async def _youtube_get_media_info_task(url: str, sender_id: int, wait_message_id: int, reply_to_message_id: int ,lang_code: str | None = None) -> dict | None:
+async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, wait_message_id: int, reply_to_message_id: int ,lang_code: str | None = None) -> dict | None:
     """
     Get media info from YouTube URL without downloading the media.
 
     Args:
         url (str): The YouTube URL to extract media info from.
+        chat_id (int): The ID of the chat requesting the info.
         sender_id (int): The ID of the user requesting the info.
         wait_message_id (int): The ID of the wait message.
         reply_to_message_id (int): The ID of the url message
@@ -96,10 +97,14 @@ async def _youtube_get_media_info_task(url: str, sender_id: int, wait_message_id
                 )
 
             else:
+                await bot.send_message(chat_id=chat_id, text=_("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
                 logger.info(f"No media info found for URL: {url}")
             
     
     except Exception as e:
+        if bot:
+            with (with_user_language(sender_id) if lang_code is None else with_language(lang=lang_code)):
+                await bot.send_message(chat_id=chat_id, text=_("ERROR"), reply_to_message_id=reply_to_message_id)
         logger.exception(e)
     finally:
 
@@ -118,12 +123,13 @@ async def _youtube_get_media_info_task(url: str, sender_id: int, wait_message_id
         logger.info(f"Finished youtube_get_media_info_task for URL: {url} and sender_id: {sender_id}")
 
 
-def youtube_get_media_info_task(url: str, sender_id: int, wait_message_id: int, reply_to_message_id: int, lang_code: str | None = None) -> dict | None:
+def youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, wait_message_id: int, reply_to_message_id: int, lang_code: str | None = None) -> dict | None:
     """
     Get media info from YouTube URL without downloading the media.
 
     Args:
         url (str): The YouTube URL to extract media info from.
+        chat_id (int): The ID of the chat requesting the info.
         sender_id (int): The ID of the user requesting the info.
         wait_message_id (int): The ID of the wait message.
         reply_to_message_id (int): The ID of the url message
@@ -136,7 +142,8 @@ def youtube_get_media_info_task(url: str, sender_id: int, wait_message_id: int, 
     loop = asyncio.get_event_loop()
     result = loop.run_until_complete(
         _youtube_get_media_info_task(
-            url=url, 
+            url=url,
+            chat_id=chat_id,
             sender_id=sender_id, 
             wait_message_id=wait_message_id,
             reply_to_message_id=reply_to_message_id,

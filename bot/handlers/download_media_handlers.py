@@ -1,7 +1,9 @@
 from rq import Queue
 from redis import Redis
+from typing import Optional
 from telethon.events import NewMessage, StopPropagation, CallbackQuery
 from telethon.custom import Message
+from telethon.types import PeerChannel
 from telethon.errors import UserBlockedError, UserIsBlockedError
 from telethon.tl.functions.messages import SendReactionRequest
 from telethon.tl.types import ReactionEmoji, PeerChannel, MessageMediaDocument
@@ -12,26 +14,56 @@ from downloaders.get_downloaders import get_downloader
 from workers.task.download_task import download_task
 from workers.task.extract_audio import extract_audio
 from workers.task.youtube_media_info_task import youtube_get_media_info_task
+from bot.workers.queues import download_tasks_queue
 from downloaders.youtube import YouTubeDownloader
 from buttons.inline_buttons import InlineButtonsData
 from models.medias_model import MediaModel
 from settings.client import client
 from settings.database import SessionLocal, UserModel
-from settings.config import REDIS_DB, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, QUEUE_NAME, BOT_USERNAME, BOT_NAME
+from settings.config import BOT_USERNAME, BOT_NAME
 from settings.logger import setup_logger
 from functions.translator import _, with_user_language, with_language, DEFAULT_LANGUAGE
 
 logger = setup_logger(__name__)
 
-# ---------------- Redis Config ------------------
-redis = Redis(
-    host=REDIS_HOST,
-    port=REDIS_PORT,
-    db=REDIS_DB,
-    password=REDIS_PASSWORD
-)
-download_tasks_queue = Queue(name=QUEUE_NAME, connection=redis)
 
+async def search_media_in_db_and_get_from_telegram(url: str, quality: Optional[str] = None) -> list[Message]:
+    
+    try:
+    
+        with SessionLocal() as session:
+    
+            medias_in_db = session.query(MediaModel).filter_by(url=url, media_quality=quality).all()
+            medias_geted = []
+    
+            if medias_in_db:
+                
+                for media in medias_in_db:
+                
+                    get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
+                    
+                    if not get_media:
+                        logger.warning(
+                            f"media with id : {media.post_id} not found in {media.channel_id}, deleting media with url : {url} from db"
+                        )
+
+                        for media in medias_in_db:
+                            session.delete(media)
+
+                        session.commit
+                        break
+
+                    medias_geted.append(get_media)
+
+            else:
+                logger.info(f"medias with url: {url} and quality : {quality} founded")
+                return medias_geted
+
+    except Exception as e:
+        logger.exception(e)
+    
+    return []
+        
 
 # region CallBackQuery Handlers
 
@@ -126,13 +158,22 @@ async def select_quality_callback(event: CallbackQuery.Event) -> None:
             return
         
         url_message = await client.get_messages(event.chat_id, ids=message.reply_to_msg_id)
-        
 
         if not (url_message and url_message.message):
             logger.warning(f"{event.sender} with data {data}, URL message not found or invalid.")
             return
 
         url_text: str = url_message.message
+
+        medias = search_media_in_db_and_get_from_telegram(url_message.message, quality=format_id)
+        if medias:
+            logger.info(f"Send medias with quality {format_id} from db to : {event.sender_id} for url : {url_message.message}")
+            for media in medias:
+                try:
+                    await client.send_message(event.chat_id, message=media, reply_to=url_message.id)
+                except Exception as e:
+                    logger.exception(e)
+            return
 
         with SessionLocal() as session:
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
@@ -150,7 +191,6 @@ async def select_quality_callback(event: CallbackQuery.Event) -> None:
                 language_code=user_lang,
                 format_id=format_id,
             )
-        
     
     except Exception as e:
         logger.exception(e)
@@ -172,6 +212,7 @@ async def download_media(event: Message) -> None:
     try:
 
         wait_message = None
+        job = None
         downloader = get_downloader(event.message.message)
         
         if not downloader:
@@ -196,31 +237,18 @@ async def download_media(event: Message) -> None:
 
         url = event.message.message
 
+        medias_geted = await search_media_in_db_and_get_from_telegram(url=url)
+
+        if medias_geted:
+            logger.info(f"Send media from db for sender id : {event.sender_id} woth url : {url}")
+            for media in medias_geted:
+                try:
+                    await client.send_message(event.chat_id, media, reply_to=event.id)
+                except Exception as e:
+                    logger.exception(f"Error for sender id: {event.sender_id} with url: {url} : {e}")
+            return
+
         with SessionLocal() as session:
-
-            medias_saved = session.query(MediaModel).filter_by(url=url).all()
-            
-            if medias_saved:
-                logger.info(f"Media already saved for URL: {url}")
-            
-                for media in medias_saved:
-                    get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
-            
-                    if not get_media:
-            
-                        for media in medias_saved:
-                            session.delete(media)
-            
-                        session.commit()
-                        logger.info(f"Deleted invalid media records for URL: {url}")
-                        break
-
-                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id)
-            
-                else:
-                    logger.info(f"All saved medias sent for URL: {url}")
-                    return
-
             
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
             language_code = user.language_code if user and user.language_code else None
@@ -230,9 +258,10 @@ async def download_media(event: Message) -> None:
         
         if isinstance(downloader, YouTubeDownloader):
             # If the downloader is YouTubeDownloader, enqueue youtube_get_media_info_task
-            download_tasks_queue.enqueue(
+            job = download_tasks_queue.enqueue(
                 youtube_get_media_info_task,
                 url=url,
+                chat_id=event.chat_id,
                 sender_id=event.sender_id,
                 wait_message_id=wait_message.id,
                 reply_to_message_id=event.id,
@@ -243,7 +272,7 @@ async def download_media(event: Message) -> None:
             return
         
         # For other downloaders, enqueue the standard download_task
-        download_tasks_queue.enqueue(
+        job = download_tasks_queue.enqueue(
             download_task,
             sender_id=event.sender_id,
             chat_id=event.chat_id,
@@ -268,6 +297,9 @@ async def download_media(event: Message) -> None:
             await event.reply(_("ERROR"))
     finally:
         # Ensure that the StopPropagation is raised to prevent further handling
+
+        if job and job.result:
+            delete_step(event.sender_id)
         raise StopPropagation
 
 
