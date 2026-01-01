@@ -173,8 +173,7 @@ class YouTubeDownloader(BaseDownloaders):
 
         except Exception as e:
             logger.exception(e)
-            self.medias.STATUS = False
-            return self.medias
+            return None
 
     async def get_medias(self) -> Medias:
 
