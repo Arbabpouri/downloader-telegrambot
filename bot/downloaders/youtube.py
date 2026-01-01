@@ -1,8 +1,9 @@
-from typing import Optional, List
 import yt_dlp
 import tempfile
 import os
 import random
+import asyncio
+from typing import Optional, List
 from pydantic import BaseModel, HttpUrl
 from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
@@ -14,6 +15,7 @@ logger = setup_logger(__name__)
 
 
 class YouTubeVideoFormat(BaseModel):
+    format_id: Optional[str]
     quality: Optional[int]   #  240, 360, 720
     filesize: Optional[int]  # in bytes
 
@@ -40,8 +42,7 @@ class YouTubeDownloader(BaseDownloaders):
 
         self.__ydl_opts = {
             'outtmpl': f'{MEDIAS_FOLDER}/%(id)s.%(ext)s',
-            'format':
-            'bestvideo[ext=mp4][vcodec^=avc1][height<=720]+bestaudio[acodec^=mp4a]/best[ext=mp4][vcodec^=avc1][height<=720]/best[ext=mp4][height<=720]',
+            'format': 'bestvideo[ext=mp4][vcodec^=avc1][height<=720]+bestaudio[acodec^=mp4a]/best[ext=mp4][vcodec^=avc1][height<=720]/best[ext=mp4][height<=720]',
             'merge_output_format': 'mp4',
             'concurrent_fragment_downloads': 2,
             'fragment_retries': 5,
@@ -125,10 +126,12 @@ class YouTubeDownloader(BaseDownloaders):
             logger.exception(e)
             return None
 
-    async def get_media_qualitys(self) -> YouTubeVideoInfo | None:
+    async def get_media_qualitys(self, medias: Optional[Medias] = None) -> YouTubeVideoInfo | None:
+        
         try:
-            
-            medias = await self.get_medias()
+            if not medias:
+                medias = await self.get_medias()
+
             if not medias or not medias.STATUS or not medias.MEDIAS or not medias.MEDIAS[0].info:
                 return None
             
@@ -142,10 +145,13 @@ class YouTubeDownloader(BaseDownloaders):
             duration = info.get('duration', None)
 
             for fmt in formats:
-                if fmt.get("ext") == "mp4" and fmt.get("vcodec") != "none" and fmt.get("acodec") != "none":
+                if fmt.get('format_id', None) and fmt.get("ext") == "mp4" and fmt.get("vcodec") != "none" and fmt.get("acodec") != "none":
+
                     tbr = fmt.get('tbr', None)
+                    
                     video_formats.append(
                         YouTubeVideoFormat(
+                            format_id=fmt.get('format_id', None),
                             quality=fmt.get('height', None),
                             filesize=int((tbr * 1000 / 8) * duration) if tbr and duration else None,
                         )
@@ -214,35 +220,37 @@ class YouTubeDownloader(BaseDownloaders):
             self.medias.STATUS = False
             return self.medias
 
-    async def download_media(self, index: int) -> Media | None:
+    async def download_media(self, index: int, format_id: str | None = None) -> Media | None:
 
         try:
 
             media = self.medias.MEDIAS[index]
+            ydlp_config = self.__ydl_opts.copy()
+            ydlp_config['cookiefile'] = self.__get_cookies()
 
-            filesize = media.info.get('filesize', None)
+            if format_id:
+                ydlp_config['format'] = format_id
 
-            if filesize and filesize > 1 * 1024 * 1024 * 1024:
+            def _download() -> str | None:
+
+                with yt_dlp.YoutubeDL(ydlp_config) as ydl:
+                    info = ydl.extract_info(self.url, download=True)
+                    requested = info.get("requested_downloads", [])
+                    if requested:
+                        media_path = requested[0]["filepath"]
+                    else:
+                        media_path = ydl.prepare_filename(info)
+                    return media_path
+            
+            loop = asyncio.get_running_loop()
+            
+            media_path = await loop.run_in_executor(None, _download)
+            
+            if not os.path.exists(media_path):
                 return None
 
-            with yt_dlp.YoutubeDL(self.__ydl_opts) as ydl:
-
-                ydl.download([self.url])
-
-                name = media.info.get('id', None)
-                ext = media.info.get('ext', None)
-
-                if not name or not ext:
-                    self.medias.STATUS = None
-                    return self.medias
-
-                media_path = ydl.prepare_filename(media.info)
-
-                if not os.path.exists(media_path):
-                    return None
-
-                self.medias.MEDIAS[index].media_path = media_path
-                return self.medias.MEDIAS[index]
+            self.medias.MEDIAS[index].media_path = media_path
+            return self.medias.MEDIAS[index]
 
         except Exception as e:
             print(f"error in YouTubeDownloader.download_media :", e)

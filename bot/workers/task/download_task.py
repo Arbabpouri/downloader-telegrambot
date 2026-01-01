@@ -153,8 +153,28 @@ async def _download_task(
     language_code: str,
     url: str,
     reply_to_message_id: int,
-    wait_message_id: int
+    wait_message_id: int,
+    format_id: str | None = None
 ) -> None:
+    
+    """
+    RQ Worker to handle download tasks.
+    ️Args:
+        sender_id (int): ID of the user who initiated the download.
+        chat_id (int): ID of the chat where the download was requested.
+        language_code (str): Language code for localization.
+        url (str): URL of the media to download.
+        reply_to_message_id (int): Message ID to reply to.
+        wait_message_id (int): Message ID of the wait message to delete after completion.
+        format_id (str | None): Selected format ID for download (if applicable).
+    ️Returns:
+        None
+    ️Raises:
+        None
+    ️Description:
+        This function is executed by an RQ worker to process download tasks. It initializes the download process,
+        handles media retrieval, uploads the media to the chat, and manages cleanup operations.
+    """
 
     logger.info(f"Starting download task | chat={chat_id} url={url}")
 
@@ -236,7 +256,10 @@ async def _download_task(
 
                 try:
                     
-                    downloaded = await downloader.download_media(index=index)
+                    downloaded = (
+                        await downloader.download_media(index=index) if not isinstance(downloader, YouTubeDownloader) 
+                        else await downloader.download_media(index=index, format_id=format_id)
+                    )
                     if downloaded:
 
                         buttons = None if not (is_caption_truncated and index >= total_medias) else InlineKeyboardMarkup(
@@ -363,8 +386,28 @@ def download_task(
     language_code: str, 
     url: str,
     reply_to_message_id: int,
-    wait_message_id: int
+    wait_message_id: int,
+    format_id: str | None = None
 ) -> None:
+    
+    """
+    RQ Worker to handle download tasks.
+    ️Args:
+        sender_id (int): ID of the user who initiated the download.
+        chat_id (int): ID of the chat where the download was requested.
+        language_code (str): Language code for localization.
+        url (str): URL of the media to download.
+        reply_to_message_id (int): Message ID to reply to.
+        wait_message_id (int): Message ID of the wait message to delete after completion.
+        format_id (str | None): Selected format ID for download (if applicable).
+    ️Returns:
+        None
+    ️Raises:
+        None
+    ️Description:
+        This function is executed by an RQ worker to process download tasks. It initializes the download process,
+        handles media retrieval, uploads the media to the chat, and manages cleanup operations.
+    """
 
     logger.info(f"RQ Worker: Running task on URL: {url}")
 
@@ -376,6 +419,7 @@ def download_task(
             language_code=language_code,
             url=url,
             reply_to_message_id=reply_to_message_id,
-            wait_message_id=wait_message_id
+            wait_message_id=wait_message_id,
+            format_id=format_id
         )
     )

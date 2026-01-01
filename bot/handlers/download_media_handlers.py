@@ -6,7 +6,7 @@ from telethon.errors import UserBlockedError, UserIsBlockedError
 from telethon.tl.functions.messages import SendReactionRequest
 from telethon.tl.types import ReactionEmoji, PeerChannel, MessageMediaDocument
 from functions.filters_functions import set_filter
-from functions.step_functions import set_step, Parts
+from functions.step_functions import set_step, delete_step, Parts
 from functions.check_user import check_join
 from downloaders.get_downloaders import get_downloader
 from workers.task.download_task import download_task
@@ -111,6 +111,8 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
 async def select_quality_callback(event: CallbackQuery.Event) -> None:
 
     try:
+        job = None
+        set_step(event.sender_id, Parts.DOWNLOADING)
 
         data = event.data.decode()
         format_id: str = data.split('_')[-1]
@@ -126,11 +128,11 @@ async def select_quality_callback(event: CallbackQuery.Event) -> None:
         url_message = await client.get_messages(event.chat_id, ids=message.reply_to_msg_id)
         
 
-        if not (url_message and url_message and url_message.message.message):
+        if not (url_message and url_message.message):
             logger.warning(f"{event.sender} with data {data}, URL message not found or invalid.")
             return
 
-        url_text: str = url_message.message.message
+        url_text: str = url_message.message
 
         with SessionLocal() as session:
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
@@ -138,7 +140,7 @@ async def select_quality_callback(event: CallbackQuery.Event) -> None:
         
         with with_language(lang=user_lang):
             wait_message = await event.reply(_("PLEASE_WAIT"))
-            download_tasks_queue.enqueue(
+            job = download_tasks_queue.enqueue(
                 download_task,
                 sender_id=event.sender_id,
                 chat_id=event.chat_id,
@@ -154,6 +156,9 @@ async def select_quality_callback(event: CallbackQuery.Event) -> None:
         logger.exception(e)
     
     finally:
+
+        if not job:
+            delete_step(event.sender_id)
         raise StopPropagation()
 
 
