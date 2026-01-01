@@ -83,19 +83,27 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
                     view_count=f"{medias.view_count:,}" if medias.view_count else "",
                     like_count=f"{medias.like_count:,}" if medias.like_count else "",
                     comment_count=f"{medias.comment_count:,}" if medias.comment_count else "",
-                    channel_url=medias.channel_url.unicode_string(),
+                    channel_url=medias.channel_url.unicode_string() if medias.channel_url else "",
                     bot_link=f"t.me/{BOT_USERNAME}"
                 )
 
                 buttons = select_quality_keyboard(formats_list=medias.formats)
-                
-                await bot.send_photo(
-                    chat_id=chat_id,
-                    photo=medias.thumbnail.unicode_string(),
-                    caption=caption,
-                    reply_markup=buttons,
-                    reply_to_message_id=reply_to_message_id
-                )
+                if medias.thumbnail:
+                    await bot.send_photo(
+                        chat_id=chat_id,
+                        photo=medias.thumbnail.unicode_string(),
+                        caption=caption,
+                        reply_markup=buttons,
+                        reply_to_message_id=reply_to_message_id
+                    )
+                else:
+                    await bot.send_message(
+                        chat_id=chat_id,
+                        text=caption,
+                        reply_markup=buttons,
+                        reply_to_message_id=reply_to_message_id
+                    )
+
 
             else:
                 await bot.send_message(chat_id=chat_id, text=_("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
