@@ -56,7 +56,7 @@ python /app/bot/main.py' > /app/start.sh && chmod +x /app/start.sh
 
 RUN echo '#!/bin/bash\n\
 echo "Starting Worker..."\n\
-python /app/bot/worker/worker.py' > /app/rq.sh && chmod +x /app/rq.sh
+python /app/bot/workers/worker.py' > /app/rq.sh && chmod +x /app/rq.sh
 
 # Command to run the application
 CMD ["/app/start.sh"]
