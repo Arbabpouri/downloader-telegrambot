@@ -29,7 +29,7 @@ def get_downloader(url) -> (
             downloader = SoundCloudDownloader(url)
             logger.info("SoundCloud downloader selected")
 
-        elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
+        elif re.match(r"(http(s)?:\/\/)?(www\.)?(vm\.|vt\.)?tiktok\.com\/.*", url):
             downloader = TikTokDownloader(url)
             logger.info("TikTok downloader selected")
 
