@@ -77,7 +77,7 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
                 caption = _("MEDIA_INFO_LIST").format(
                     title=medias.title,
                     description=medias.description[:200] if medias.description else "",
-                    upload_date=f"{datetime.strptime(medias.upload_date, "%Y%m%d").strftime("%Y/%m/%d")}" if medias.upload_date else "",
+                    upload_date=f"{datetime.strptime(medias.upload_date, '%Y%m%d').strftime('%Y/%m/%d')}" if medias.upload_date else "",
                     duration=medias.duration,
                     view_count=f"{medias.view_count:,}" if medias.view_count else "",
                     like_count=f"{medias.like_count:,}" if medias.like_count else "",
