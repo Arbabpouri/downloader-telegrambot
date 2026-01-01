@@ -1,4 +1,5 @@
 import yt_dlp
+from yt_dlp.utils import DownloadError
 import tempfile
 import os
 import random
@@ -9,6 +10,7 @@ from downloaders.base import BaseDownloaders, Media, Medias
 from settings.config import MEDIAS_FOLDER
 from settings.database import SessionLocal
 from settings.logger import setup_logger
+from utils.exceptions import SessionExpiredError
 from models.youtube_cookie_model import YouTubeCookie
 
 logger = setup_logger(__name__)
@@ -76,7 +78,6 @@ class YouTubeDownloader(BaseDownloaders):
 
             'skip_unavailable_fragments': True,
         }
-
 
     def remove_cookie(self):
 
@@ -170,6 +171,8 @@ class YouTubeDownloader(BaseDownloaders):
                 formats=video_formats
             )
 
+        except SessionExpiredError:
+            raise
 
         except Exception as e:
             logger.exception(e)
@@ -200,8 +203,7 @@ class YouTubeDownloader(BaseDownloaders):
 
                 if not media_url:
                     logger.info(f"Media Getedd have not url for download, URL: {self.url}")
-                    self.medias.STATUS = 401
-                    return self.medias
+                    raise SessionExpiredError
 
                 self.medias.MEDIAS.append(
                     Media(
@@ -217,6 +219,15 @@ class YouTubeDownloader(BaseDownloaders):
                 self.medias.DESCRIPTION = info.get('description', None)
                 self.medias.STATUS = True
                 return self.medias
+
+        except DownloadError as e:
+            if "http error 401" in str(e).lower():
+                raise SessionExpiredError("YT cookie expired / session expired") from e    
+            return None
+
+        except SessionExpiredError as e:
+            logger.exception(e)
+            raise
 
         except Exception as e:
             logger.exception(e)
@@ -254,6 +265,11 @@ class YouTubeDownloader(BaseDownloaders):
             self.medias.MEDIAS[index].media_path = media_path
             return self.medias.MEDIAS[index]
 
+        except DownloadError as e:
+            if "http error 401" in str(e).lower():
+                raise SessionExpiredError("YT cookie expired / session expired") from e    
+            return None
+
         except Exception as e:
-            print(f"error in YouTubeDownloader.download_media :", e)
+            logger.exception(e)
             return None

@@ -10,9 +10,9 @@ from aiogram.enums import ParseMode
 from downloaders.youtube import YouTubeDownloader, YouTubeVideoFormat
 from buttons.inline_buttons import InlineButtonsData
 from settings.logger import setup_logger
-from settings.config import BOT_TOKEN, TELEGRAM_API_URL, BOT_USERNAME
+from settings.config import BOT_TOKEN, TELEGRAM_API_URL, BOT_USERNAME, CHAT_ID_FOR_LOG
 from functions.translator import with_language, with_user_language, _
-
+from utils.exceptions import SessionExpiredError
 
 logger = setup_logger(__name__)
 
@@ -100,13 +100,23 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
             else:
                 await bot.send_message(chat_id=chat_id, text=_("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
                 logger.info(f"No media info found for URL: {url}")
-            
+    
+    except SessionExpiredError as e:
+        logger.exception(e)
+        try:
+            if bot:
+                with (with_user_language(sender_id) if lang_code is None else with_language(lang=lang_code)):
+                    await bot.send_message(chat_id=chat_id, text=_("ERROR"), reply_to_message_id=reply_to_message_id)
+                    await bot.send_message(chat_id=CHAT_ID_FOR_LOG, text=_("YOUTUBE_COOKIE_EXPIRED"))
+        except Exception as e:
+            logger.exception(f"error in send notif to admin for session expired : {e}")
     
     except Exception as e:
         if bot:
             with (with_user_language(sender_id) if lang_code is None else with_language(lang=lang_code)):
                 await bot.send_message(chat_id=chat_id, text=_("ERROR"), reply_to_message_id=reply_to_message_id)
         logger.exception(e)
+
     finally:
 
         try:

@@ -234,7 +234,7 @@ async def download_media(event: Message) -> None:
 
         url = event.message.message
 
-        medias_geted = await search_media_in_db_and_get_from_telegram(url=url)
+        medias_geted = await search_media_in_db_and_get_from_telegram(url=url) if not isinstance(downloader, YouTubeDownloader) else None
 
         if medias_geted:
             logger.info(f"Send media from db for sender id : {event.sender_id} woth url : {url}")

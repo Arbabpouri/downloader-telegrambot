@@ -12,7 +12,7 @@ from aiogram.types import FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
-from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL
+from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL, CHAT_ID_FOR_LOG
 from models.medias_model import MediaModel
 from models.user_model import UserModel
 from buttons.inline_buttons import InlineButtonsData
@@ -21,6 +21,7 @@ from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
 from functions.translator import _, with_language
+from utils.exceptions import SessionExpiredError
 
 # LOGGER
 from settings.logger import setup_logger
@@ -212,14 +213,6 @@ async def _download_task(
                 await client.send_message(chat_id, _("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
                 return
             
-            elif medias.STATUS == 401:
-                logger.warning("Youtube Downloader cookie ecpired")
-                with SessionLocal() as session:
-                    get_admin = session.query(UserModel).filter_by(is_admin=True).first()
-                    if get_admin:
-                        await client.send_message(get_admin.user_id, _("YOUTUBE_COOKIE_EXPIRED"))
-                        return
-
             elif not medias.STATUS:
                 logger.warning(f"Downloader returned STATUS={medias.STATUS}")
                 await client.send_message(
@@ -260,6 +253,7 @@ async def _download_task(
                         await downloader.download_media(index=index) if not isinstance(downloader, YouTubeDownloader) 
                         else await downloader.download_media(index=index, format_id=format_id)
                     )
+
                     if downloaded:
 
                         buttons = None if not (is_caption_truncated and index >= total_medias) else InlineKeyboardMarkup(
@@ -317,21 +311,32 @@ async def _download_task(
                                 session.commit()
 
                             logger.info(f"Media saved to channel: {saved_media.message_id}")
+                
+                except SessionExpiredError:
+                    raise
 
                 except Exception as e:
-
                     logger.exception(f"Failed upload and save: {e}")
 
+    except SessionExpiredError as e:
+        logger.exception(e)
+        try:
+            if client:
+                with with_language(language_code):
+                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id)
+                    await client.send_message(CHAT_ID_FOR_LOG, _("YOUTUBE_COOKIE_EXPIRED"))
+        except Exception as e:
+            logger.exception(e)
 
     except Exception as e:
         logger.exception(f"Task failed: {e}")
 
-        if client:
-            try:
+        try:
+            if client:
                 with with_language(language_code):
                     await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id)
-            except:
-                pass
+        except:
+            pass
 
     finally:
 
