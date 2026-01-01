@@ -89,7 +89,7 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
                 buttons = select_quality_keyboard(formats_list=medias.formats)
                 
                 await bot.send_photo(
-                    chat_id=sender_id,
+                    chat_id=chat_id,
                     photo=medias.thumbnail.unicode_string(),
                     caption=caption,
                     reply_markup=buttons,
