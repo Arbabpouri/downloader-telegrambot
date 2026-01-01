@@ -1,6 +1,7 @@
 import asyncio
 from datetime import datetime
 from aiogram import Bot
+from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
@@ -64,7 +65,7 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
         logger.info(f"Starting youtube_get_media_info_task for URL: {url} and sender_id: {sender_id}")
         bot = None
         tg_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
-        bot = Bot(token=BOT_TOKEN, session=tg_session)
+        bot = Bot(token=BOT_TOKEN, session=tg_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
         
         downloader = YouTubeDownloader(url=url)
 
@@ -92,7 +93,6 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
                     photo=medias.thumbnail.unicode_string(),
                     caption=caption,
                     reply_markup=buttons,
-                    parse_mode=ParseMode.HTML,
                     reply_to_message_id=reply_to_message_id
                 )
 

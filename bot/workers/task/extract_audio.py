@@ -3,6 +3,7 @@ import asyncio
 from moviepy import VideoFileClip
 import tempfile
 from aiogram import Bot
+from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types import FSInputFile
@@ -51,7 +52,7 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
             )
 
 
-        client = Bot(token=BOT_TOKEN, session=tg_api_session)
+        client = Bot(token=BOT_TOKEN, session=tg_api_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
         channel = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith('-100') else int("-100" + str(MEDIA_CHANNEL))
         message = await client.forward_message(
@@ -86,7 +87,6 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
                 audio=audio_file,
                 duration=audio_duration,
                 caption=message.caption,
-                parse_mode=ParseMode.HTML,
                 reply_to_message_id=message_id
             )
                 

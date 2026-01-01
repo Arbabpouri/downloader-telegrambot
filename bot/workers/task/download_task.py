@@ -1,11 +1,11 @@
 import ffmpeg
-import re
 import os
 import asyncio
 import shortuuid
+from aiogram import Bot
+from aiogram.client.default import DefaultBotProperties
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
 from aiogram.types.inline_keyboard_button import InlineKeyboardButton
-from aiogram import Bot
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types import FSInputFile
@@ -203,7 +203,7 @@ async def _download_task(
         logger.debug("Medias received")
 
         tg_api_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
-        client = Bot(token=BOT_TOKEN, session=tg_api_session)
+        client = Bot(token=BOT_TOKEN, session=tg_api_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
         with with_language(language_code):
 
@@ -246,7 +246,7 @@ async def _download_task(
                 BOT_NAME=BOT_NAME or ""
             )
 
-            uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
+            uploading_message = await client.send_message(chat_id, _("UPLOADING"))
             channel_id = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith("-100") else int(f"-100{MEDIA_CHANNEL}")
             total_medias = len(medias.MEDIAS) - 1
 
@@ -292,7 +292,6 @@ async def _download_task(
                             from_chat_id=chat_id,
                             message_id=media_sended.message_id,
                             caption=caption,
-                            parse_mode=ParseMode.HTML,
                             reply_markup=media_sended.reply_markup
                         )
 
@@ -329,7 +328,7 @@ async def _download_task(
         if client:
             try:
                 with with_language(language_code):
-                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
+                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id)
             except:
                 pass
 
