@@ -162,7 +162,7 @@ async def select_quality_callback(event: CallbackQuery.Event) -> None:
 
         url_text: str = url_message.message
 
-        medias = search_media_in_db_and_get_from_telegram(url_message.message, quality=format_id)
+        medias = await search_media_in_db_and_get_from_telegram(url_message.message, quality=format_id)
         if medias:
             logger.info(f"Send medias with quality {format_id} from db to : {event.sender_id} for url : {url_message.message}")
             for media in medias:

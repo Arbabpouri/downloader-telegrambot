@@ -303,7 +303,8 @@ async def _download_task(
                             media_model = MediaModel(
                                 url=url,
                                 channel_id=MEDIA_CHANNEL,
-                                post_id=saved_media.message_id
+                                post_id=saved_media.message_id,
+                                media_quality=format_id
                             )
                             session.add(media_model)
                             session.commit()
