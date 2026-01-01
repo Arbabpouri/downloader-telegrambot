@@ -109,7 +109,7 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
     finally:
 
         try:
-            await bot.delete_message(chat_id=sender_id, message_id=wait_message_id)
+            await bot.delete_message(chat_id=chat_id, message_id=wait_message_id)
             logger.info(f"Deleted wait message {wait_message_id} for user {sender_id}")
         except Exception as e:
             logger.exception(f"Failed to delete wait message {wait_message_id} for user {sender_id}: {e}")
