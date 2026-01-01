@@ -42,9 +42,10 @@ class YouTubeDownloader(BaseDownloaders):
 
         self.__ydl_opts = {
             'outtmpl': f'{MEDIAS_FOLDER}/%(id)s.%(ext)s',
-            'format': 'bestvideo[ext=mp4][vcodec^=avc1][height<=720]+bestaudio[acodec^=mp4a]/best[ext=mp4][vcodec^=avc1][height<=720]/best[ext=mp4][height<=720]',
-            'merge_output_format': 'mp4',
+            'format': 'best[ext=mp4][height<=720]',
+
             'concurrent_fragment_downloads': 2,
+
             'fragment_retries': 5,
             'retries': 5,
             'continuedl': True,
@@ -53,30 +54,29 @@ class YouTubeDownloader(BaseDownloaders):
             'no_warnings': True,
             'ignoreerrors': True,
             'nocheckcertificate': True,
+
             'http_headers': {
-                "User-Agent":
-                random.choice([
+                "User-Agent": random.choice([
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
                     "Mozilla/5.0 (X11; Linux x86_64)",
                     "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_4)"
                 ]),
-                'Referer':
-                'https://www.youtube.com/',
-                'Origin':
-                'https://www.youtube.com',
-                'Accept-Language':
-                'en-US,en;q=0.9',
-                'Sec-Fetch-Mode':
-                'navigate',
+                'Referer': 'https://www.youtube.com/',
+                'Origin': 'https://www.youtube.com',
+                'Accept-Language': 'en-US,en;q=0.9',
+                'Sec-Fetch-Mode': 'navigate',
             },
+
             'noplaylist': True,
             'force_overwrites': True,
             'sleep_interval_requests': 0.4,
             'max_sleep_interval_requests': 1.2,
-            'throttled_rate': 1024 * 1024,
-            'socket_timeout': 30,
+            'throttled_rate': 1024 * 1024,  # 1 MB/s
+            'socket_timeout': 120,
+
             'skip_unavailable_fragments': True,
         }
+
 
     def remove_cookie(self):
 
@@ -188,15 +188,19 @@ class YouTubeDownloader(BaseDownloaders):
             self.__ydl_opts['cookiefile'] = cookie_path
 
             with yt_dlp.YoutubeDL(self.__ydl_opts) as ydl:
+                logger.info(f"Get media info for URL : {self.url}")
                 info = ydl.extract_info(self.url, download=False)
+                logger.info(f"Media info geted for URL : {self.url}")
 
                 if not info:
+                    logger.info(f"Media geted have not info, URL: {self.url}")
                     self.medias.STATUS = None
                     return self.medias
 
                 media_url = info.get('url', None)
 
                 if not media_url:
+                    logger.info(f"Media Getedd have not url for download, URL: {self.url}")
                     self.medias.STATUS = 401
                     return self.medias
 
@@ -224,9 +228,8 @@ class YouTubeDownloader(BaseDownloaders):
 
         try:
 
-            media = self.medias.MEDIAS[index]
+            # media = self.medias.MEDIAS[index]
             ydlp_config = self.__ydl_opts.copy()
-            ydlp_config['cookiefile'] = self.__get_cookies()
 
             if format_id:
                 ydlp_config['format'] = format_id
