@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime
 from aiogram import Bot
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
@@ -8,7 +9,7 @@ from aiogram.enums import ParseMode
 from downloaders.youtube import YouTubeDownloader, YouTubeVideoFormat
 from buttons.inline_buttons import InlineButtonsData
 from settings.logger import setup_logger
-from settings.config import BOT_TOKEN, TELEGRAM_API_URL
+from settings.config import BOT_TOKEN, TELEGRAM_API_URL, BOT_USERNAME
 from functions.translator import with_language, with_user_language, _
 
 
@@ -73,13 +74,14 @@ async def _youtube_get_media_info_task(url: str, sender_id: int, wait_message_id
 
                 caption = _("MEDIA_INFO_LIST").format(
                     title=medias.title,
-                    description=medias.description,
-                    upload_date=medias.upload_date,
+                    description=medias.description[:200] if medias.description else "",
+                    upload_date=f"{datetime.strptime(medias.upload_date, "%Y%m%d").strftime("%Y/%m/%d")}" if medias.upload_date else "",
                     duration=medias.duration,
-                    view_count=medias.view_count,
-                    like_count=medias.like_count,
-                    comment_count=medias.comment_count,
-                    channel_url=medias.channel_url,
+                    view_count=f"{medias.view_count:,}" if medias.view_count else "",
+                    like_count=f"{medias.like_count:,}" if medias.like_count else "",
+                    comment_count=f"{medias.comment_count:,}" if medias.comment_count else "",
+                    channel_url=medias.channel_url.unicode_string(),
+                    bot_link=f"t.me/{BOT_USERNAME}"
                 )
 
                 buttons = select_quality_keyboard(formats_list=medias.formats)
