@@ -52,10 +52,9 @@ async def search_media_in_db_and_get_from_telegram(url: str, quality: Optional[s
                         break
 
                     medias_geted.append(get_media)
-
-            else:
-                logger.info(f"medias with url: {url} and quality : {quality} founded")
-                return medias_geted
+                else:
+                    logger.info(f"medias with url: {url} and quality : {quality} founded")
+                    return medias_geted
 
     except Exception as e:
         logger.exception(e)
