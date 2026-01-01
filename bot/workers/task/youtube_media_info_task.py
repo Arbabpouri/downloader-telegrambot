@@ -63,6 +63,7 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
     try:
 
         logger.info(f"Starting youtube_get_media_info_task for URL: {url} and sender_id: {sender_id}")
+        downloader = None
         bot = None
         tg_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
         bot = Bot(token=BOT_TOKEN, session=tg_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
@@ -121,6 +122,9 @@ async def _youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, w
             logger.exception(f"Failed to close bot session for user {sender_id}: {e}")
 
         logger.info(f"Finished youtube_get_media_info_task for URL: {url} and sender_id: {sender_id}")
+
+        if isinstance(downloader, YouTubeDownloader):
+            downloader.remove_cookie()
 
 
 def youtube_get_media_info_task(url: str, chat_id: int, sender_id: int, wait_message_id: int, reply_to_message_id: int, lang_code: str | None = None) -> dict | None:
