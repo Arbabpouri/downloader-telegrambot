@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 22:54+0330\n"
+"POT-Creation-Date: 2026-01-01 13:10+0330\n"
 "PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: az\n"
@@ -18,99 +18,99 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 # --- 🎛 Inline Düymələr (Inline Buttons) ---
-#: buttons/inline_buttons.py:66
+#: buttons/inline_buttons.py:68
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "🗑 Kanalı Sil"
 
-#: buttons/inline_buttons.py:74
+#: buttons/inline_buttons.py:76
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ Kanal Əlavə Et"
 
-#: buttons/inline_buttons.py:104
+#: buttons/inline_buttons.py:106
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "✅ Üzvlüyü Təsdiqlə"
 
-#: buttons/inline_buttons.py:111
+#: buttons/inline_buttons.py:113
 msgid "BOT_STATS_BUTTON"
 msgstr "📊 Bot Statistika"
 
-#: buttons/inline_buttons.py:113
+#: buttons/inline_buttons.py:115
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👑 Admin Paneli"
 
-#: buttons/inline_buttons.py:115
+#: buttons/inline_buttons.py:117
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👤 İstifadəçi Paneli"
 
-#: buttons/inline_buttons.py:117
+#: buttons/inline_buttons.py:119
 msgid "SEND_PANEL_BUTTON"
 msgstr "📢 Ümumi Yayım Paneli"
 
-#: buttons/inline_buttons.py:119
+#: buttons/inline_buttons.py:121
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔗 Kanallar Paneli"
 
-#: buttons/inline_buttons.py:121
+#: buttons/inline_buttons.py:123
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ Parametrlər"
 
-#: buttons/inline_buttons.py:128
+#: buttons/inline_buttons.py:130
 msgid "ADD_ADMIN_BUTTON"
 msgstr "👑 Admin Əlavə Et"
 
-#: buttons/inline_buttons.py:130
+#: buttons/inline_buttons.py:132
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "🗑 Admini Sil"
 
-#: buttons/inline_buttons.py:132
+#: buttons/inline_buttons.py:134
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "📋 Adminləri Gör"
 
-#: buttons/inline_buttons.py:140
+#: buttons/inline_buttons.py:142
 msgid "BAN_USER_BUTTON"
 msgstr "⛔️ İstifadəçini Banla"
 
-#: buttons/inline_buttons.py:142
+#: buttons/inline_buttons.py:144
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ İstifadəçini Aç"
 
-#: buttons/inline_buttons.py:145
+#: buttons/inline_buttons.py:147
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "📄 İstifadəçi Detalları"
 
-#: buttons/inline_buttons.py:147
+#: buttons/inline_buttons.py:149
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "💎 Balansı Artır"
 
-#: buttons/inline_buttons.py:149
+#: buttons/inline_buttons.py:151
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "📉 Balansı Azalt"
 
-#: buttons/inline_buttons.py:156
+#: buttons/inline_buttons.py:158
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📤 İstifadəçiyə Göndər"
 
-#: buttons/inline_buttons.py:158
+#: buttons/inline_buttons.py:160
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "🌍 Bütün İstifadəçilərə Göndər"
 
-#: buttons/inline_buttons.py:160
+#: buttons/inline_buttons.py:162
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "↪️ İstifadəçiyə Yönləndir"
 
-#: buttons/inline_buttons.py:162
+#: buttons/inline_buttons.py:164
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "🔄 Bütün İstifadəçilərə Yönləndir"
 
-#: buttons/inline_buttons.py:170 buttons/inline_buttons.py:177
+#: buttons/inline_buttons.py:172 buttons/inline_buttons.py:179
 msgid "BACK_BUTTON"
 msgstr "🔙 Geri"
 
-#: buttons/inline_buttons.py:183
+#: buttons/inline_buttons.py:185
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 Başa Düşdüm"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:298
+#: buttons/inline_buttons.py:204 workers/task/download_task.py:269
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 Başlığı al"
 
@@ -141,51 +141,6 @@ msgstr ""
 #: functions/check_user.py:66
 msgid "JOIN_TO_CHANNELS"
 msgstr "⚠️ <b>Botu istifadə etmək üçün, rəsmi kanallarımıza qoşulun:</b>"
-
-#: functions/download_task.py:131
-msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "🎶 Səs faylını yüklə"
-
-#: functions/download_task.py:243 functions/download_task.py:258
-msgid "MEDIA_NOT_FOUND"
-msgstr ""
-"🔍 <b>Yükləmə üçün media tapılmadı. Linki yoxlayın və yenidən cəhd "
-"edin.</b>"
-
-#: functions/download_task.py:251
-msgid "YOUTUBE_COOKIE_EXPIRED"
-msgstr ""
-"⭕️ <b>YouTube kukisi</b>nin vaxtı bitib, zəhmət olmasa yenisi ilə əvəz "
-"edin."
-
-#: functions/download_task.py:258 functions/download_task.py:359
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
-msgid "ERROR"
-msgstr ""
-"❌ <b>Gözlənilməz xəta baş verdi. Zəhmət olmasa daha sonra yenidən cəhd "
-"edin.</b>"
-
-#: functions/download_task.py:272 handlers/download_media_handlers.py:50
-msgid "MEDIA_DOWNLOADED"
-msgstr ""
-"{title}\n"
-"\n"
-"{description}\n"
-"\n"
-"✨ <i>Tərəfindən yükləndi</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
-
-#: functions/download_task.py:279
-msgid "UPLOADING"
-msgstr "📤 <b>Medianız yüklənir... Zəhmət olmasa gözləyin.</b>"
-
-#: functions/download_task.py:381
-msgid "DELETE_MEDIA_WARN"
-msgstr ""
-"⚠️ <b>Məzmun siyasətinə görə, bu media "
-"<code>{DELETE_MEDIA_TIME_LIMIT}</code> saniyə sonra silinəcək. Lazım "
-"olduqda, onu başqa yerdə saxlayın.</b>"
 
 #: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
 #: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
@@ -247,7 +202,7 @@ msgstr ""
 msgid "BACKED"
 msgstr "🔙 <b>Əvvəlki menyuya qayıtdınız.</b>"
 
-#: handlers/bot_stats_handlers.py:33 handlers/bot_stats_handlers.py:67
+#: handlers/bot_stats_handlers.py:34 handlers/bot_stats_handlers.py:68
 msgid "BOT_STATS"
 msgstr ""
 "📈 <b>Bot Statistika Tablosu</b>\n"
@@ -262,6 +217,15 @@ msgstr ""
 #: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
 msgid "CANCELED"
 msgstr "🛑 <b>Əməliyyat uğurla ləğv edildi.</b>"
+
+#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
+#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
+#: handlers/download_media_handlers.py:268 workers/task/download_task.py:227
+#: workers/task/download_task.py:332
+msgid "ERROR"
+msgstr ""
+"❌ <b>Gözlənilməz xəta baş verdi. Zəhmət olmasa daha sonra yenidən cəhd "
+"edin.</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
@@ -315,11 +279,26 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>İstifadəçi Parametrləri Paneli</b>"
 
-#: handlers/download_media_handlers.py:81
+#: handlers/download_media_handlers.py:59 workers/task/download_task.py:242
+msgid "MEDIA_DOWNLOADED"
+msgstr ""
+"{title}\n"
+"\n"
+"{description}\n"
+"\n"
+"✨ <i>Tərəfindən yükləndi</i> <a "
+"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: handlers/download_media_handlers.py:91
 msgid "AUDIO_EXTRACTION_STARTED"
 msgstr "♻️ Səs faylı çıxarılır, zəhmət olmasa gözləyin..."
 
-#: handlers/download_media_handlers.py:114
+#: handlers/download_media_handlers.py:142
+#: handlers/download_media_handlers.py:229
+msgid "PLEASE_WAIT"
+msgstr "⏳ <b>Sorğunuz emal olunur... Zəhmət olmasa bir az gözləyin.</b>"
+
+#: handlers/download_media_handlers.py:181
 msgid "SEND_PLATFORM_URL"
 msgstr ""
 "🔗 <b>Zəhmət olmasa dəstəklənən platformalardan birinə aid etibarlı URL "
@@ -335,16 +314,12 @@ msgstr ""
 "\n"
 "<i>Sadəcə linki buraya yapışdırın...</i>"
 
-#: handlers/download_media_handlers.py:125
-#: handlers/download_media_handlers.py:174
+#: handlers/download_media_handlers.py:192
+#: handlers/download_media_handlers.py:263
 msgid "PLEASE_START_BOT"
 msgstr ""
 "🤖 <b>Bu istifadəçi bu xüsusiyyətdən istifadə etmək üçün əvvəlcə botu "
 "başlatmalıdır.</b>"
-
-#: handlers/download_media_handlers.py:160
-msgid "PLEASE_WAIT"
-msgstr "⏳ <b>Sorğunuz emal olunur... Zəhmət olmasa bir az gözləyin.</b>"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
@@ -381,6 +356,58 @@ msgstr ""
 "🆔 <b>İstifadəçi ID:</b> <code>{user_id}</code>\n"
 "💰 <b>Balans:</b> <code>{balance:,} Toman</code>\n"
 "🤝 <b>Referallar:</b> <code>{referrals_count}</code>"
+
+#: workers/task/download_task.py:82
+msgid "EXTRACT_AUDIO_BUTTON"
+msgstr "🎶 Səs faylını yüklə"
+
+#: workers/task/download_task.py:212 workers/task/download_task.py:227
+msgid "MEDIA_NOT_FOUND"
+msgstr ""
+"🔍 <b>Yükləmə üçün media tapılmadı. Linki yoxlayın və yenidən cəhd "
+"edin.</b>"
+
+#: workers/task/download_task.py:220
+msgid "YOUTUBE_COOKIE_EXPIRED"
+msgstr ""
+"⭕️ <b>YouTube kukisi</b>nin vaxtı bitib, zəhmət olmasa yenisi ilə əvəz "
+"edin."
+
+#: workers/task/download_task.py:249
+msgid "UPLOADING"
+msgstr "📤 <b>Medianız yüklənir... Zəhmət olmasa gözləyin.</b>"
+
+#: workers/task/download_task.py:354
+msgid "DELETE_MEDIA_WARN"
+msgstr ""
+"⚠️ <b>Məzmun siyasətinə görə, bu media "
+"<code>{DELETE_MEDIA_TIME_LIMIT}</code> saniyə sonra silinəcək. Lazım "
+"olduqda, onu başqa yerdə saxlayın.</b>"
+
+#: workers/task/youtube_media_info_task.py:74
+msgid "MEDIA_INFO_LIST"
+msgstr ""
+"🎬 <b>{title}</b>\n"
+"\n"
+"📝 <b>Təsvir:</b>\n"
+"{description}\n"
+"\n"
+"━━━━━━━━━━━━━━━\n"
+"📅 <b>Yüklənmə tarixi:</b> {upload_date}\n"
+"⏱ <b>Müddət:</b> {duration} saniyə\n"
+"\n"
+"👁 <b>Baxışlar:</b> {view_count}\n"
+"👍 <b>Bəyənmələr:</b> {like_count}\n"
+"💬 <b>Şərhlər:</b> {comment_count}\n"
+"\n"
+"━━━━━━━━━━━━━━━\n"
+"📺 <b>Kanal:</b>\n"
+"🔗 <a href=\"{channel_url}\">Kanala bax</a>\n"
+"\n"
+"━━━━━━━━━━━━━━━\n"
+"🤖 <b>Bot linki:</b>\n"
+"🚀 <a href=\"{bot_link}\">Ən yaxşı yükləmə botu</a>"
+
 
 #~ msgid "GET_MEDIA_CAPTION"
 #~ msgstr "📄 Tam <b>media başlığını</b> almaq üçün aşağıdakı düyməyə klikləyin 👇"

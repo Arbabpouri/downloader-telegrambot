@@ -1,29 +1,27 @@
 import ffmpeg
-import re
 import os
 import asyncio
 import shortuuid
+from aiogram import Bot
+from aiogram.client.default import DefaultBotProperties
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
 from aiogram.types.inline_keyboard_button import InlineKeyboardButton
-from aiogram import Bot
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types import FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
-from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL
+from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL, CHAT_ID_FOR_LOG
 from models.medias_model import MediaModel
 from models.user_model import UserModel
 from buttons.inline_buttons import InlineButtonsData
-from downloaders.instagram import InstagramDownloaderV2
-from downloaders.soundcloud import SoundCloudDownloader
-from downloaders.tiktok import TikTokDownloader
-from downloaders.pinterest import PinterestDownloader
+from downloaders.get_downloaders import get_downloader
 from downloaders.twitter import TwitterDownloader
 from downloaders.youtube import YouTubeDownloader
 from downloaders.base import Media
 from functions.translator import _, with_language
+from utils.exceptions import SessionExpiredError
 
 # LOGGER
 from settings.logger import setup_logger
@@ -51,52 +49,6 @@ def get_video_info(path: str) -> dict | None:
     except ffmpeg.Error as e:
         logger.exception(f"FFmpeg error on probe: {e}")
         return None
-
-
-def get_downloader(url) -> (
-    InstagramDownloaderV2 | 
-    SoundCloudDownloader | 
-    TikTokDownloader | 
-    YouTubeDownloader | 
-    PinterestDownloader | 
-    None
-):
-
-    try:
-        downloader = None
-
-        if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
-            downloader = InstagramDownloaderV2(url)
-            logger.debug("Instagram downloader selected")
-
-        elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):
-            downloader = SoundCloudDownloader(url)
-            logger.debug("SoundCloud downloader selected")
-
-        elif re.match(r"(((http(s?):\/\/)?)?(www)?(\.)?(vm|vt)?(\.)tiktok.com\/.*)", url):
-            downloader = TikTokDownloader(url)
-            logger.debug("TikTok downloader selected")
-
-        elif re.match(r"((http(s)?:\/\/))?(www\.)?(?:[\w-]+\.)*(?:pinterest\.[a-z.]+\/pin\/[\w\-\/]+|pinterest\.[a-z.]+\/[\w.-]+\/[\w.-]+|pinterest\.[a-z.]+\/[\w.-]+|pin\.it\/[\w]+)", url):
-            downloader = PinterestDownloader(url)
-            logger.debug("Pinterest downloader selected")
-
-        elif re.match(r"(http(s)?:\/\/)?(www\.)?(twitter\.com|x\.com)\/[A-Za-z0-9_]+", url):
-            downloader = TwitterDownloader(url)
-            logger.debug("Twitter downloader selected")
-
-        elif re.match(r"(http(s)?:\/\/)?(www\.)?(m\.)?((youtu\.be\/.+)|(youtube\.com\/.+))", url):
-            downloader = YouTubeDownloader(url)
-            logger.debug("YouTube downloader selected")
-
-        else:
-            logger.warning(f"No downloader matched URL: {url}")
-        
-        return downloader
-    
-    except Exception as e:
-        logger.exception(f'error in get_downloader: {e}')
-
 
 async def auto_upload_media(
     client: Bot,
@@ -196,15 +148,34 @@ async def auto_upload_media(
         logger.exception(f"Error in auto_upload_media ({media_path}): {e}")
         return None
 
-
 async def _download_task(
     sender_id: int,
     chat_id: int,
     language_code: str,
     url: str,
     reply_to_message_id: int,
-    wait_message_id: int
+    wait_message_id: int,
+    format_id: str | None = None
 ) -> None:
+    
+    """
+    RQ Worker to handle download tasks.
+    ️Args:
+        sender_id (int): ID of the user who initiated the download.
+        chat_id (int): ID of the chat where the download was requested.
+        language_code (str): Language code for localization.
+        url (str): URL of the media to download.
+        reply_to_message_id (int): Message ID to reply to.
+        wait_message_id (int): Message ID of the wait message to delete after completion.
+        format_id (str | None): Selected format ID for download (if applicable).
+    ️Returns:
+        None
+    ️Raises:
+        None
+    ️Description:
+        This function is executed by an RQ worker to process download tasks. It initializes the download process,
+        handles media retrieval, uploads the media to the chat, and manages cleanup operations.
+    """
 
     logger.info(f"Starting download task | chat={chat_id} url={url}")
 
@@ -233,7 +204,7 @@ async def _download_task(
         logger.debug("Medias received")
 
         tg_api_session = AiohttpSession(api=TelegramAPIServer.from_base(TELEGRAM_API_URL))
-        client = Bot(token=BOT_TOKEN, session=tg_api_session)
+        client = Bot(token=BOT_TOKEN, session=tg_api_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
         with with_language(language_code):
 
@@ -242,14 +213,6 @@ async def _download_task(
                 await client.send_message(chat_id, _("MEDIA_NOT_FOUND"), reply_to_message_id=reply_to_message_id)
                 return
             
-            elif medias.STATUS == 401:
-                logger.warning("Youtube Downloader cookie ecpired")
-                with SessionLocal() as session:
-                    get_admin = session.query(UserModel).filter_by(is_admin=True).first()
-                    if get_admin:
-                        await client.send_message(get_admin.user_id, _("YOUTUBE_COOKIE_EXPIRED"))
-                        return
-
             elif not medias.STATUS:
                 logger.warning(f"Downloader returned STATUS={medias.STATUS}")
                 await client.send_message(
@@ -276,7 +239,7 @@ async def _download_task(
                 BOT_NAME=BOT_NAME or ""
             )
 
-            uploading_message = await client.send_message(chat_id, _("UPLOADING"), parse_mode=ParseMode.HTML)
+            uploading_message = await client.send_message(chat_id, _("UPLOADING"))
             channel_id = MEDIA_CHANNEL if str(MEDIA_CHANNEL).startswith("-100") else int(f"-100{MEDIA_CHANNEL}")
             total_medias = len(medias.MEDIAS) - 1
 
@@ -286,7 +249,11 @@ async def _download_task(
 
                 try:
                     
-                    downloaded = await downloader.download_media(index=index)
+                    downloaded = (
+                        await downloader.download_media(index=index) if not isinstance(downloader, YouTubeDownloader) 
+                        else await downloader.download_media(index=index, format_id=format_id)
+                    )
+
                     if downloaded:
 
                         buttons = None if not (is_caption_truncated and index >= total_medias) else InlineKeyboardMarkup(
@@ -319,7 +286,6 @@ async def _download_task(
                             from_chat_id=chat_id,
                             message_id=media_sended.message_id,
                             caption=caption,
-                            parse_mode=ParseMode.HTML,
                             reply_markup=media_sended.reply_markup
                         )
 
@@ -331,7 +297,8 @@ async def _download_task(
                             media_model = MediaModel(
                                 url=url,
                                 channel_id=MEDIA_CHANNEL,
-                                post_id=saved_media.message_id
+                                post_id=saved_media.message_id,
+                                media_quality=format_id
                             )
                             session.add(media_model)
                             session.commit()
@@ -344,21 +311,32 @@ async def _download_task(
                                 session.commit()
 
                             logger.info(f"Media saved to channel: {saved_media.message_id}")
+                
+                except SessionExpiredError:
+                    raise
 
                 except Exception as e:
-
                     logger.exception(f"Failed upload and save: {e}")
 
+    except SessionExpiredError as e:
+        logger.exception(e)
+        try:
+            if client:
+                with with_language(language_code):
+                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id)
+                    await client.send_message(CHAT_ID_FOR_LOG, _("YOUTUBE_COOKIE_EXPIRED"))
+        except Exception as e:
+            logger.exception(e)
 
     except Exception as e:
         logger.exception(f"Task failed: {e}")
 
-        if client:
-            try:
+        try:
+            if client:
                 with with_language(language_code):
-                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id, parse_mode=ParseMode.HTML)
-            except:
-                pass
+                    await client.send_message(chat_id, _("ERROR"), reply_to_message_id=reply_to_message_id)
+        except:
+            pass
 
     finally:
 
@@ -407,15 +385,34 @@ async def _download_task(
             except:
                 pass
 
-
 def download_task(
     sender_id: int, 
     chat_id: int, 
     language_code: str, 
     url: str,
     reply_to_message_id: int,
-    wait_message_id: int
+    wait_message_id: int,
+    format_id: str | None = None
 ) -> None:
+    
+    """
+    RQ Worker to handle download tasks.
+    ️Args:
+        sender_id (int): ID of the user who initiated the download.
+        chat_id (int): ID of the chat where the download was requested.
+        language_code (str): Language code for localization.
+        url (str): URL of the media to download.
+        reply_to_message_id (int): Message ID to reply to.
+        wait_message_id (int): Message ID of the wait message to delete after completion.
+        format_id (str | None): Selected format ID for download (if applicable).
+    ️Returns:
+        None
+    ️Raises:
+        None
+    ️Description:
+        This function is executed by an RQ worker to process download tasks. It initializes the download process,
+        handles media retrieval, uploads the media to the chat, and manages cleanup operations.
+    """
 
     logger.info(f"RQ Worker: Running task on URL: {url}")
 
@@ -427,6 +424,7 @@ def download_task(
             language_code=language_code,
             url=url,
             reply_to_message_id=reply_to_message_id,
-            wait_message_id=wait_message_id
+            wait_message_id=wait_message_id,
+            format_id=format_id
         )
     )

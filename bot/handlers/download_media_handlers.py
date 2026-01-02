@@ -1,32 +1,66 @@
-from rq import Queue
-from redis import Redis
+from typing import Optional
 from telethon.events import NewMessage, StopPropagation, CallbackQuery
 from telethon.custom import Message
+from telethon.types import PeerChannel
 from telethon.errors import UserBlockedError, UserIsBlockedError
 from telethon.tl.functions.messages import SendReactionRequest
 from telethon.tl.types import ReactionEmoji, PeerChannel, MessageMediaDocument
 from functions.filters_functions import set_filter
-from functions.step_functions import set_step, Parts
+from functions.step_functions import set_step, delete_step, Parts
 from functions.check_user import check_join
-from functions.download_task import download_task, get_downloader
-from functions.extract_audio import extract_audio
+from downloaders.get_downloaders import get_downloader
+from workers.task.download_task import download_task
+from workers.task.extract_audio import extract_audio
+from workers.task.youtube_media_info_task import youtube_get_media_info_task
+from workers.queues import download_tasks_queue
+from downloaders.youtube import YouTubeDownloader
 from buttons.inline_buttons import InlineButtonsData
 from models.medias_model import MediaModel
 from settings.client import client
 from settings.database import SessionLocal, UserModel
-from settings.config import REDIS_DB, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, QUEUE_NAME, BOT_USERNAME, BOT_NAME
+from settings.config import BOT_USERNAME, BOT_NAME
+from settings.logger import setup_logger
 from functions.translator import _, with_user_language, with_language, DEFAULT_LANGUAGE
 
-# ---------------- Redis Config ------------------
-redis = Redis(
-    host=REDIS_HOST,
-    port=REDIS_PORT,
-    db=REDIS_DB,
-    password=REDIS_PASSWORD
-)
-download_tasks_queue = Queue(name=QUEUE_NAME, connection=redis)
+logger = setup_logger(__name__)
 
 
+async def search_media_in_db_and_get_from_telegram(url: str, quality: Optional[str] = None) -> list[Message]:
+    
+    try:
+    
+        with SessionLocal() as session:
+    
+            medias_in_db = session.query(MediaModel).filter_by(url=url, media_quality=quality).all()
+            medias_geted = []
+    
+            if medias_in_db:
+                
+                for media in medias_in_db:
+                
+                    get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
+                    
+                    if not get_media:
+                        logger.warning(
+                            f"media with id : {media.post_id} not found in {media.channel_id}, deleting media with url : {url} from db"
+                        )
+
+                        for media in medias_in_db:
+                            session.delete(media)
+
+                        session.commit()
+                        break
+
+                    medias_geted.append(get_media)
+                else:
+                    logger.info(f"medias with url: {url} and quality : {quality} founded")
+                    return medias_geted
+
+    except Exception as e:
+        logger.exception(e)
+    
+    return []
+        
 
 # region CallBackQuery Handlers
 
@@ -73,6 +107,7 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
 
     try:
 
+        job = None
         message = await event.get_message()
 
         if not (message.media and isinstance(message.media, MessageMediaDocument)):
@@ -85,7 +120,7 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
         with with_language(lang=user_lang):
             wait_message = await event.reply(_("AUDIO_EXTRACTION_STARTED"))
 
-        download_tasks_queue.enqueue(
+        job = download_tasks_queue.enqueue(
             extract_audio,
             sender_id=event.sender_id,
             chat_id=event.chat_id,
@@ -99,7 +134,74 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
         print('error in extract_audio_callback :', e)
     
     finally:
+
+        if not job:
+            delete_step(event.sender_id)
         raise StopPropagation()
+
+
+@client.on(CallbackQuery(func=lambda e: set_filter(e, is_group_chat=True, data_or_text=e.data.decode(), startswith=InlineButtonsData.SEELCT_QUALITY.decode())))
+async def select_quality_callback(event: CallbackQuery.Event) -> None:
+
+    try:
+        job = None
+        set_step(event.sender_id, Parts.DOWNLOADING)
+
+        data = event.data.decode()
+        format_id: str = data.split('_')[-1]
+
+        if not format_id:
+            return
+
+        message = await event.get_message()
+        if  not message.reply_to_msg_id:
+            logger.warning(f"{event.sender_id} with data {data}, No reply_to_msg_id found in the message.")
+            return
+        
+        url_message = await client.get_messages(event.chat_id, ids=message.reply_to_msg_id)
+
+        if not (url_message and url_message.message):
+            logger.warning(f"{event.sender} with data {data}, URL message not found or invalid.")
+            return
+
+        url_text: str = url_message.message
+
+        medias = await search_media_in_db_and_get_from_telegram(url_message.message, quality=format_id)
+        if medias:
+            logger.info(f"Send medias with quality {format_id} from db to : {event.sender_id} for url : {url_message.message}")
+            for media in medias:
+                try:
+                    await client.send_message(event.chat_id, message=media, reply_to=url_message.id)
+                except Exception as e:
+                    logger.exception(e)
+            return
+
+        with SessionLocal() as session:
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            user_lang = user.language_code if user and user.language_code else DEFAULT_LANGUAGE
+        
+        with with_language(lang=user_lang):
+            wait_message = await event.reply(_("PLEASE_WAIT"))
+            job = download_tasks_queue.enqueue(
+                download_task,
+                sender_id=event.sender_id,
+                chat_id=event.chat_id,
+                url=url_text,
+                reply_to_message_id=url_message.id,
+                wait_message_id=wait_message.id,
+                language_code=user_lang,
+                format_id=format_id,
+            )
+    
+    except Exception as e:
+        logger.exception(e)
+    
+    finally:
+
+        if not job:
+            delete_step(event.sender_id)
+        raise StopPropagation()
+
 
 # endregion
 
@@ -111,10 +213,12 @@ async def download_media(event: Message) -> None:
     try:
 
         wait_message = None
-
-        if not get_downloader(event.message.message):
-
+        job = None
+        downloader = get_downloader(event.message.message)
+        
+        if not downloader:
             if event.is_private:
+                logger.info(f"Unsupported URL received from user {event.sender_id}: {event.message.message}")
                 with with_user_language(event.sender_id):
                     await event.reply(_("SEND_PLATFORM_URL"))
             return
@@ -134,54 +238,70 @@ async def download_media(event: Message) -> None:
 
         url = event.message.message
 
+        medias_geted = await search_media_in_db_and_get_from_telegram(url=url) if not isinstance(downloader, YouTubeDownloader) else None
+
+        if medias_geted:
+            logger.info(f"Send media from db for sender id : {event.sender_id} woth url : {url}")
+            for media in medias_geted:
+                try:
+                    await client.send_message(event.chat_id, media, reply_to=event.id)
+                except Exception as e:
+                    logger.exception(f"Error for sender id: {event.sender_id} with url: {url} : {e}")
+            return
+
         with SessionLocal() as session:
+            
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            language_code = user.language_code if user and user.language_code else None
 
-            medias_saved = session.query(MediaModel).filter_by(url=url).all()
-            
-            if medias_saved:
-            
-                for media in medias_saved:
-                    get_media = await client.get_messages(PeerChannel(media.channel_id), ids=media.post_id)
-            
-                    if not get_media:
-            
-                        for media in medias_saved:
-                            session.delete(media)
-            
-                        session.commit()
-                        break
+        with with_language(lang=language_code):
+            wait_message = await event.reply(_("PLEASE_WAIT"))
+        
+        if isinstance(downloader, YouTubeDownloader):
+            # If the downloader is YouTubeDownloader, enqueue youtube_get_media_info_task
+            job = download_tasks_queue.enqueue(
+                youtube_get_media_info_task,
+                url=url,
+                chat_id=event.chat_id,
+                sender_id=event.sender_id,
+                wait_message_id=wait_message.id,
+                reply_to_message_id=event.id,
+                lang_code=language_code if language_code else DEFAULT_LANGUAGE,
+                job_timeout=600,
+            )
+            logger.info(f"Enqueuing YouTube media info task for URL: {url} and sender_id: {event.sender_id}")
 
-                    await client.send_message(event.chat_id, message=get_media, reply_to=event.id)
-            
-                else:
-                    return
-
-        with with_user_language(event.sender_id):
-
-            with SessionLocal() as session:
-            
-                user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-                language_code = user.language_code if user else None
-                wait_message = await event.reply(_("PLEASE_WAIT"))
-                download_tasks_queue.enqueue(
-                    download_task,
-                    sender_id=event.sender_id,
-                    chat_id=event.chat_id,
-                    url=url,
-                    reply_to_message_id=event.id,
-                    wait_message_id=wait_message.id,
-                    language_code=language_code
-                )
-                set_step(event.sender_id, Parts.DOWNLOADING)
+            return
+        
+        # For other downloaders, enqueue the standard download_task
+        job = download_tasks_queue.enqueue(
+            download_task,
+            sender_id=event.sender_id,
+            chat_id=event.chat_id,
+            url=url,
+            reply_to_message_id=event.id,
+            wait_message_id=wait_message.id,
+            language_code=language_code
+        )
+        logger.info(f"Enqueuing download task for URL: {url} and sender_id: {event.sender_id}")
+        
+        set_step(event.sender_id, Parts.DOWNLOADING)
 
     except (UserBlockedError, UserIsBlockedError):
+        # User has blocked the bot, no action needed
+        logger.info(f"Cannot send message to user {event.sender_id} because they have blocked the bot.")
         with with_user_language(event.sender_id):
             await event.reply(_("PLEASE_START_BOT"))
-        return
     except Exception as e:
-        print('Download Media Handler Error:', e)
-        return
+        # General exception handling
+        logger.exception(f"Error in download_media handler for user {event.sender_id}: {e}")
+        with with_user_language(event.sender_id):
+            await event.reply(_("ERROR"))
     finally:
+        # Ensure that the StopPropagation is raised to prevent further handling
+
+        if not job:
+            delete_step(event.sender_id)
         raise StopPropagation
 
 

@@ -5,10 +5,7 @@ from contextvars import ContextVar
 from contextlib import contextmanager
 import os
 
-LANGUAGES = [
-    'en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz', 'ku',
-    'tr', 'ar'
-]
+LANGUAGES = ['en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz', 'ku', 'tr', 'ar']
 DEFAULT_LANGUAGE = 'en'
 
 SELECT_LANGUAGE = {
@@ -23,7 +20,7 @@ SELECT_LANGUAGE = {
     "be": "Беларуская 🇧🇾",
     "az": "Azərbaycan 🇦🇿",
     "id": "Bahasa Indonesia 🇮🇩",
-    "ku": "کوردی 🇮🇶",
+    "ku": "کوردی ☀️",
     "tr": "Türkçe 🇹🇷",
     "ar": "العربية 🇸🇦"
 }

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-12-25 22:54+0330\n"
+"POT-Creation-Date: 2026-01-01 13:10+0330\n"
 "PO-Revision-Date: 2025-12-11 13:19+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ku\n"
@@ -18,99 +18,99 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 # --- 🎛 دوگمە ناوهێڵەکان (Inline Buttons) ---
-#: buttons/inline_buttons.py:66
+#: buttons/inline_buttons.py:68
 msgid "DELETE_CHANNEL_BUTTON"
 msgstr "🗑 کانال بسڕەوە"
 
-#: buttons/inline_buttons.py:74
+#: buttons/inline_buttons.py:76
 msgid "ADD_CHANNEL_BUTTON"
 msgstr "➕ کانال زیاد بکە"
 
-#: buttons/inline_buttons.py:104
+#: buttons/inline_buttons.py:106
 msgid "JOINED_IN_CHANNEL_BUTTON"
 msgstr "✅ ئەندامبوون پشتڕاست بکەوە"
 
-#: buttons/inline_buttons.py:111
+#: buttons/inline_buttons.py:113
 msgid "BOT_STATS_BUTTON"
 msgstr "📊 ئامارەکانی بۆت"
 
-#: buttons/inline_buttons.py:113
+#: buttons/inline_buttons.py:115
 msgid "ADMIN_SETTING_PANEL_BUTTON"
 msgstr "👑 پانێلی ئەدمین"
 
-#: buttons/inline_buttons.py:115
+#: buttons/inline_buttons.py:117
 msgid "USER_SETTING_PANEL_BUTTON"
 msgstr "👤 پانێلی بەکارهێنەر"
 
-#: buttons/inline_buttons.py:117
+#: buttons/inline_buttons.py:119
 msgid "SEND_PANEL_BUTTON"
 msgstr "📢 پانێلی پەخشی گشتی"
 
-#: buttons/inline_buttons.py:119
+#: buttons/inline_buttons.py:121
 msgid "CHANNEL_PANEL_BUTTON"
 msgstr "🔗 پانێلی کانالەکان"
 
-#: buttons/inline_buttons.py:121
+#: buttons/inline_buttons.py:123
 msgid "CHANGE_CONFIGS_BUTTON"
 msgstr "⚙️ ڕێکخستنەکان"
 
-#: buttons/inline_buttons.py:128
+#: buttons/inline_buttons.py:130
 msgid "ADD_ADMIN_BUTTON"
 msgstr "👑 ئەدمین زیاد بکە"
 
-#: buttons/inline_buttons.py:130
+#: buttons/inline_buttons.py:132
 msgid "DELETE_ADMIN_BUTTON"
 msgstr "🗑 ئەدمین بسڕەوە"
 
-#: buttons/inline_buttons.py:132
+#: buttons/inline_buttons.py:134
 msgid "SHOW_ADMINS_BUTTON"
 msgstr "📋 ئەدمینەکان پیشان بدە"
 
-#: buttons/inline_buttons.py:140
+#: buttons/inline_buttons.py:142
 msgid "BAN_USER_BUTTON"
 msgstr "⛔️ بەکارهێنەر باند بکە"
 
-#: buttons/inline_buttons.py:142
+#: buttons/inline_buttons.py:144
 msgid "UNBAN_USER_BUTTON"
 msgstr "✅ بەکارهێنەر لە باند درا بکە"
 
-#: buttons/inline_buttons.py:145
+#: buttons/inline_buttons.py:147
 msgid "SHOW_USER_INFO_BUTTON"
 msgstr "📄 زانیاری وردی بەکارهێنەر"
 
-#: buttons/inline_buttons.py:147
+#: buttons/inline_buttons.py:149
 msgid "INCREASE_USER_BALANCE_BUTTON"
 msgstr "💎 باڵانس زیاد بکە"
 
-#: buttons/inline_buttons.py:149
+#: buttons/inline_buttons.py:151
 msgid "REDUCE_USER_BALANCE_BUTTON"
 msgstr "📉 باڵانس کەم بکەوە"
 
-#: buttons/inline_buttons.py:156
+#: buttons/inline_buttons.py:158
 msgid "SEND_TO_USER_BUTTON"
 msgstr "📤 بۆ بەکارهێنەر بنێرە"
 
-#: buttons/inline_buttons.py:158
+#: buttons/inline_buttons.py:160
 msgid "SEND_TO_USERS_BUTTON"
 msgstr "🌍 بۆ هەموو بەکارهێنەران بنێرە"
 
-#: buttons/inline_buttons.py:160
+#: buttons/inline_buttons.py:162
 msgid "FORWARD_TO_USER_BUTTON"
 msgstr "↪️ بۆ بەکارهێنەر ڕەوانە بکە"
 
-#: buttons/inline_buttons.py:162
+#: buttons/inline_buttons.py:164
 msgid "FORWARD_TO_USERS_BUTTON"
 msgstr "🔄 بۆ هەموو بەکارهێنەران ڕەوانە بکە"
 
-#: buttons/inline_buttons.py:170 buttons/inline_buttons.py:177
+#: buttons/inline_buttons.py:172 buttons/inline_buttons.py:179
 msgid "BACK_BUTTON"
 msgstr "🔙 گەڕانەوە"
 
-#: buttons/inline_buttons.py:183
+#: buttons/inline_buttons.py:185
 msgid "I_UNDERSTAND_BUTTON"
 msgstr "🤔 تێگەیشتم"
 
-#: buttons/inline_buttons.py:202 functions/download_task.py:298
+#: buttons/inline_buttons.py:204 workers/task/download_task.py:269
 msgid "GET_MEDIA_CAPTION_BUTTON"
 msgstr "🔍 وەرگرتنی کپشن"
 
@@ -143,47 +143,6 @@ msgid "JOIN_TO_CHANNELS"
 msgstr ""
 "⚠️ <b>بۆ بەردەوامبوون لە بەکارهێنانی بۆت، تکایە بچنە ناو کانالە "
 "فەرمییەکانی ئێمە:</b>"
-
-#: functions/download_task.py:131
-msgid "EXTRACT_AUDIO_BUTTON"
-msgstr "🎶 داگرتنی پەڕگەی دەنگ"
-
-#: functions/download_task.py:243 functions/download_task.py:258
-msgid "MEDIA_NOT_FOUND"
-msgstr ""
-"🔍 <b>هیچ میدیایەک بۆ داگرتن نەدۆزرایەوە. تکایە بەستەرەکە پشکنین بکە و "
-"دووبارە هەوڵبدەوە.</b>"
-
-#: functions/download_task.py:251
-msgid "YOUTUBE_COOKIE_EXPIRED"
-msgstr "⭕️ <b>کوکی یوتیوب</b> بەسەرچووە، تکایە کوکی نوێ جایگوزین بکە."
-
-#: functions/download_task.py:258 functions/download_task.py:359
-#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
-#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
-msgid "ERROR"
-msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
-
-#: functions/download_task.py:272 handlers/download_media_handlers.py:50
-msgid "MEDIA_DOWNLOADED"
-msgstr ""
-"{title}\n"
-"\n"
-"{description}\n"
-"\n"
-"✨ <i>داگرتنی لەلایەن</i> <a "
-"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
-
-#: functions/download_task.py:279
-msgid "UPLOADING"
-msgstr "📤 <b>میدیاکەت بار دەکرێت... تکایە چاوەڕێ بکە.</b>"
-
-#: functions/download_task.py:381
-msgid "DELETE_MEDIA_WARN"
-msgstr ""
-"⚠️ <b>بەهۆی سیاسەتی ناوەڕۆک، ئەم میدیایە لە "
-"<code>{DELETE_MEDIA_TIME_LIMIT}</code> چرکەدا دەسڕێتەوە. تکایە لە شوێنێکی"
-" تر هەڵیبگرە ئەگەر پێویستت بێت.</b>"
 
 #: handlers/admin_settings_handlers.py:24 handlers/channels_settings.py:28
 #: handlers/send_message_settings.py:24 handlers/users_settings_handlers.py:21
@@ -243,7 +202,7 @@ msgstr "🚫 <b>جۆری فایل نادروستە. تکایە فایلێک بە
 msgid "BACKED"
 msgstr "🔙 <b>گەڕایەوە بۆ مێنیوی پێشوو.</b>"
 
-#: handlers/bot_stats_handlers.py:33 handlers/bot_stats_handlers.py:67
+#: handlers/bot_stats_handlers.py:34 handlers/bot_stats_handlers.py:68
 msgid "BOT_STATS"
 msgstr ""
 "📈 <b>تەختەی ئاماری بۆت</b>\n"
@@ -258,6 +217,13 @@ msgstr ""
 #: handlers/cancel_handlers.py:17 handlers/cancel_handlers.py:30
 msgid "CANCELED"
 msgstr "🛑 <b>کردارەکە بە سەرکەوتوویی هەڵوەشێنرایەوە.</b>"
+
+#: handlers/cancel_handlers.py:19 handlers/cancel_handlers.py:33
+#: handlers/channels_settings.py:99 handlers/channels_settings.py:144
+#: handlers/download_media_handlers.py:268 workers/task/download_task.py:227
+#: workers/task/download_task.py:332
+msgid "ERROR"
+msgstr "❌ <b>هەڵەیەکی چاوەڕواننەکراو ڕوویدا. تکایە دواتر هەوڵبدەوە.</b>"
 
 #: handlers/channels_settings.py:42 handlers/main_menu_handlers.py:22
 msgid "SHOW_REGION"
@@ -310,11 +276,26 @@ msgstr ""
 msgid "SETTINGS"
 msgstr "⚙️ <b>پانێلی ڕێکخستنی بەکارهێنەر</b>"
 
-#: handlers/download_media_handlers.py:81
+#: handlers/download_media_handlers.py:59 workers/task/download_task.py:242
+msgid "MEDIA_DOWNLOADED"
+msgstr ""
+"{title}\n"
+"\n"
+"{description}\n"
+"\n"
+"✨ <i>داگرتنی لەلایەن</i> <a "
+"href='https://t.me/{BOT_USERNAME}'>{BOT_NAME}</a>"
+
+#: handlers/download_media_handlers.py:91
 msgid "AUDIO_EXTRACTION_STARTED"
 msgstr "♻️ پەڕگەی دەنگ دەرهێنراوە، تکایە چاوەڕێ بکە..."
 
-#: handlers/download_media_handlers.py:114
+#: handlers/download_media_handlers.py:142
+#: handlers/download_media_handlers.py:229
+msgid "PLEASE_WAIT"
+msgstr "⏳ <b>داواکاریەکەت چاودێری دەکرێت... تکایە کەمێک چاوەڕێ بکە.</b>"
+
+#: handlers/download_media_handlers.py:181
 msgid "SEND_PLATFORM_URL"
 msgstr ""
 "🔗 <b>تکایە بەستەرێکی درووست لە یەکێک لە پلاتفۆرمە پشتگیریکراوەکان "
@@ -330,16 +311,12 @@ msgstr ""
 "\n"
 "<i>تەنها بەستەرەکە لێرە بچەسپێنە...</i>"
 
-#: handlers/download_media_handlers.py:125
-#: handlers/download_media_handlers.py:174
+#: handlers/download_media_handlers.py:192
+#: handlers/download_media_handlers.py:263
 msgid "PLEASE_START_BOT"
 msgstr ""
 "🤖 <b>ئەم بەکارهێنەرە پێویستە یەکەم بۆت دەستپێبکات بۆ بەکارهێنانی ئەم "
 "تایبەتمەندییە.</b>"
-
-#: handlers/download_media_handlers.py:160
-msgid "PLEASE_WAIT"
-msgstr "⏳ <b>داواکاریەکەت چاودێری دەکرێت... تکایە کەمێک چاوەڕێ بکە.</b>"
 
 #: handlers/main_menu_handlers.py:38
 msgid "ADD_TO_GROUP_HELP"
@@ -378,6 +355,56 @@ msgstr ""
 "🆔 <b>ناسنامەی بەکارهێنەر:</b> <code>{user_id}</code>\n"
 "💰 <b>باڵانس:</b> <code>{balance:,} تومان</code>\n"
 "🤝 <b>ڕێنماییەکان:</b> <code>{referrals_count}</code>"
+
+#: workers/task/download_task.py:82
+msgid "EXTRACT_AUDIO_BUTTON"
+msgstr "🎶 داگرتنی پەڕگەی دەنگ"
+
+#: workers/task/download_task.py:212 workers/task/download_task.py:227
+msgid "MEDIA_NOT_FOUND"
+msgstr ""
+"🔍 <b>هیچ میدیایەک بۆ داگرتن نەدۆزرایەوە. تکایە بەستەرەکە پشکنین بکە و "
+"دووبارە هەوڵبدەوە.</b>"
+
+#: workers/task/download_task.py:220
+msgid "YOUTUBE_COOKIE_EXPIRED"
+msgstr "⭕️ <b>کوکی یوتیوب</b> بەسەرچووە، تکایە کوکی نوێ جایگوزین بکە."
+
+#: workers/task/download_task.py:249
+msgid "UPLOADING"
+msgstr "📤 <b>میدیاکەت بار دەکرێت... تکایە چاوەڕێ بکە.</b>"
+
+#: workers/task/download_task.py:354
+msgid "DELETE_MEDIA_WARN"
+msgstr ""
+"⚠️ <b>بەهۆی سیاسەتی ناوەڕۆک، ئەم میدیایە لە "
+"<code>{DELETE_MEDIA_TIME_LIMIT}</code> چرکەدا دەسڕێتەوە. تکایە لە شوێنێکی"
+" تر هەڵیبگرە ئەگەر پێویستت بێت.</b>"
+
+#: workers/task/youtube_media_info_task.py:74
+msgid "MEDIA_INFO_LIST"
+msgstr ""
+"🎬 <b>{title}</b>\n"
+"\n"
+"📝 <b>وەسف:</b>\n"
+"{description}\n"
+"\n"
+"━━━━━━━━━━━━━━━\n"
+"📅 <b>بەرواری بڵاوکردنەوە:</b> {upload_date}\n"
+"⏱ <b>ماوە:</b> {duration} چرکە\n"
+"\n"
+"👁 <b>بینینەکان:</b> {view_count}\n"
+"👍 <b>لایکەکان:</b> {like_count}\n"
+"💬 <b>لێدوانەکان:</b> {comment_count}\n"
+"\n"
+"━━━━━━━━━━━━━━━\n"
+"📺 <b>کەناڵ:</b>\n"
+"🔗 <a href=\"{channel_url}\">بینینی کەناڵ</a>\n"
+"\n"
+"━━━━━━━━━━━━━━━\n"
+"🤖 <b>لینکی بۆت:</b>\n"
+"🚀 <a href=\"{bot_link}\">باشترین بۆتی داگرتن</a>"
+
 
 #~ msgid "GET_MEDIA_CAPTION"
 #~ msgstr "📄 بۆ وەرگرتنی <b>کپشنی تەواو</b>، تکایە لەسەر دوگمەی خوارەوە کلیک بکە 👇"

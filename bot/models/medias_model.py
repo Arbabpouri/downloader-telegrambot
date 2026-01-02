@@ -14,3 +14,4 @@ class MediaModel(Base):
     media_title: Mapped[str] = mapped_column(Text, nullable=True, default=None)
     media_caption: Mapped[str] = mapped_column(Text, nullable=True, default=None)
     downloaded_time: Mapped[datetime] = mapped_column(default=datetime.now, index=True)
+    media_quality: Mapped[str] = mapped_column(default=None, nullable=True)

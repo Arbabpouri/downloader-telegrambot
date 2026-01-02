@@ -37,7 +37,9 @@ class InlineButtonsData:
     SELECT_CHANNEL_REGION = b"SELECT_CHANNEL_REGION_"
     GET_MEDIA_CAPTION = b"GET_MEDIA_CAPTION_"
     EXTRACT_AUDIO = b"EXTRACT_AUDIO"
+    SEELCT_QUALITY = b"SELECT_QUALITY_"
 
+    select_quality = lambda format_id: f"{InlineButtonsData.SEELCT_QUALITY.decode()}{format_id}".encode()
     get_media_caption = lambda media_code: f"{InlineButtonsData.GET_MEDIA_CAPTION.decode()}{media_code}"
     select_channel_region = lambda lang: f"{InlineButtonsData.SELECT_CHANNEL_REGION.decode()}{lang}".encode()
     select_language = lambda lang: f"{InlineButtonsData.SELECT_LANGUAGE.decode()}{lang}".encode()
