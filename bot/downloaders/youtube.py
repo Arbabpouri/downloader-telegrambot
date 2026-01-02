@@ -248,6 +248,8 @@ class YouTubeDownloader(BaseDownloaders):
 
                 with yt_dlp.YoutubeDL(ydlp_config) as ydl:
                     info = ydl.extract_info(self.url, download=True)
+                    if not info:
+                        return None
                     requested = info.get("requested_downloads", [])
                     if requested:
                         media_path = requested[0]["filepath"]
@@ -259,7 +261,7 @@ class YouTubeDownloader(BaseDownloaders):
             
             media_path = await loop.run_in_executor(None, _download)
             
-            if not os.path.exists(media_path):
+            if not (media_path and os.path.exists(media_path)):
                 return None
 
             self.medias.MEDIAS[index].media_path = media_path
