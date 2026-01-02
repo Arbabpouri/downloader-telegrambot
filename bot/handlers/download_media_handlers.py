@@ -107,6 +107,7 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
 
     try:
 
+        job = None
         message = await event.get_message()
 
         if not (message.media and isinstance(message.media, MessageMediaDocument)):
@@ -119,7 +120,7 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
         with with_language(lang=user_lang):
             wait_message = await event.reply(_("AUDIO_EXTRACTION_STARTED"))
 
-        download_tasks_queue.enqueue(
+        job = download_tasks_queue.enqueue(
             extract_audio,
             sender_id=event.sender_id,
             chat_id=event.chat_id,
@@ -133,6 +134,9 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
         print('error in extract_audio_callback :', e)
     
     finally:
+
+        if not job:
+            delete_step(event.sender_id)
         raise StopPropagation()
 
 
@@ -296,7 +300,7 @@ async def download_media(event: Message) -> None:
     finally:
         # Ensure that the StopPropagation is raised to prevent further handling
 
-        if job and job.result:
+        if not job:
             delete_step(event.sender_id)
         raise StopPropagation
 
