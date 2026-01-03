@@ -1,12 +1,15 @@
-from models.user_model import UserModel
-from settings import database
+import os
 import gettext
 from contextvars import ContextVar
 from contextlib import contextmanager
-import os
+from settings.database import SessionLocal
+from settings.logger import setup_logger
+from settings.config import DEFAULT_LANGUAGE
+from models.user_model import UserModel
+
+logger = setup_logger(__name__)
 
 LANGUAGES = ['en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz', 'ku', 'tr', 'ar']
-DEFAULT_LANGUAGE = 'en'
 
 SELECT_LANGUAGE = {
     "en": "English 🇬🇧",
@@ -35,23 +38,23 @@ translations = {}
 
 for LANG in LANGUAGES:
     try:
-        translations[LANG] = gettext.translation(domain="messages",
-                                                 localedir=_locales_dir,
-                                                 languages=[LANG],
-                                                 fallback=True)
+        translations[LANG] = gettext.translation(
+            domain="messages", 
+            localedir=_locales_dir, 
+            languages=[LANG], 
+            fallback=True
+        )
     except Exception as e:
-        print(
-            f"Warning: Failed to load translations for language '{LANG}': {e}")
+        logger.exception(f"Warning: Failed to load translations for language '{LANG}'", exc_info=e)
         translations[LANG] = gettext.NullTranslations()
 
-_language_context: ContextVar[str | None] = ContextVar('language',
-                                                       default=None)
+_language_context: ContextVar[str | None] = ContextVar('language', default=None)
 
 
 def get_translation(lang=None, user_id: int | None = None):
     if not lang and user_id:
         try:
-            with database.SessionLocal() as session:
+            with SessionLocal() as session:
                 user = session.query(UserModel).filter_by(
                     user_id=user_id).first()
                 if user and user.language_code:
@@ -89,7 +92,7 @@ def with_user_language(user_id: int | None):
     lang = None
     if user_id:
         try:
-            with database.SessionLocal() as session:
+            with SessionLocal() as session:
                 user = session.query(UserModel).filter_by(
                     user_id=user_id).first()
                 if user and user.language_code:

@@ -9,9 +9,9 @@ from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types import FSInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
-from functions.translator import with_language, _
 from settings.logger import setup_logger
 from settings.config import BOT_TOKEN, TELEGRAM_API_URL, MEDIA_CHANNEL, MEDIAS_FOLDER, TELEGRAM_API_URL_IS_LOCAL
+from functions.translator import with_language, _
 
 logger = setup_logger("Extract Audio")
 

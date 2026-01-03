@@ -106,7 +106,7 @@ async def get_media_caption(event: CallbackQuery.Event) -> None:
 async def extract_audio_callback(event: CallbackQuery.Event) -> None:
 
     try:
-
+        
         job = None
         message = await event.get_message()
 
@@ -128,10 +128,9 @@ async def extract_audio_callback(event: CallbackQuery.Event) -> None:
             message_id=event.message_id,
             wait_message_id=wait_message.id
         )
-                        
 
     except Exception as e:
-        print('error in extract_audio_callback :', e)
+        logger.exception("error in extract audio handler", exc_info=e)
     
     finally:
 
