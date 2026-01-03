@@ -11,6 +11,12 @@ logger = setup_logger(__name__)
 
 LANGUAGES = ['en', 'az', 'be', 'fa', 'hi', 'id', 'kk', 'pt', 'ru', 'uk', 'uz', 'ku', 'tr', 'ar']
 
+if not LANGUAGES:
+    raise ValueError("LANGUAGES list is empty!")
+
+if DEFAULT_LANGUAGE not in LANGUAGES:
+    DEFAULT_LANGUAGE = LANGUAGES[0]
+
 SELECT_LANGUAGE = {
     "en": "English 🇬🇧",
     "fa": "فارسی 🇮🇷",
