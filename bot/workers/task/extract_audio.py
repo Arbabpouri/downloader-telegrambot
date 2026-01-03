@@ -69,7 +69,7 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
                     return
             file_path = file.file_path
             logger.info(f'Start Download for user_id: {sender_id} with file_id: {file_id} and file_path: {file_path}')
-            await client.download(message.video.file_id, video_path)
+            await client.download_file(file_path, video_path)
 
         if not os.path.exists(video_path):
             logger.error(f"Failed to download video file id {message.video.file_id}.")
