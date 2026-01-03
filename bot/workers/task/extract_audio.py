@@ -60,18 +60,21 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
         with tempfile.NamedTemporaryFile(dir=MEDIAS_FOLDER, suffix=".mp4", delete=False) as temp_video_file:
             logger.info(f"Downloading video file id {message.video.file_id}.")
             video_path = temp_video_file.name
-            file = await client.get_file(message.video.file_id)
+            file_id = message.video.file_id
+            file = await client.get_file(file_id)
+            logger.info(f"file geted : {file.file_path if file else None}")
             if not file and client:
                 with with_language(language_code):
                     await client.send_message(chat_id, _("ERROR"))
                     return
-                
+            file_path = file.file_path
+            logger.info(f'Start Download for user_id: {sender_id} with file_id: {file_id} and file_path: {file_path}')
             await client.download(message.video.file_id, video_path)
 
         if not os.path.exists(video_path):
             logger.error(f"Failed to download video file id {message.video.file_id}.")
             return
-        
+                
         logger.info(f"Video downloaded to {video_path}.")
         audio_path = video_path.replace(".mp4", ".m4a")
         audio_duration = extract_audio_ffmpeg_python(video_path, audio_path)
