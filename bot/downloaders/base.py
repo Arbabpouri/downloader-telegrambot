@@ -1,7 +1,7 @@
 # region imports
 
 from abc import ABC, abstractmethod
-from pydantic import BaseModel
+from pydantic import BaseModel, HttpUrl
 from typing import List, Optional
 
 # endregion
@@ -12,7 +12,7 @@ class Media(BaseModel):
     media_path: Optional[str] = None
     media_type: Optional[str] = None
     duration: Optional[int] = None
-    thumbnail: Optional[str | bytes] = None
+    thumbnail: Optional[str | HttpUrl] = None
     width: Optional[int] = None
     height: Optional[int] = None
     info: Optional[dict] = None

@@ -212,6 +212,8 @@ class YouTubeDownloader(BaseDownloaders):
                     logger.info(f"Media Getedd have not url for download, URL: {self.url}")
                     raise SessionExpiredError
 
+                thumbnail = info.get('thumbnail', None)
+
                 self.medias.MEDIAS.append(
                     Media(
                         download_url=media_url,
@@ -219,7 +221,7 @@ class YouTubeDownloader(BaseDownloaders):
                         duration=info.get('duration', None),
                         width=info.get('width', None),
                         height=info.get('height', None),
-                        thumbnail=info.get('thumbnail', None),
+                        thumbnail=HttpUrl(thumbnail) if thumbnail and thumbnail.startswith(('http://', 'https://')) else thumbnail,
                         info=info,
                     )
                 )

@@ -2,6 +2,7 @@ import ffmpeg
 import os
 import asyncio
 import shortuuid
+from pydantic import HttpUrl
 from aiogram import Bot
 from aiogram.client.default import DefaultBotProperties
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
@@ -70,12 +71,21 @@ async def auto_upload_media(
         ext = (media.media_type or media_path.split(".")[-1]).lower()
 
         if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
+
             if not media.duration and media.media_path:
                 media_info = get_video_info(media.media_path)
                 if media_info:
                     media.duration = int(media_info.get('duration'))
                     media.width = media_info.get('width', None)
                     media.height = media_info.get('height', None)
+            
+            thumbnail_file = None
+            if media.thumbnail:
+                
+                if isinstance(media.thumbnail, HttpUrl):
+                    thumbnail_file = URLInputFile(media.thumbnail.unicode_string())
+                elif isinstance(media.thumbnail, str) and os.path.exists(media.thumbnail):
+                    thumbnail_file = FSInputFile(media.thumbnail)
 
             logger.info(f"Sending video: {media_path}")
             button = [
@@ -100,7 +110,7 @@ async def auto_upload_media(
                 width=media.width,
                 height=media.height,
                 duration=media.duration,
-                thumbnail=URLInputFile(media.thumbnail),
+                thumbnail=thumbnail_file,
                 supports_streaming=True,                
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
