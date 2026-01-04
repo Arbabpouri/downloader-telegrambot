@@ -2,19 +2,19 @@ import ffmpeg
 import os
 import asyncio
 import shortuuid
+from pydantic import HttpUrl
 from aiogram import Bot
 from aiogram.client.default import DefaultBotProperties
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
 from aiogram.types.inline_keyboard_button import InlineKeyboardButton
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
-from aiogram.types import FSInputFile
+from aiogram.types import FSInputFile, URLInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL, CHAT_ID_FOR_LOG
 from models.medias_model import MediaModel
-from models.user_model import UserModel
 from buttons.inline_buttons import InlineButtonsData
 from downloaders.get_downloaders import get_downloader
 from downloaders.twitter import TwitterDownloader
@@ -71,12 +71,21 @@ async def auto_upload_media(
         ext = (media.media_type or media_path.split(".")[-1]).lower()
 
         if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
+
             if not media.duration and media.media_path:
                 media_info = get_video_info(media.media_path)
                 if media_info:
                     media.duration = int(media_info.get('duration'))
                     media.width = media_info.get('width', None)
                     media.height = media_info.get('height', None)
+            
+            thumbnail_file = None
+            if media.thumbnail:
+                
+                if isinstance(media.thumbnail, HttpUrl):
+                    thumbnail_file = URLInputFile(media.thumbnail.unicode_string())
+                elif isinstance(media.thumbnail, str) and os.path.exists(media.thumbnail):
+                    thumbnail_file = FSInputFile(media.thumbnail)
 
             logger.info(f"Sending video: {media_path}")
             button = [
@@ -101,6 +110,7 @@ async def auto_upload_media(
                 width=media.width,
                 height=media.height,
                 duration=media.duration,
+                thumbnail=thumbnail_file,
                 supports_streaming=True,                
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,

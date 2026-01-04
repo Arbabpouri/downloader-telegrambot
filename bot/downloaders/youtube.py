@@ -139,6 +139,7 @@ class YouTubeDownloader(BaseDownloaders):
             info = medias.MEDIAS[0].info
 
             formats = info.get('formats', [])
+            print(formats)
             if not formats:
                 return None
             
@@ -147,14 +148,20 @@ class YouTubeDownloader(BaseDownloaders):
 
             for fmt in formats:
                 if fmt.get('format_id', None) and fmt.get("ext") == "mp4" and fmt.get("vcodec") != "none" and fmt.get("acodec") != "none":
-
-                    tbr = fmt.get('tbr', None)
+                    
+                    filesize = fmt.get("filesize") or fmt.get("filesize_approx")
+                    if not filesize:
+                        tbr = fmt.get("tbr", None)
+                        if tbr and duration:
+                            filesize = int((tbr * 1000 / 8) * duration)
+                        else:
+                            filesize = None
                     
                     video_formats.append(
                         YouTubeVideoFormat(
                             format_id=fmt.get('format_id', None),
                             quality=fmt.get('height', None),
-                            filesize=int((tbr * 1000 / 8) * duration) if tbr and duration else None,
+                            filesize=filesize
                         )
                     )
 
@@ -205,6 +212,8 @@ class YouTubeDownloader(BaseDownloaders):
                     logger.info(f"Media Getedd have not url for download, URL: {self.url}")
                     raise SessionExpiredError
 
+                thumbnail = info.get('thumbnail', None)
+
                 self.medias.MEDIAS.append(
                     Media(
                         download_url=media_url,
@@ -212,7 +221,8 @@ class YouTubeDownloader(BaseDownloaders):
                         duration=info.get('duration', None),
                         width=info.get('width', None),
                         height=info.get('height', None),
-                        info=info
+                        thumbnail=HttpUrl(thumbnail) if thumbnail and thumbnail.startswith(('http://', 'https://')) else thumbnail,
+                        info=info,
                     )
                 )
                 self.medias.TITLE = info.get('title', None)
