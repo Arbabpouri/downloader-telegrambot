@@ -79,7 +79,7 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
             
             file_path = file.file_path
             
-            if TELEGRAM_API_URL_IS_LOCAL:
+            if TELEGRAM_API_URL_IS_LOCAL and file_path.startswith("/var/lib/telegram-bot-api/"):
                 relative_path = file_path.split("/var/lib/telegram-bot-api/")[-1]
                 file_path = f"{TELEGRAM_API_URL}/files/{relative_path}"
             
