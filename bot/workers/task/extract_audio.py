@@ -44,8 +44,8 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
 
         if TELEGRAM_API_URL_IS_LOCAL:
             tg_api_session.api = TelegramAPIServer(
-                base=TELEGRAM_API_URL,
-                file=TELEGRAM_API_URL,
+                base=f"{TELEGRAM_API_URL}/bot{{token}}/{{method}}",
+                file=f"{TELEGRAM_API_URL}/files/{{path}}",
                 is_local=TELEGRAM_API_URL_IS_LOCAL
             )
         else:
@@ -82,9 +82,8 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
             file_path = file.file_path
             
             if TELEGRAM_API_URL_IS_LOCAL and file_path.startswith("/var/lib/telegram-bot-api/"):
-                relative_path = file_path.split("/var/lib/telegram-bot-api/")[-1]
-                file_path = f"{TELEGRAM_API_URL}/files/{relative_path}"
-            
+                file_path = file_path.split("/var/lib/telegram-bot-api/")[-1]
+
             logger.info(f'Start Download for user_id: {sender_id} with file_id: {file_id} and file_path: {file_path}')
             await client.download_file(file_path, video_path)
 
