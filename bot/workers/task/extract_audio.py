@@ -39,9 +39,15 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
         client = None
         video_path = ""
         audio_path = ""
-        tg_api_session = AiohttpSession(
-            api=TelegramAPIServer.from_base(TELEGRAM_API_URL)
-        )
+
+        tg_api_session = AiohttpSession()
+
+        if TELEGRAM_API_URL_IS_LOCAL:
+            tg_api_session.api = TelegramAPIServer(
+                base=TELEGRAM_API_URL,
+                file=TELEGRAM_API_URL,
+                is_local=TELEGRAM_API_URL_IS_LOCAL
+            )
 
         client = Bot(token=BOT_TOKEN, session=tg_api_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
