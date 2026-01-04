@@ -2,7 +2,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.types import String, BigInteger
 from sqlalchemy import UniqueConstraint
 from settings.database import Base
-from functions.translator import DEFAULT_LANGUAGE
+from settings.config import DEFAULT_LANGUAGE
 
 class ChannelModel(Base):
     __tablename__ = "channels"
