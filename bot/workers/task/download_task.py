@@ -8,13 +8,12 @@ from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
 from aiogram.types.inline_keyboard_button import InlineKeyboardButton
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
-from aiogram.types import FSInputFile
+from aiogram.types import FSInputFile, URLInputFile
 from aiogram.enums import ParseMode
 from functions.step_functions import delete_step
 from settings.database import SessionLocal
 from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL, CHAT_ID_FOR_LOG
 from models.medias_model import MediaModel
-from models.user_model import UserModel
 from buttons.inline_buttons import InlineButtonsData
 from downloaders.get_downloaders import get_downloader
 from downloaders.twitter import TwitterDownloader
@@ -101,6 +100,7 @@ async def auto_upload_media(
                 width=media.width,
                 height=media.height,
                 duration=media.duration,
+                thumbnail=URLInputFile(media.thumbnail),
                 supports_streaming=True,                
                 caption=caption,
                 reply_to_message_id=reply_to_message_id,
