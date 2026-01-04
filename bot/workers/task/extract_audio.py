@@ -48,6 +48,8 @@ async def _extract_audio(sender_id: int, chat_id: int, language_code: str, messa
                 file=TELEGRAM_API_URL,
                 is_local=TELEGRAM_API_URL_IS_LOCAL
             )
+        else:
+            tg_api_session.api = TelegramAPIServer.from_base(TELEGRAM_API_URL)
 
         client = Bot(token=BOT_TOKEN, session=tg_api_session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
