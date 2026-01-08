@@ -138,19 +138,18 @@ class InlineButtons:
     @staticmethod
     def user_setting():
 
-        return ((
-            Button.inline(text=_("BAN_USER_BUTTON"),
-                          data=InlineButtonsData.BAN_USER),
-            Button.inline(text=_("UNBAN_USER_BUTTON"),
-                          data=InlineButtonsData.UNBAN_USER),
-        ), (Button.inline(
-            text=_("SHOW_USER_INFO_BUTTON"),
-            data=InlineButtonsData.SHOW_USER_INFO), ), (
-                Button.inline(text=_("INCREASE_USER_BALANCE_BUTTON"),
-                              data=InlineButtonsData.INCREASE_USER_BALANCE),
-                Button.inline(text=_("REDUCE_USER_BALANCE_BUTTON"),
-                              data=InlineButtonsData.REDUCE_USER_BALANCE),
-            ), (InlineButtons.back_to(back_to=BackToEnum.ADMIN_PANEL), ))
+        return (
+            (
+                Button.inline(text=_("BAN_USER_BUTTON"), data=InlineButtonsData.BAN_USER),
+                Button.inline(text=_("UNBAN_USER_BUTTON"), data=InlineButtonsData.UNBAN_USER),
+            ), 
+            (
+                Button.inline(text=_("SHOW_USER_INFO_BUTTON"), data=InlineButtonsData.SHOW_USER_INFO), 
+            ),            
+            (
+                InlineButtons.back_to(back_to=BackToEnum.ADMIN_PANEL), 
+            )
+        )
 
     @staticmethod
     def send_panel():
