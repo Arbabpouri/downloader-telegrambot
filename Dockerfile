@@ -41,6 +41,7 @@ COPY --from=builder /app/.venv /app/.venv
 
 COPY . .
 COPY --from=builder /app/bot/locales /app/bot/locales
+COPY --from=builder /bin/uv /bin/uv
 
 ENV PATH="/app/.venv/bin:$PATH"
 ENV PYTHONPATH="/app"
