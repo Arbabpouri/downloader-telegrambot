@@ -96,7 +96,6 @@ spec:
           volumeMounts:
             - name: bot-session
               mountPath: /app/DownloaderBot.session
-              subPath: DownloaderBot.session
             - name: logs
               mountPath: /app/logs
       volumes:
