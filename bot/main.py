@@ -1,14 +1,16 @@
 import asyncio
 from telethon.tl.functions.bots import SetBotCommandsRequest
 from telethon.tl.types import BotCommandScopeDefault, BotCommand
-from buttons.commands import Commands
+from bot.buttons.commands import Commands
 import logging
 import os
-from settings.database import default_data
-from settings.config import MEDIAS_FOLDER, BOT_TOKEN
-from handlers import *
+from bot.settings.database import default_data
+from bot.settings.config import MEDIAS_FOLDER, BOT_TOKEN
+from bot.handlers import *
 
 def main():
+    
+    default_data()
 
     if not os.path.exists(MEDIAS_FOLDER):
         os.mkdir(MEDIAS_FOLDER)
@@ -37,7 +39,6 @@ def main():
 if __name__ == '__main__':
 
     try:
-        default_data()
         main()
     except Exception as e:
         print("Error in run bot :", e)

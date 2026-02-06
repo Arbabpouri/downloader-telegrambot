@@ -1,37 +1,41 @@
-# Use an official Python runtime as a parent image
-FROM python:3.11-slim
+FROM python:3.13.7-slim-bookworm AS builder
 
-# Set environment variables to prevent Python from writing pyc files to disc
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
-# Build arguments for API credentials
-ARG API_ID
-ARG API_HASH
-
-# Set environment variables from build arguments
-ENV API_ID=${API_ID}
-ENV API_HASH=${API_HASH}
-
-# Set the working directory in the container
 WORKDIR /app
 
-# Install system dependencies including ffmpeg
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy the requirements file into the container at /app
-COPY requirements.txt /app/
+ENV UV_COMPILE_BYTECODE=1
+ENV UV_LINK_MODE=copy
 
-# Install Python packages
-RUN pip install --no-cache-dir -r requirements.txt
+COPY pyproject.toml uv.lock ./
 
-# Copy the rest of the application's code into the container at /app
-COPY . /app/
+RUN uv sync --frozen --no-dev --no-install-project
 
-# Compile Babel translations at build time
+COPY . .
+
+RUN uv sync --frozen --no-dev
+
+FROM python:3.13.7-slim-bookworm
+
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
+WORKDIR /app
+
+COPY --from=builder /app/.venv /app/.venv
+
+COPY . .
+COPY --from=builder /app/locales /app/locales
+
+ENV PATH="/app/.venv/bin:$PATH"
+ENV PYTHONPATH="/app"
+
+RUN chown -R appuser:appuser /app
+
 RUN cd /app/bot && pybabel compile -d locales -D messages && \
     echo "Verifying compiled translation files..." && \
     for lang_dir in /app/bot/locales/*/; do \
@@ -43,20 +47,25 @@ RUN cd /app/bot && pybabel compile -d locales -D messages && \
         fi; \
     done
 
-# Create a startup script
 RUN echo '#!/bin/bash\n\
 set -e\n\
 echo "Starting Downloader..."\n\
 echo "Compiling translations..."\n\
-cd /app/bot && pybabel compile -d locales -D messages || echo "Warning: Translation compilation failed, continuing anyway..."\n\
+cd /app/bot && uv run pybabel compile -d locales -D messages || echo "Warning: Translation compilation failed, continuing anyway..."\n\
 echo "Running database migrations..."\n\
-cd /app/bot && alembic upgrade head\n\
+cd /app/bot && uv run alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\
-python /app/bot/main.py' > /app/start.sh && chmod +x /app/start.sh
+uv run bot' > /app/start.sh && chmod +x /app/start.sh
 
 RUN echo '#!/bin/bash\n\
 echo "Starting Worker..."\n\
-python /app/bot/workers/worker.py' > /app/rq.sh && chmod +x /app/rq.sh
+uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
 
-# Command to run the application
-CMD ["/app/start.sh"]
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD python -c "import sys; sys.exit(0)" || exit 1
+
+CMD ["start.sh"]
