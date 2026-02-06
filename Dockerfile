@@ -20,7 +20,7 @@ COPY . .
 
 RUN uv sync --frozen --no-dev
 
-RUN cd /app/bot && pybabel compile -d locales -D messages && \
+RUN cd /app/bot && uv run pybabel compile -d locales -D messages && \
     echo "Verifying compiled translation files..." && \
     for lang_dir in /app/bot/locales/*/; do \
         if [ -d "$lang_dir/LC_MESSAGES" ]; then \
