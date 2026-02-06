@@ -20,22 +20,6 @@ COPY . .
 
 RUN uv sync --frozen --no-dev
 
-FROM python:3.13.7-slim-bookworm
-
-RUN groupadd -r appuser && useradd -r -g appuser appuser
-
-WORKDIR /app
-
-COPY --from=builder /app/.venv /app/.venv
-
-COPY . .
-COPY --from=builder /app/locales /app/locales
-
-ENV PATH="/app/.venv/bin:$PATH"
-ENV PYTHONPATH="/app"
-
-RUN chown -R appuser:appuser /app
-
 RUN cd /app/bot && pybabel compile -d locales -D messages && \
     echo "Verifying compiled translation files..." && \
     for lang_dir in /app/bot/locales/*/; do \
@@ -61,6 +45,23 @@ RUN echo '#!/bin/bash\n\
 echo "Starting Worker..."\n\
 uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
 
+
+FROM python:3.13.7-slim-bookworm
+
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
+WORKDIR /app
+
+COPY --from=builder /app/.venv /app/.venv
+
+COPY . .
+COPY --from=builder /app/bot/locales /app/bot/locales
+
+ENV PATH="/app/.venv/bin:$PATH"
+ENV PYTHONPATH="/app"
+
+RUN chown -R appuser:appuser /app
+
 USER appuser
 
 EXPOSE 8000
@@ -68,4 +69,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD python -c "import sys; sys.exit(0)" || exit 1
 
-CMD ["start.sh"]
+CMD ["/bin/bash", "/app/start.sh"]
