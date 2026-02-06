@@ -31,21 +31,6 @@ RUN cd /app/bot && uv run pybabel compile -d locales -D messages && \
         fi; \
     done
 
-RUN echo '#!/bin/bash\n\
-set -e\n\
-echo "Starting Downloader..."\n\
-echo "Compiling translations..."\n\
-cd /app/bot && uv run pybabel compile -d locales -D messages || echo "Warning: Translation compilation failed, continuing anyway..."\n\
-echo "Running database migrations..."\n\
-cd /app/bot && uv run alembic upgrade head\n\
-echo "Migrations completed. Starting bot..."\n\
-uv run bot' > /app/start.sh && chmod +x /app/start.sh
-
-RUN echo '#!/bin/bash\n\
-echo "Starting Worker..."\n\
-uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
-
-
 FROM python:3.13.7-slim-bookworm
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser
@@ -68,5 +53,19 @@ EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD python -c "import sys; sys.exit(0)" || exit 1
+
+RUN echo '#!/bin/bash\n\
+set -e\n\
+echo "Starting Downloader..."\n\
+echo "Compiling translations..."\n\
+cd /app/bot && uv run pybabel compile -d locales -D messages || echo "Warning: Translation compilation failed, continuing anyway..."\n\
+echo "Running database migrations..."\n\
+cd /app/bot && uv run alembic upgrade head\n\
+echo "Migrations completed. Starting bot..."\n\
+uv run bot' > /app/start.sh && chmod +x /app/start.sh
+
+RUN echo '#!/bin/bash\n\
+echo "Starting Worker..."\n\
+uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
 
 CMD ["/bin/bash", "/app/start.sh"]
