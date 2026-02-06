@@ -9,7 +9,7 @@ metadata:
   name: bestprdl-bot-config
   namespace: bestprdl-bot
 data:
-  SESSION_NAME: "DownloaderBot"
+  SESSION_NAME: "BestperDownloaderBot"
   BOT_USERNAME: "BestPerDLBot"
   BOT_NAME: "BestPer Downloader"
   SUPPORT_USERNAME: "BestPerDL"
@@ -95,8 +95,8 @@ spec:
                 name: bestprdl-bot-config
           volumeMounts:
             - name: bot-session
-              mountPath: /app/DownloaderBot.session
-              subPath: DownloaderBot.session
+              mountPath: /app/BestperDownloaderBot.session
+              subPath: BestperDownloaderBot.session
             - name: logs
               mountPath: /app/logs
       volumes:
