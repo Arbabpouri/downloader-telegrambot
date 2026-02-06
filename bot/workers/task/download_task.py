@@ -11,17 +11,17 @@ from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types import FSInputFile, URLInputFile
 from aiogram.enums import ParseMode
-from functions.step_functions import delete_step
-from settings.database import SessionLocal
-from settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL, CHAT_ID_FOR_LOG
-from models.medias_model import MediaModel
-from buttons.inline_buttons import InlineButtonsData
-from downloaders.get_downloaders import get_downloader
-from downloaders.twitter import TwitterDownloader
-from downloaders.youtube import YouTubeDownloader
-from downloaders.base import Media
-from functions.translator import _, with_language
-from utils.exceptions import SessionExpiredError
+from bot.functions.step_functions import delete_step
+from bot.settings.database import SessionLocal
+from bot.settings.config import MEDIA_CHANNEL, DELETE_MEDIA_TIME_LIMIT, BOT_TOKEN, BOT_USERNAME, BOT_NAME, TELEGRAM_API_URL, CHAT_ID_FOR_LOG
+from bot.models.medias_model import MediaModel
+from bot.buttons.inline_buttons import InlineButtonsData
+from bot.downloaders.get_downloaders import get_downloader
+from bot.downloaders.twitter import TwitterDownloader
+from bot.downloaders.youtube import YouTubeDownloader
+from bot.downloaders.base import Media
+from bot.functions.translator import _, with_language
+from bot.utils.exceptions import SessionExpiredError
 
 # LOGGER
 from settings.logger import setup_logger
