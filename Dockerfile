@@ -37,11 +37,13 @@ RUN groupadd -r appuser && useradd -r -g appuser appuser
 
 WORKDIR /app
 
+# Copy virtual env, app code, locales, uv binary
 COPY --from=builder /app/.venv /app/.venv
-
 COPY . .
 COPY --from=builder /app/bot/locales /app/bot/locales
 COPY --from=builder /bin/uv /bin/uv
+
+# UV cache directory for appuser
 RUN mkdir -p /home/appuser/.cache/uv && chown -R appuser:appuser /home/appuser/.cache
 
 ENV PATH="/app/.venv/bin:$PATH"
@@ -52,7 +54,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD python -c "import sys; sys.exit(0)" || exit 1
 
-
+# Start scripts
 RUN echo '#!/bin/bash\n\
 set -e\n\
 echo "Starting Downloader..."\n\
@@ -67,6 +69,7 @@ RUN echo '#!/bin/bash\n\
 echo "Starting Worker..."\n\
 uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
 
+# Ensure appuser owns everything and run as appuser
 RUN chown -R appuser:appuser /app
 USER appuser
 
