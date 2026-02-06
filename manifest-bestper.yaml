@@ -1,17 +1,17 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: megadl-bot
+  name: bestper-bot
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: megadl-bot-config
-  namespace: megadl-bot
+  name: bestper-bot-config
+  namespace: bestper-bot
 data:
   SESSION_NAME: "DownloaderBot"
   BOT_USERNAME: "MGloder_Bot"
-  BOT_NAME: "Mega Downloader"
+  BOT_NAME: "Bestper Downloader"
   SUPPORT_USERNAME: "MG_loder"
   SUPPORT_CHANNEL_URL: "https://t.me/MG_loder"
   MEDIA_CHANNEL: "-1003174066624"
@@ -22,13 +22,13 @@ data:
   REDIS_HOST: "redis-master.redis.svc.cluster.local"
   REDIS_PORT: "6379"
   TELEGRAM_API_URL: "http://tg-api.tg-api.svc.cluster.local"
-  QUEUE_NAME: "megadl_downloads_tasks"
+  QUEUE_NAME: "bestper_downloads_tasks"
 ---
 apiVersion: v1
 kind: Secret
 metadata:
-  name: megadl-bot-secret
-  namespace: megadl-bot
+  name: bestper-bot-secret
+  namespace: bestper-bot
 type: Opaque
 stringData:
   API_ID: "${API_ID}"
@@ -42,8 +42,8 @@ stringData:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: megadl-bot-session-pvc
-  namespace: megadl-bot
+  name: bestper-bot-session-pvc
+  namespace: bestper-bot
 spec:
   accessModes:
     - ReadWriteOnce
@@ -55,8 +55,8 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: megadl-bot-logs-pvc
-  namespace: megadl-bot
+  name: bestper-bot-logs-pvc
+  namespace: bestper-bot
 spec:
   accessModes:
     - ReadWriteOnce
@@ -68,31 +68,31 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: megadl-bot
-  namespace: megadl-bot
+  name: bestper-bot
+  namespace: bestper-bot
   labels:
-    app: megadl-bot
+    app: bestper-bot
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: megadl-bot
+      app: bestper-bot
   template:
     metadata:
       labels:
-        app: megadl-bot
+        app: bestper-bot
     spec:
       imagePullSecrets:
         - name: ghcr-secret
       containers:
-        - name: megadl-bot
+        - name: bestper-bot
           image: ${IMAGE_NAME}:${TAG}
           imagePullPolicy: Always
           envFrom:
             - secretRef:
-                name: megadl-bot-secret
+                name: bestper-bot-secret
             - configMapRef:
-                name: megadl-bot-config
+                name: bestper-bot-config
           volumeMounts:
             - name: bot-session
               mountPath: /app/DownloaderBot.session
@@ -101,39 +101,39 @@ spec:
       volumes:
         - name: bot-session
           persistentVolumeClaim:
-            claimName: megadl-bot-session-pvc
+            claimName: bestper-bot-session-pvc
         - name: logs
           persistentVolumeClaim:
-            claimName: megadl-bot-logs-pvc
+            claimName: bestper-bot-logs-pvc
       restartPolicy: Always
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: megadl-worker
-  namespace: megadl-bot
+  name: bestper-worker
+  namespace: bestper-bot
   labels:
-    app: megadl-worker
+    app: bestper-worker
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: megadl-worker
+      app: bestper-worker
   template:
     metadata:
       labels:
-        app: megadl-worker
+        app: bestper-worker
     spec:
       imagePullSecrets:
         - name: ghcr-secret
       containers:
-        - name: megadl-worker
+        - name: bestper-worker
           image: ${IMAGE_NAME}:${TAG}
           command: ["/app/rq.sh"]
           imagePullPolicy: Always
           envFrom:
             - secretRef:
-                name: megadl-bot-secret
+                name: bestper-bot-secret
             - configMapRef:
-                name: megadl-bot-config
+                name: bestper-bot-config
       restartPolicy: Always
