@@ -1,10 +1,13 @@
-import tempfile
+import re
 import aiohttp
 import re
-from bs4 import BeautifulSoup
+from anyio import NamedTemporaryFile
 from urllib.parse import urlparse, unquote
-from downloaders.base import BaseDownloaders, Media, Medias
-from settings.config import MEDIAS_FOLDER
+from bot.downloaders.base import BaseDownloaders, Media, Medias
+from bot.settings.config import MEDIAS_FOLDER
+from bot.settings.logger import setup_logger
+
+logger = setup_logger(__name__)
 
 
 def extract_story_username(url: str):
@@ -24,171 +27,96 @@ def extract_story_username(url: str):
     return None
 
 
-class InstagramDownloaderV2(BaseDownloaders):
-
+class InstagramDownloader(BaseDownloaders):
+    
     def __init__(self, url):
-
+        
         super().__init__(url)
-
-        self.__API_URL = f"https://insta-save.net/content.php"
-        self.__GET_POST_PARAMS = {
-            'url': self.url
-        }
-        self.__GET_STORIES_PARAMS = {
-            'method': 'allstories',
-            'url': None  # Page Username
-        }
-        self.__HEADERS = {
-            "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-            "accept-language": "en-US,en;q=0.9",
-            "priority": "u=0, i",
-            "sec-ch-ua": '"Not;A=Brand";v="99", "Google Chrome";v="139", "Chromium";v="139"',
-            "sec-ch-ua-mobile": "?0",
-            "sec-ch-ua-platform": '"Linux"',
-            "sec-fetch-dest": "document",
-            "sec-fetch-mode": "navigate",
-            "sec-fetch-site": "none",
-            "sec-fetch-user": "?1",
-            "upgrade-insecure-requests": "1",
-            "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
-        }
-
-        # self.__COOKIES = {
-        #     "_ym_uid": "1763820516125791956",
-        #     "_ym_d": "1763820516",
-        #     "_ym_isad": "2",
-        #     "XSRF-TOKEN": "eyJpdiI6IkFVQWx5bndFeER5T2RhUGVFQUUyZnc9PSIsInZhbHVlIjoiY1lkdzllOHlJN3JZY0Ztamp5L1RNK0tVbVZRV0Q4TVBudlhkSTFGbGdXMVg5VmNMeEduWUk5dFU3SjlRc3VvNjNtRVZ3TXlSdEpNMmV3WnMxejVaZ1lVKytOYk8wMWttSUhmbzVZMWR3YUVZZlFSZU93Yi80L2hsd2JvZXhWL0QiLCJtYWMiOiI0MTM0OWIxZGVhMGI2YmNmNjgxZDMxNmEwMzA1MjFmNDgzYWZiMTYxZmVjZTA0YzVjZGQ5YWQ2MmZkY2FhNzBlIn0=",
-        #     "vidclear_session": "eyJpdiI6ImdqRXVsVzdMSGxEaGF0UFZBOHNVQkE9PSIsInZhbHVlIjoibzVpTVFGWkQzRjdTaHBmY3k1UU44MGc4VVM4VTBrRjlNWXQ2aXd2ZGlKTWhrc00zWmhyOTZmN3dnZzFONU1pSU5uRWVzdFFjUCsvMzhvTHd6RHhEY3VUdEJuRVlIZUE4bWJSQ3N6M083N0xKdzFHMm81Tjd0KzN0amxsZEI4NFciLCJtYWMiOiIxNGVhNGZkMmNmMzYyOWM3OWI0Y2I5NTk3YmZlZWVhNmM2MjliZGIyZmUzMzFhMjlmMmFkN2E3YTEyNGVjYWIyIn0="
-        # }
         
-        self.__DOWNLOAD_HEADERS = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Accept-Encoding": "gzip, deflate, br",
-            "Connection": "keep-alive",
+        self._api_url = "https://api.fast-creat.ir/instagram"
+        self._params = {
+            "apikey": "2056493966:RywVZnCq0l2dAXs@Api_ManagerRoBot",
+            "type": "post2",
+            "url": self.url
+        }
+        self._headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
         }
         
+        self._extract_w_h_regex = r"(\d+)x(\d+)p\s+(\d+)"
+    
     async def get_medias(self) -> Medias:
-        
         try:
-
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
-
-                username_for_story = extract_story_username(self.url)
+            
+            async with aiohttp.ClientSession() as session:
                 
-                if username_for_story:
-                    params = self.__GET_STORIES_PARAMS
-                    params['url'] = username_for_story
-                else:
-                    params = self.__GET_POST_PARAMS
-                
-                async with session.post(url=self.__API_URL, params=params, headers=self.__HEADERS, timeout=120) as get_medias:
-
-                    if get_medias.status != 200:
-                        self.medias.STATUS = None
-                        return self.medias
+                async with session.get(self._api_url, params=self._params) as response:
                     
-                    result = await get_medias.json()
-                    status = result.get('status', None)
-                    
-                    if not result or not status or status != 'ok':
-                        self.medias.STATUS = None
-                        return self.medias
-                    
-                    html_content = result.get('html', None)
-                    if not html_content:
-                        self.medias.STATUS = None
+                    if response.status != 200:
                         return self.medias
                                         
-                    soup = BeautifulSoup(html_content, 'html.parser')
-
-                    links_find = soup.find_all(
-                        'a',
-                        class_=['btn', 'bg-gradient-success', 'mb-0'],
-                        title='Download'
-                    )
-
-                    links = []
-                    for link in links_find:
-                        url = link.get('href', None)
-                        if url:
-                            links.append(url)
-
-                    if links:
-                        links = list(set(links))
-                        
-                        p = soup.find('p', attrs={'class': 'text-sm', 'style': 'word-break: break-word; max-width: 100%;'})
-
-                        if p:
-                            text = p.get_text(separator="\n").strip()
-                            text = re.sub(r'@\S+', '', text)
-                            text = re.sub(r'[ \t]+', ' ', text).strip()
-                            text = re.sub(r'\n{3,}', '\n\n', text)
-                            self.medias.DESCRIPTION = text
-
-                        self.medias.STATUS = True
-
-                        for link in links:
-                            link = unquote(link)
-                            match = re.search(r"media=(https://scontent.+?)&name=", link)
-                            if match:
-                                real_url = match.group(1)
-                                self.medias.MEDIAS.append(
-                                    Media(
-                                        download_url=real_url,
-                                    )
-                                )
+                    data = await response.json(encoding='utf-8')
+                    if data.get('status', None) != 'successfully':
                         return self.medias
                     
-                    self.medias.STATUS = None
-                    return self.medias
+                    data = data.get('result', {})
+                    if not (data and data.get('ok', None)):
+                        return self.medias
                     
+                    files = data.get('files', [])
+                    if not files:
+                        return self.medias
+                                        
+                    for file in files:
+                        width = height = _ = None
+                        quality = file.get('quality', None)
+                        if quality:
+                            match = re.match(self._extract_w_h_regex, quality)
+                            if match:
+                                width, height, _ = map(int, match.groups())
+                        self.medias.MEDIAS.append(
+                            Media(
+                                download_url=file.get('url', None),
+                                media_type=file.get('ext', None),
+                                width=width,
+                                height=height,
+                            )
+                        )
 
+                    self.medias.DESCRIPTION = data.get("title", None)
+                    self.medias.STATUS = True
+                    return self.medias
+        
         except Exception as e:
-            print('error in InstagramDownloaderV2.get_medias :', e.__repr__())
+            logger.error("instagram error", exc_info=e)
             self.medias.STATUS = False
             return self.medias
     
-    async def download_media(self, index: int) -> Media | None:
+    async def download_media(self, index) -> Media | None:
+        
         try:
-
+            
             media = self.medias.MEDIAS[index]
-
+            
             if not media.download_url:
                 return None
-
-            parsed = urlparse(media.download_url)
-
-            if not parsed.netloc:
-                return None
             
-            host = parsed.netloc
-            self.__DOWNLOAD_HEADERS["Host"] = host
-
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(120)) as session:
-                async with session.get(url=media.download_url, headers=self.__HEADERS, timeout=120) as download_media:
-
-                    if download_media.status != 200:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(media.download_url, headers=self._headers) as response:
+                    
+                    if response.status != 200:
                         return None
-                    
-                    filename = download_media.headers.get("Content-Type", "").lower()
-                    mime_type = 'mp4' if filename == 'video/mp4' else 'jpg'
-                    
-                    with tempfile.NamedTemporaryFile(
-                            mode='wb',
-                            dir=MEDIAS_FOLDER,
-                            suffix=f'.{mime_type}',
-                            delete=False
-                        ) as temp_file:
-                            
-                            temp_file.write(await download_media.read())
-                            temp_file.seek(0)
-                            media_path = temp_file.name
 
-                            self.medias.MEDIAS[index].media_path = media_path
-
-                    return self.medias.MEDIAS[index]
-
-        except Exception as e:
-            print('error in InstagramDownloader.download_media :', e)
+                    async with NamedTemporaryFile('wb', dir=MEDIAS_FOLDER, delete=False) as f:
+                        await f.write(await response.read())
+                        media.media_path = f.name
+                        self.medias.MEDIAS[index] = media
+                        return media
+            
             return None
+        
+        except Exception as e:
+            logger.error("error in instagram", exc_info=e)
+            return None    

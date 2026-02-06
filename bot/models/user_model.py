@@ -1,7 +1,7 @@
 from datetime import datetime
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import BigInteger
-from settings.database import Base
+from bot.settings.database import Base
 
 
 class UserModel(Base):

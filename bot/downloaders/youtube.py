@@ -6,12 +6,12 @@ import random
 import asyncio
 from typing import Optional, List
 from pydantic import BaseModel, HttpUrl
-from downloaders.base import BaseDownloaders, Media, Medias
-from settings.config import MEDIAS_FOLDER
-from settings.database import SessionLocal
-from settings.logger import setup_logger
-from utils.exceptions import SessionExpiredError
-from models.youtube_cookie_model import YouTubeCookie
+from bot.downloaders.base import BaseDownloaders, Media, Medias
+from bot.settings.config import MEDIAS_FOLDER
+from bot.settings.database import SessionLocal
+from bot.settings.logger import setup_logger
+from bot.utils.exceptions import SessionExpiredError
+from bot.models.youtube_cookie_model import YouTubeCookie
 
 logger = setup_logger(__name__)
 

@@ -1,5 +1,5 @@
 from telethon import Button
-from functions.translator import _
+from bot.functions.translator import _
 
 class TextButtons:
 

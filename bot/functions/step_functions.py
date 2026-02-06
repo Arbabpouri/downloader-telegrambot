@@ -1,7 +1,7 @@
 import redis
 from pydantic import BaseModel
 from typing import Any
-from settings.config import SESSION_NAME, REDIS_HOST, REDIS_DB, REDIS_PASSWORD, REDIS_PORT
+from bot.settings.config import SESSION_NAME, REDIS_HOST, REDIS_DB, REDIS_PASSWORD, REDIS_PORT
 
 class Permission(BaseModel):
     PART: int

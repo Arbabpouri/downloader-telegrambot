@@ -4,15 +4,15 @@ from telethon.events import NewMessage, CallbackQuery, StopPropagation, ChatActi
 from telethon.custom import Message
 from telethon.tl.functions.channels import GetFullChannelRequest
 from telethon.types import Channel, PeerChannel
-from functions.step_functions import Parts, set_step, delete_step
-from buttons.inline_buttons import InlineButtons, InlineButtonsData
-from buttons.url_buttons import UrlButtons
-from functions.filters_functions import set_filter, get_user_step
-from settings.client import client
-from settings.database import SessionLocal
-from models.channel_model import ChannelModel
-from models.user_model import UserModel
-from functions.translator import _, with_user_language
+from bot.functions.step_functions import Parts, set_step, delete_step
+from bot.buttons.inline_buttons import InlineButtons, InlineButtonsData
+from bot.buttons.url_buttons import UrlButtons
+from bot.functions.filters_functions import set_filter, get_user_step
+from bot.settings.client import client
+from bot.settings.database import SessionLocal
+from bot.models.channel_model import ChannelModel
+from bot.models.user_model import UserModel
+from bot.functions.translator import _, with_user_language
 
 # endregion
 

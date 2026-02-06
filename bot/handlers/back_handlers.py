@@ -1,10 +1,10 @@
 # region imports
 
 from telethon.events import CallbackQuery, StopPropagation
-from buttons.inline_buttons import InlineButtons, InlineButtonsData
-from functions.filters_functions import set_filter
-from settings.client import client
-from functions.translator import _, with_user_language
+from bot.buttons.inline_buttons import InlineButtons, InlineButtonsData
+from bot.functions.filters_functions import set_filter
+from bot.settings.client import client
+from bot.functions.translator import _, with_user_language
 
 # endregion
 

@@ -61,7 +61,7 @@ echo "Starting Downloader..."\n\
 echo "Compiling translations..."\n\
 cd /app/bot && uv run pybabel compile -d locales -D messages \n\
 echo "Running database migrations..."\n\
-cd /app/bot && uv run alembic upgrade head\n\
+cd /app/ && uv run alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\
 uv run bot' > /app/start.sh && chmod +x /app/start.sh
 

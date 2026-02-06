@@ -1,8 +1,8 @@
 import httpx
 import tempfile
 from sclib import SoundcloudAPI
-from downloaders.base import BaseDownloaders, Medias, Media
-from settings.config import MEDIAS_FOLDER
+from bot.downloaders.base import BaseDownloaders, Medias, Media
+from bot.settings.config import MEDIAS_FOLDER
 
 
 class SoundCloudDownloader(BaseDownloaders):

@@ -7,12 +7,12 @@ from aiogram.client.telegram import TelegramAPIServer
 from aiogram.types.inline_keyboard_markup import InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.enums import ParseMode
-from downloaders.youtube import YouTubeDownloader, YouTubeVideoFormat
-from buttons.inline_buttons import InlineButtonsData
-from settings.logger import setup_logger
-from settings.config import BOT_TOKEN, TELEGRAM_API_URL, BOT_USERNAME, CHAT_ID_FOR_LOG
-from functions.translator import with_language, with_user_language, _
-from utils.exceptions import SessionExpiredError
+from bot.downloaders.youtube import YouTubeDownloader, YouTubeVideoFormat
+from bot.buttons.inline_buttons import InlineButtonsData
+from bot.settings.logger import setup_logger
+from bot.settings.config import BOT_TOKEN, TELEGRAM_API_URL, BOT_USERNAME, CHAT_ID_FOR_LOG
+from bot.functions.translator import with_language, with_user_language, _
+from bot.utils.exceptions import SessionExpiredError
 
 logger = setup_logger(__name__)
 

@@ -93,9 +93,14 @@ dependencies = [
     "yt-dlp",
 ]
 
+[tool.setuptools.packages.find]
+include = ["bot*"]
+exclude = ["alembic*"]
+
 [tool.uv]
 package = true
 
 [project.scripts]
 bot = "bot.main:main"
 worker = "bot.workers.worker:main"
+

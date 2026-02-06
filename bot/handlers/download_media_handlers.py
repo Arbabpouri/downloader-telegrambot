@@ -5,22 +5,22 @@ from telethon.types import PeerChannel
 from telethon.errors import UserBlockedError, UserIsBlockedError
 from telethon.tl.functions.messages import SendReactionRequest
 from telethon.tl.types import ReactionEmoji, PeerChannel, MessageMediaDocument
-from functions.filters_functions import set_filter
-from functions.step_functions import set_step, delete_step, Parts
-from functions.check_user import check_join
-from downloaders.get_downloaders import get_downloader
-from workers.task.download_task import download_task
-from workers.task.extract_audio import extract_audio
-from workers.task.youtube_media_info_task import youtube_get_media_info_task
-from workers.queues import download_tasks_queue
-from downloaders.youtube import YouTubeDownloader
-from buttons.inline_buttons import InlineButtonsData
-from models.medias_model import MediaModel
-from settings.client import client
-from settings.database import SessionLocal, UserModel
-from settings.config import BOT_USERNAME, BOT_NAME
-from settings.logger import setup_logger
-from functions.translator import _, with_user_language, with_language, DEFAULT_LANGUAGE
+from bot.functions.filters_functions import set_filter
+from bot.functions.step_functions import set_step, delete_step, Parts
+from bot.functions.check_user import check_join
+from bot.downloaders.get_downloaders import get_downloader
+from bot.workers.task.download_task import download_task
+from bot.workers.task.extract_audio import extract_audio
+from bot.workers.task.youtube_media_info_task import youtube_get_media_info_task
+from bot.workers.queues import download_tasks_queue
+from bot.downloaders.youtube import YouTubeDownloader
+from bot.buttons.inline_buttons import InlineButtonsData
+from bot.models.medias_model import MediaModel
+from bot.settings.client import client
+from bot.settings.database import SessionLocal, UserModel
+from bot.settings.config import BOT_USERNAME, BOT_NAME
+from bot.settings.logger import setup_logger
+from bot.functions.translator import _, with_user_language, with_language, DEFAULT_LANGUAGE
 
 logger = setup_logger(__name__)
 

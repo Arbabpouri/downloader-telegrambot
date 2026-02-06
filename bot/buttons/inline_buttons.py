@@ -1,8 +1,8 @@
 from typing import Optional
 from telethon import Button
 from enum import IntEnum
-from models import ChannelModel
-from functions.translator import _, LANGUAGES, DEFAULT_LANGUAGE, SELECT_LANGUAGE
+from bot.models import ChannelModel
+from bot.functions.translator import _, LANGUAGES, DEFAULT_LANGUAGE, SELECT_LANGUAGE
 
 
 # All Inline Button Data
