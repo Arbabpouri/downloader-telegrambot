@@ -24,7 +24,7 @@ from bot.functions.translator import _, with_language
 from bot.utils.exceptions import SessionExpiredError
 
 # LOGGER
-from settings.logger import setup_logger
+from bot.settings.logger import setup_logger
 logger = setup_logger("Downloader")
 
 
