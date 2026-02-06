@@ -58,7 +58,7 @@ RUN echo '#!/bin/bash\n\
 set -e\n\
 echo "Starting Downloader..."\n\
 echo "Compiling translations..."\n\
-cd /app/bot && uv run pybabel compile -d locales -D messages || echo "Warning: Translation compilation failed, continuing anyway..."\n\
+cd /app/bot && uv run pybabel compile -d locales -D messages \n\
 echo "Running database migrations..."\n\
 cd /app/bot && uv run alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\
