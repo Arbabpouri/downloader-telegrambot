@@ -7,8 +7,8 @@ class Base(DeclarativeBase):
     id: Mapped[int] = mapped_column(primary_key=True)
 
 
-from settings.config import DEFAULT_ADMINS_USER_ID
-from models import *
+from bot.settings.config import DEFAULT_ADMINS_USER_ID
+from bot.models import *
 
 
 POSTGRES_USER = os.getenv("POSTGRES_USER")
