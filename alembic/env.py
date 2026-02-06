@@ -4,7 +4,7 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
-from settings.database import SQLALCHEMY_DATABASE_URL
+from bot.settings.database import SQLALCHEMY_DATABASE_URL
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -20,7 +20,7 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from settings import database
+from bot.settings import database
 target_metadata = database.Base.metadata
 
 # other values from the config, defined by the needs of env.py,
