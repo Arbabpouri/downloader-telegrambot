@@ -70,7 +70,7 @@ echo "Starting Worker..."\n\
 uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
 
 # Ensure appuser owns everything and run as appuser
-RUN chown -R appuser:appuser /app
+# RUN chown -R appuser:appuser /app
 USER appuser
 
 CMD ["/bin/bash", "/app/start.sh"]
