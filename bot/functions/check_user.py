@@ -3,13 +3,13 @@
 from telethon.tl.functions.channels import GetParticipantRequest
 from telethon.types import PeerUser, PeerChannel
 from telethon.errors import UserNotParticipantError, ChatAdminRequiredError, ChannelPrivateError
-from settings.database import SessionLocal
+from bot.settings.database import SessionLocal
 from typing import Optional
-from models import ChannelModel, UserModel
-from settings.client import client
-from settings.config import CREATOR_USER_ID
-from buttons.url_buttons import UrlButtons
-from functions.translator import _, with_language
+from bot.models import ChannelModel, UserModel
+from bot.settings.client import client
+from bot.settings.config import CREATOR_USER_ID
+from bot.buttons.url_buttons import UrlButtons
+from bot.functions.translator import _, with_language
 
 
 # endregion

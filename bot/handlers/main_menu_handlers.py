@@ -1,12 +1,12 @@
 # region imports
 from telethon.events import NewMessage, StopPropagation
 from telethon.custom import Message
-from functions.filters_functions import set_filter
-from buttons.inline_buttons import InlineButtons
-from buttons.url_buttons import UrlButtons
-from buttons.commands import Commands
-from settings.client import client
-from functions.translator import _, with_user_language
+from bot.functions.filters_functions import set_filter
+from bot.buttons.inline_buttons import InlineButtons
+from bot.buttons.url_buttons import UrlButtons
+from bot.buttons.commands import Commands
+from bot.settings.client import client
+from bot.functions.translator import _, with_user_language
 # endregion
 
 

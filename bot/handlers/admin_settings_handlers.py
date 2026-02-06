@@ -2,15 +2,15 @@
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message
 from telethon.types import MessageMediaDocument
-from models.user_model import UserModel
-from models.youtube_cookie_model import YouTubeCookie
-from settings.database import SessionLocal
-from functions.step_functions import Parts, set_step, delete_step
-from functions.filters_functions import set_filter
-from buttons.inline_buttons import InlineButtons, InlineButtonsData, BackToEnum
-from buttons.commands import Commands
-from functions.translator import _, with_user_language
-from settings.client import client
+from bot.models.user_model import UserModel
+from bot.models.youtube_cookie_model import YouTubeCookie
+from bot.settings.database import SessionLocal
+from bot.functions.step_functions import Parts, set_step, delete_step
+from bot.functions.filters_functions import set_filter
+from bot.buttons.inline_buttons import InlineButtons, InlineButtonsData, BackToEnum
+from bot.buttons.commands import Commands
+from bot.functions.translator import _, with_user_language
+from bot.settings.client import client
 # endregion
 
 # region CallBackQuery Handlers

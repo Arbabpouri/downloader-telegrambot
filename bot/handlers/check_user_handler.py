@@ -1,15 +1,15 @@
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message
-from buttons.inline_buttons import InlineButtonsData, InlineButtons
-from buttons.text_buttons import TextButtons
-from buttons.commands import Commands
-from settings.client import client
-from settings.database import SessionLocal
-from models.user_model import UserModel
-from functions.check_user import check_user, check_join
-from functions.step_functions import delete_step
-from functions.filters_functions import set_filter
-from functions.translator import _, with_user_language
+from bot.buttons.inline_buttons import InlineButtonsData, InlineButtons
+from bot.buttons.text_buttons import TextButtons
+from bot.buttons.commands import Commands
+from bot.settings.client import client
+from bot.settings.database import SessionLocal
+from bot.models.user_model import UserModel
+from bot.functions.check_user import check_user, check_join
+from bot.functions.step_functions import delete_step
+from bot.functions.filters_functions import set_filter
+from bot.functions.translator import _, with_user_language
 
 
 # CallbackQuery handler, show send message panel

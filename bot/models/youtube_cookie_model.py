@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import Text
-from settings.database import Base
+from bot.settings.database import Base
 
 
 class YouTubeCookie(Base):

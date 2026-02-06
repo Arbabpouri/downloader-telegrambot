@@ -1,9 +1,9 @@
 # region imports
 
 from typing import Optional, List
-from models import UserModel
-from settings.database import SessionLocal
-from functions.step_functions import get_user_step
+from bot.models import UserModel
+from bot.settings.database import SessionLocal
+from bot.functions.step_functions import get_user_step
 
 # endregion
 

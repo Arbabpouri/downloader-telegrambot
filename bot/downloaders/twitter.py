@@ -1,7 +1,7 @@
 import aiohttp
 import tempfile
-from downloaders.base import BaseDownloaders, Media, Medias
-from settings.config import MEDIAS_FOLDER
+from bot.downloaders.base import BaseDownloaders, Media, Medias
+from bot.settings.config import MEDIAS_FOLDER
 
 class TwitterDownloader(BaseDownloaders):
     

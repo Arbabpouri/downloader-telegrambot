@@ -2,10 +2,10 @@ import os
 import gettext
 from contextvars import ContextVar
 from contextlib import contextmanager
-from settings.database import SessionLocal
-from settings.logger import setup_logger
-from settings.config import DEFAULT_LANGUAGE
-from models.user_model import UserModel
+from bot.settings.database import SessionLocal
+from bot.settings.logger import setup_logger
+from bot.settings.config import DEFAULT_LANGUAGE
+from bot.models.user_model import UserModel
 
 logger = setup_logger(__name__)
 

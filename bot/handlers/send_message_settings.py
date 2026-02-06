@@ -4,13 +4,13 @@ from telethon.custom import Message
 from telethon.types import PeerUser
 from telethon.errors import FloodWaitError
 import asyncio
-from functions.step_functions import Parts, set_step, delete_step, get_user_step
-from functions.filters_functions import set_filter
-from buttons.inline_buttons import InlineButtons, InlineButtonsData
-from settings.client import client
-from settings.database import SessionLocal
-from models.user_model import UserModel
-from functions.translator import _, with_user_language
+from bot.functions.step_functions import Parts, set_step, delete_step, get_user_step
+from bot.functions.filters_functions import set_filter
+from bot.buttons.inline_buttons import InlineButtons, InlineButtonsData
+from bot.settings.client import client
+from bot.settings.database import SessionLocal
+from bot.models.user_model import UserModel
+from bot.functions.translator import _, with_user_language
 # endregion
 
 # region CallbackQuery Handlers

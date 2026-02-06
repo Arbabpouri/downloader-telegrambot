@@ -2,8 +2,8 @@ import aiohttp
 import tempfile
 import json
 from bs4 import BeautifulSoup
-from downloaders.base import BaseDownloaders, Media, Medias
-from settings.config import MEDIAS_FOLDER
+from bot.downloaders.base import BaseDownloaders, Media, Medias
+from bot.settings.config import MEDIAS_FOLDER
 
 
 class PinterestDownloader(BaseDownloaders):

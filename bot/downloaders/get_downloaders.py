@@ -1,16 +1,16 @@
-from downloaders.instagram import InstagramDownloaderV2
-from downloaders.soundcloud import SoundCloudDownloader
-from downloaders.tiktok import TikTokDownloader
-from downloaders.youtube import YouTubeDownloader
-from downloaders.pinterest import PinterestDownloader
-from downloaders.twitter import TwitterDownloader
+from bot.downloaders.instagram import InstagramDownloader
+from bot.downloaders.soundcloud import SoundCloudDownloader
+from bot.downloaders.tiktok import TikTokDownloader
+from bot.downloaders.youtube import YouTubeDownloader
+from bot.downloaders.pinterest import PinterestDownloader
+from bot.downloaders.twitter import TwitterDownloader
 import re
 import logging
 
 logger = logging.getLogger(__name__)
 
 def get_downloader(url) -> (
-    InstagramDownloaderV2 | 
+    InstagramDownloader | 
     SoundCloudDownloader | 
     TikTokDownloader | 
     YouTubeDownloader | 
@@ -22,7 +22,7 @@ def get_downloader(url) -> (
         downloader = None
 
         if re.match(r"(http(s)?:\/\/)?(www\.)?(instagram\.com\/.+)", url):
-            downloader = InstagramDownloaderV2(url)
+            downloader = InstagramDownloader(url)
             logger.info("Instagram downloader selected")
 
         elif re.match(r"https?://(?:www\.)?(?:m\.|on\.)?soundcloud\.com/[^\s]+", url):

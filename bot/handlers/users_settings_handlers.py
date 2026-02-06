@@ -1,14 +1,14 @@
 # region imports
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message
-from functions.step_functions import Parts, set_step, delete_step
-from functions.filters_functions import set_filter
-from buttons.inline_buttons import InlineButtons, InlineButtonsData
-from settings.client import client
-from settings.database import SessionLocal
-from settings.logger import setup_logger
-from models.user_model import UserModel
-from functions.translator import _, with_user_language
+from bot.functions.step_functions import Parts, set_step, delete_step
+from bot.functions.filters_functions import set_filter
+from bot.buttons.inline_buttons import InlineButtons, InlineButtonsData
+from bot.settings.client import client
+from bot.settings.database import SessionLocal
+from bot.settings.logger import setup_logger
+from bot.models.user_model import UserModel
+from bot.functions.translator import _, with_user_language
 # endregion
 
 logger = setup_logger(__name__)

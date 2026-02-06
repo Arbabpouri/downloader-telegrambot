@@ -3,13 +3,13 @@ from datetime import datetime, timedelta
 from sqlalchemy import func
 from telethon.events import CallbackQuery, StopPropagation, NewMessage
 from telethon.custom import Message
-from buttons.inline_buttons import InlineButtonsData, InlineButtons
-from buttons.commands import Commands
-from functions.filters_functions import set_filter
-from settings.client import client
-from settings.database import SessionLocal
-from models import UserModel, ChannelModel, MediaModel
-from functions.translator import _, with_user_language
+from bot.buttons.inline_buttons import InlineButtonsData, InlineButtons
+from bot.buttons.commands import Commands
+from bot.functions.filters_functions import set_filter
+from bot.settings.client import client
+from bot.settings.database import SessionLocal
+from bot.models import UserModel, ChannelModel, MediaModel
+from bot.functions.translator import _, with_user_language
 # endregion
 
 # region CallbackQuery Handlers

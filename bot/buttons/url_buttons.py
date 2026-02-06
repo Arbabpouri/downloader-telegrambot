@@ -1,8 +1,8 @@
 from telethon import Button
-from buttons.inline_buttons import InlineButtons
-from models.channel_model import ChannelModel
-from settings.config import BOT_USERNAME
-from functions.translator import _
+from bot.buttons.inline_buttons import InlineButtons
+from bot.models.channel_model import ChannelModel
+from bot.settings.config import BOT_USERNAME
+from bot.functions.translator import _
 
 
 class UrlButtons:
