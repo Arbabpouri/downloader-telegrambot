@@ -83,8 +83,6 @@ spec:
       labels:
         app: megadl-bot
     spec:
-      securityContext:
-        fsGroup: 1000
       imagePullSecrets:
         - name: ghcr-secret
       containers:

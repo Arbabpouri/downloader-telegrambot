@@ -33,18 +33,14 @@ RUN cd /app/bot && uv run pybabel compile -d locales -D messages && \
 
 FROM python:3.13.7-slim-bookworm
 
-RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser appuser
-
 WORKDIR /app
 
-# Copy virtual env, app code, locales, uv binary
 COPY --from=builder /app/.venv /app/.venv
 COPY . .
 COPY --from=builder /app/bot/locales /app/bot/locales
 COPY --from=builder /bin/uv /bin/uv
 
-RUN mkdir -p /home/appuser/.cache/uv && chown -R appuser:appuser /home/appuser/.cache
-RUN mkdir -p /app/sessions && chown appuser:appuser /app/sessions
+RUN mkdir -p /app/sessions
 
 ENV PATH="/app/.venv/bin:$PATH"
 ENV PYTHONPATH="/app"
@@ -70,9 +66,5 @@ uv run bot' > /app/start.sh && chmod +x /app/start.sh
 RUN echo '#!/bin/bash\n\
 echo "Starting Worker..."\n\
 uv run worker' > /app/rq.sh && chmod +x /app/rq.sh
-
-# Ensure appuser owns everything and run as appuser
-RUN chown -R appuser:appuser /app
-USER appuser
 
 CMD ["/bin/bash", "/app/start.sh"]
