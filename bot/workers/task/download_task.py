@@ -69,6 +69,14 @@ async def auto_upload_media(
         input_file = FSInputFile(media_path)
 
         ext = (media.media_type or media_path.split(".")[-1]).lower()
+        
+        thumbnail_file = None
+        if media.thumbnail:
+            
+            if isinstance(media.thumbnail, HttpUrl):
+                thumbnail_file = URLInputFile(media.thumbnail.unicode_string())
+            elif isinstance(media.thumbnail, str) and os.path.exists(media.thumbnail):
+                thumbnail_file = FSInputFile(media.thumbnail)
 
         if ext in ['mp4', 'mov', 'webm', 'mkv', 'avi']:
 
@@ -78,14 +86,6 @@ async def auto_upload_media(
                     media.duration = int(media_info.get('duration'))
                     media.width = media_info.get('width', None)
                     media.height = media_info.get('height', None)
-            
-            thumbnail_file = None
-            if media.thumbnail:
-                
-                if isinstance(media.thumbnail, HttpUrl):
-                    thumbnail_file = URLInputFile(media.thumbnail.unicode_string())
-                elif isinstance(media.thumbnail, str) and os.path.exists(media.thumbnail):
-                    thumbnail_file = FSInputFile(media.thumbnail)
 
             logger.info(f"Sending video: {media_path}")
             button = [
@@ -125,6 +125,7 @@ async def auto_upload_media(
                 audio=input_file,
                 duration=media.duration,
                 caption=caption,
+                thumbnail=thumbnail_file,
                 reply_to_message_id=reply_to_message_id,
                 parse_mode=ParseMode.HTML,
                 reply_markup=buttons,
