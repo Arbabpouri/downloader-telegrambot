@@ -31,6 +31,7 @@ def get_env_str(key, default=None):
 
 
 SESSION_NAME = get_env_str('SESSION_NAME', 'Downloader')
+SESSION_DIR = get_env_str('SESSION_DIR', '.')
 API_ID = get_env_int('API_ID')
 API_HASH = get_env_str('API_HASH')
 BOT_TOKEN = get_env_str('BOT_TOKEN')

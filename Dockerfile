@@ -33,7 +33,7 @@ RUN cd /app/bot && uv run pybabel compile -d locales -D messages && \
 
 FROM python:3.13.7-slim-bookworm
 
-RUN groupadd -r appuser && useradd -r -g appuser appuser
+RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser appuser
 
 WORKDIR /app
 
@@ -43,8 +43,8 @@ COPY . .
 COPY --from=builder /app/bot/locales /app/bot/locales
 COPY --from=builder /bin/uv /bin/uv
 
-# UV cache directory for appuser
 RUN mkdir -p /home/appuser/.cache/uv && chown -R appuser:appuser /home/appuser/.cache
+RUN mkdir -p /app/sessions && chown appuser:appuser /app/sessions
 
 ENV PATH="/app/.venv/bin:$PATH"
 ENV PYTHONPATH="/app"
