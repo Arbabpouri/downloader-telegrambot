@@ -58,8 +58,10 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
 RUN echo '#!/bin/bash\n\
 set -e\n\
 echo "Starting Downloader..."\n\
+echo "Removing corrupted session file if any..."\n\
+uv run python -m bot.preflight\n\
 echo "Compiling translations..."\n\
-cd /app/bot && uv run pybabel compile -d locales -D messages \n\
+cd /app/bot && rm -f locales/*/LC_MESSAGES/*.mo && uv run pybabel compile -d locales -D messages \n\
 echo "Running database migrations..."\n\
 cd /app/ && uv run alembic upgrade head\n\
 echo "Migrations completed. Starting bot..."\n\

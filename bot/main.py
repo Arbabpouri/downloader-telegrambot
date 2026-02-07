@@ -20,9 +20,10 @@ def main():
 
     print("Bot Runned")
     client.start(bot_token=BOT_TOKEN)
+    with open("/tmp/ready", "w") as f:
+        f.write("ok")
     loop = asyncio.get_event_loop()
 
-    # set default commands
     loop.run_until_complete(client(SetBotCommandsRequest(
             scope=BotCommandScopeDefault(),
             lang_code='en',
