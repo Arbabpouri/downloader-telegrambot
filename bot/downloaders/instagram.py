@@ -72,6 +72,9 @@ class InstagramDownloader(BaseDownloaders):
                     for file in files:
                         width = height = _ = None
                         quality = file.get('quality', None)
+                        ext = file.get('ext', None)
+                        if not (ext and str(ext).lower() in ("mp4", "jpg", "png")):
+                            continue
                         if quality:
                             match = re.match(self._extract_w_h_regex, quality)
                             if match:
@@ -79,7 +82,7 @@ class InstagramDownloader(BaseDownloaders):
                         self.medias.MEDIAS.append(
                             Media(
                                 download_url=file.get('url', None),
-                                media_type=file.get('ext', None),
+                                media_type=ext,
                                 width=width,
                                 height=height,
                             )
